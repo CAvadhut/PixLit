@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Signika:wght@300;400;500;600;700&display=swap');
+body {
+  font-family: 'Signika',' sans-serif' ;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* @media only screen and (min-width: 800px) {
+  html {
+  font-size: 50%;
+  }
+};
+
+@media only screen and (min-width: 1024px) {
+  html {
+  font-size: 60%;
+  }
+};
+@media only screen and (min-width: 1280px) {
+  html {
+  font-size: 70%;
+  }
+}; */
+/* @media only screen and (min-width: 1536px) {
+  html {
+  font-size: 80%;
+  }
+}; */
+
+@media (max-width: 800px) {
+  html {
+  font-size: 50%;
+  }
+};
+
+@media (min-width: 800px) and (max-width: 1000px) {
+  html {
+  font-size: 50%;
+  }
+};
+
+@media (min-width: 1001px) and (max-width: 1130px) {
+  html {
+  font-size: 60%;
+  }
+};
+
+@media (min-width: 1130px) and (max-width: 1280px) {
+  html {
+  font-size: 70%;
+  }
+};
+
+@media (min-width: 1281px) and (max-width: 1399px) {
+  html {
+  font-size: 80%;
+  }
+};
+
+@media (min-width: 1400px) and (max-width: 1665px) {
+  html {
+  font-size: 90%;
+  }
+};
+
+@media (min-width: 1665px) and (max-width: 1920px) {
+  html {
+  font-size: 110%;
+  }
+};
+
+@media (min-width: 1921px) and (max-width: 2050px) {
+  html {
+  font-size: 120%;
+  }
+};
+
+@media (min-width: 2050px) and (max-width: 2400px) {
+  html {
+  font-size: 130%;
+  }
+};
+
+@media (min-width: 2401px) and (max-width: 2800px) {
+  html {
+  font-size: 155%;
+  }
+};
+
+@media (min-width: 2801px) and (max-width: 3024px) {
+  html {
+  font-size: 170%;
+  }
+};
+
+@media (min-width: 3025px) {
+  html {
+  font-size: 180%;
+  }
+};
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.25s;
+} */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  /* button {
+    background-color: #f9f9f9;
+  } */
+}
+
+.css-i9fmh8-MuiBackdrop-root-MuiModal-backdrop {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+  z-index: 510 !important;
+  transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0s !important;
+  /* opacity: 1; */
+}
+
+.css-q3wnvq-MuiSwitch-root{
+  margin: 0 !important;
+}
+
+.css-hz1bth-MuiDialog-container {
+  display: flex;
+  justify-content: space-between !important;
+}
+
+.css-1t1j96h-MuiPaper-root-MuiDialog-paper {
+  background-color: transparent !important;
+  /* color: ; */
+  -webkit-transition: none !important;
+  transition: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  position: relative;
+  overflow-y: none !important;
+  max-height: none !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+.css-uhb5lp{
+  background-color: transparent !important;
+  /* color: ; */
+  -webkit-transition: none !important;
+  transition: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  position: relative;
+  overflow-y: none !important;
+  max-height: none !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+.css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input.css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input.css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input{
+  font-size: 1rem !important;
+}
+
+@media (min-width: 1000px) and (max-width: 1300px){
+  .css-dqa1oh{
+    padding: 20px 40px !important;
+  }
+
+  .css-1yk1gt9-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root{
+    height: 35px !important;
+  }
+}
+
+.css-1yk1gt9-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root.Mui-focused
+  .MuiOutlinedInput-notchedOutline {
+  border-color: #babcbe !important;
+  border-width: 1px !important;
+}
+
+.css-1ji7omv-MuiBackdrop-root {
+  display: flex !important;
+  justify-content: space-between !important;
+}
+
+.css-1yk1gt9-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root {
+  border-radius: 8px !important;
+}
+
+.css-1elwnq4-MuiPaper-root-MuiAccordion-root.Mui-expanded {
+  margin: 0 0 !important;
+}
+
+.css-1elwnq4-MuiPaper-root-MuiAccordion-root {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.css-fvipm8.Mui-focused .MuiOutlinedInput-notchedOutline{
+  border-color: #babcbe !important;
+  border-width: 1px !important;
+}
+
+.css-fvipm8{
+  border-radius: 8px !important;
+  font-size: 1rem !important;
+}
+
+@media (min-width: 1000px) and (max-width: 1300px){
+  .css-fvipm8{
+    height: 40px !important;
+  }
+}
+
+@media (min-width: 800px) and (max-width: 999px){
+  .css-fvipm8{
+    height: 30px !important;
+  }
+}
+
+.css-of6nhv{
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.css-67l5gl{
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.css-1elwnq4-MuiPaper-root-MuiAccordion-root.Mui-expanded:before{
+  opacity: 1 !important;
+}
+
+.css-1dpioqt-MuiTypography-root{
+  width: 82% !important;
+}
+
+.css-o4b71y-MuiAccordionSummary-content{
+  margin: 25px 0 !important;
+}
+
+.css-15v22id-MuiAccordionDetails-root{
+  padding: 8px 0 30px !important;
+}
+
+.css-j204z7-MuiFormControlLabel-roo{
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.css-o4b71y-MuiAccordionSummary-content{
+  margin: 8px 0 !important;
+}
+
+.css-o4b71y-MuiAccordionSummary-content.Mui-expanded{
+  margin: 0 0 !important;
+}
+
+.css-sh22l5-MuiButtonBase-root-MuiAccordionSummary-root{
+  padding: 0 !important;
+}
+
+/* .css-yw020d-MuiAccordionSummary-expandIconWrapper.Mui-expanded{
+  position: relative !important;
+  top: 65px !important;
+} */
+
+.css-1iji0d4{
+  padding: 0 16px 0 0 !important;
+}
+
+.css-u7qq7e{
+  padding: 8px 0 14px !important;
+}
+
+.css-17o5nyn.Mui-expanded{
+  margin: 4px 0 !important;
+}
+
+/* .css-1fx8m19.Mui-expanded{
+  position: relative !important;
+  top: 65px !important;
+} */
+
+.css-1km1eh{
+  color: #434443 !important;
+  font-family: 'Signika',' sans-serif' !important;
+  font-size: 1rem !important;
+}
+
+.css-kk1bwy-MuiButtonBase-root-MuiMenuItem-root{
+  color: #434443 !important;
+  font-family: 'Signika',' sans-serif' !important;
+  font-size: 1rem !important;
+}
+
+.css-qiwgdb{
+  color: #434443 !important;
+  font-family: 'Signika',' sans-serif' !important;
+  font-size: 1.2rem !important;
+}
+
+.css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input{
+  color: #434443 !important;
+  font-family: 'Signika',' sans-serif' !important;
+  font-size: 1.2rem !important;
+}
+
+.css-1km1ehz{
+  color: #434443 !important;
+  font-family: 'Signika',' sans-serif' !important;
+  font-size: 1rem !important;
+}
+
+.css-67l5gl.Mui-expanded::before{
+  opacity: 1 !important;
+}
+
+@media (max-width: 500px){
+  .css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input.css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input.css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input{
+    font-size: 1.8rem !important;
+  }
+
+  .css-kk1bwy-MuiButtonBase-root-MuiMenuItem-root{
+    color: #434443 !important;
+    font-family: 'Signika',' sans-serif' !important;
+    font-size: 1.8rem !important;
+  }
+}

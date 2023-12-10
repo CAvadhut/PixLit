@@ -1,0 +1,305 @@
+1. Font size
+2. backword and forward icon
+3. Footer add on another pages
+4. Change image size
+5. shadow background 
+6. croping
+
+new
+1. Backword Icon not provided on slider
+2. backword arrow icon not provided
+3. down arrow
+4. slider css or icon not provided
+5. Lock icon open and closed
+6. Rotate and Brightness icon svg is blank
+
+Remove functionality
+1. Remove some Basic Tools from Image Enhancement and front end functionality 
+2. Remove Filter from B/W image and front end functionality 
+3. Remove Image Resize from background Remover and front end functionality 
+3. Remove Image Scalling from Resize Image
+4. Resize Image backend functionality
+
+Queries
+Home page Product Demo option not align with toggle
+Home Opensource background image not fit in container
+Upload Image page font size looking very small on another screen
+Image Editing sidebar not looks good with scroll bar
+When I will set shadow on image background how will showing
+How to add Brightness on clicking icon
+Login background image issue
+
+
+3024X1964
+
+Background Image
+1. implement color picker
+
+max cm width 10
+max in width 5
+
+
+1. hero section space and color
+2. product demo sub heading (Check our product demostration)
+3. product demo paragraph and prime feature paragraph
+4. product demo space
+5. choose your plan font issue
+6. Footer font size
+
+
+1. product demo image size
+2. plan icon
+3. image 
+4. dropdown
+
+
+1.login logo image
+2. seen color different
+3. Not perfect size design of slider
+4. black white image
+5. plan icon
+6. login page background image
+7. line two css on login page
+
+fix issue
+
+active navbar - done
+Asking for loader - done
+talk about login background image - done
+talk about slider below div and  - done
+add Home in navbar - done
+Lazy Loading - inprogress
+
+fix slider margin - done
+remove resizing and image captioning from product Demo - done
+subscribe font style - done
+footer margin - done
+1536 resolution - done
+
+on click back navbar hiding
+image aspect ratio fix
+upload image -> preview on returning backfrom browser NAVBAR VANISHES => done
+resize textbox textarea in custom => done
+exposure: too sensitive
+change font color on image edit sidebar
+
+
+Fix issues
+
+crop image
+set validation on image resizing
+set slider on images - done
+set Lazy Loading - done
+disable dropdown while not clicking on sidebar - done
+set background color onclick instagram size - done
+Fix 90 degree rotation height width - done
+disable sidebar buttons
+Set limit on input field
+Remove any from all code - done
+Exposure functionality image enhancement
+Preserve Slider value
+
+pending and dependencies task
+Product demo images on click
+discusss about slider image on black and white images page
+set three images on one toggle enabel related
+
+Changes
+timer on slider - done
+set images functionality on product demo - done
+View question and answer at a time - done
+
+Exposure
+filter: contrast(80%) brightness(60%);
+filter: contrast(80%) brightness(100%);
+filter: contrast(80%) brightness(120%);
+
+error messages:
+Social Media -> Please select Image ratio
+Custom -> Please enter Image dimensions
+
+integer valve in width px
+b/w image
+border radius
+center image
+
+Pop up
+Tooptip
+GIF
+
+New Changes branch name
+feature/update-new-changes
+feature/update_api_changes
+
+fetch(
+            "https://2133-106-213-83-71.ngrok-free.app/process_colouring/",
+            {
+              method: "POST",
+              body: formData,
+              // Add any necessary headers and request data here
+            }
+          )
+            .then((response) => {
+              // Check the response content type
+              const contentType = response.headers.get("content-type");
+
+              if (contentType?.includes("application/json")) {
+                // Handle JSON response
+                return response.json();
+              } else if (contentType?.includes("image/png")) {
+                // Handle image response
+                return response.blob();
+              } else {
+                // Handle other content types if needed
+                throw new Error("Unsupported content type: " + contentType);
+              }
+            })
+            .then((data) => {
+              if (data instanceof Blob) {
+                // Handle the image
+                const imageUrl = URL.createObjectURL(data); // Create a URL for the image blob
+                // Render the image using <img> or display it as needed
+                // For example:
+                const img = document.createElement("img");
+                img.src = imageUrl;
+                document.body.appendChild(img);
+                console.log(data, "aaaaaaaaaaaaaaaa");
+                //   console.log(response.data, "response1");
+                setFormatedImg(imageUrl);
+                setUpdateImage(data as File);
+                const reader = new FileReader();
+                reader.readAsDataURL(data);
+                reader.onload = () => {
+                  const base64 = reader.result;
+                  setConvertedImages({
+                    png: base64,
+                    jpg: base64,
+                    gif: base64,
+                  });
+                };
+                setUpdatedFileName(`coloured_${fileName}`);
+              } else {
+                // Handle the JSON response
+                console.log(data, "aaaaaaaaaaaaaaaa");
+                // You can update your React state or component with the JSON data
+              }
+            })
+            .catch((error) => {
+              console.error("Error fetching data:", error);
+            });
+
+
+Doubt
+1, 2, 3, 8, 10, 12, 15, 16, 17, 18, 20, 23
+background remover video
+
+Brightness/contrast option is not updating as the value 
+increases over Ui,it updating only after Apply button
+
+buglist Custom Video
+
+Image Enhancement issues video
+
+
+
+
+Fix issue
+  Basic Features
+    1. When user tries to save the format as Jpg it's considering 
+       as Jpeg format
+    2. By changing save image format in any Png,Jpg,Jpeg and 
+       Gif and applied crop format the Url is getting broken with 
+       white screen
+    3. While processing image overlaps over background text
+
+
+  Background remover
+    1. Reset button is disabled
+    2. Revert and cancel button is not working after applying the 
+       (all the basic tools crop,horizontal flip, etc)
+    3. While processing image overlaps over background text
+    4. User is not able to disable drop down via the arrow button
+    5. If user increases the scroll bar of contrast button automatically it increases same on basic tool scroll option
+
+  Image Enhancement
+    1. Reset button is disabled
+    2. Revert and cancel button is not working after applying the 
+       (all the basic tools crop,horizontal flip, etc)
+    3. While processing image overlaps over background text
+    4. User is not able to disable drop down via the arrow button
+    5. If user increases the scroll bar of contrast button automatically it increases same on basic tool scroll option
+
+  B/W Image to Colored Image
+    1. Revert and cancel button is not working after applying the 
+       (all the basic tools crop,horizontal flip, etc)
+    2. While processing image overlaps over background text
+
+  Resize
+  1. The Unit options should show first letter capital
+     Here, Pixel written in small letter
+  2. Entered data is getting vanished after pressing save and 
+     confirm button
+  3. While processing image overlaps over background text
+
+  You have not logged in, please login
+  button(login)
+  Don't have an account? sign up
+
+  79155B
+
+  # In resize image if user select only targeg format and click on save then API is failed
+
+  Brightness, contrast
+
+  HEIC file type image handling
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = (e.target.files && e.target.files[0]) || null;
+    setUploadedImg(undefined); // Reset uploadedImg variable
+    setUpdateImage(undefined); // Reset updateImage variable
+    setFormatedImg(null); // Reset formatedImg variable
+
+    if (file) {
+      const heicType = file.name.split(".")[1];
+      console.log(file, "aaaaaaaaaaa");
+      console.log(osName, "osName1", heicType);
+      if (
+        (file.type && file.type.startsWith("image/png")) ||
+        (file.type && file.type.startsWith("image/jpg")) ||
+        (file.type && file.type.startsWith("image/jpeg")) ||
+        (file.type && file.type.startsWith("image/webp")) ||
+        file.type && file.type.startsWith("image/heic")
+      ) {
+        console.log(osName, "osName4");
+        handleImageUpload(file);
+        setUpdateImage(file);
+        setUploadedImg(file);
+      } else if (
+        (file.type && file.type.startsWith("image/heif")) ||
+        heicType === "heic" ||
+        heicType === "HEIC"
+      ) {
+        if (osName === "Win32" || osName === "Win64" || osName === "Win64") {
+          setOpenDialog(true);
+          setErrorCode(416);
+        } else if (osName === "Linux x86_64" || osName === "Linux i686") {
+          console.log(osName, "osName2");
+          setOpenDialog(true);
+          setErrorCode(417);
+        } else {
+          console.log(osName, "osName3");
+          handleImageUpload(file);
+          setUpdateImage(file);
+          setUploadedImg(file);
+        }
+      } else {
+        setOpenDialog(true);
+        setErrorCode(415);
+      }
+
+    }
+  };
+
+  Social Media Account
+
+  This is the most lateral left shift / right shift
+  this is the most lateral up shift  / down shift
