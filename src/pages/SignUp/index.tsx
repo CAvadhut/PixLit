@@ -92,7 +92,7 @@ const SignUp = () => {
   const handleEmailKeyPress = (
     event: React.KeyboardEvent<HTMLInputElement>
   ) => {
-    const invalidChars = ["+", "-"];
+    const invalidChars = ["+"];
     if (email.length > 50 || invalidChars.includes(event.key)) {
       event.preventDefault();
     }
