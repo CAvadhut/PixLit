@@ -79,7 +79,6 @@ const Footer: React.FC<IProps> = () => {
                   className="footer-para"
                   onClick={() => {
                     navigate("/contact-us");
-                    setOpenDropDown((prev) => !prev);
                   }}
                 >
                   Contact Us
