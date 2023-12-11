@@ -119,6 +119,12 @@ const Footer: React.FC<IProps> = () => {
                 >
                   Background Remover
                 </p>
+                <p
+                  className="footer-para"
+                  onClick={() => navigate("/basictools")}
+                >
+                  Basic Features
+                </p>
               </Grid>
               <Grid
                 item
