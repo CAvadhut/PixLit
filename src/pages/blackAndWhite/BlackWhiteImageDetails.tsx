@@ -165,7 +165,7 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
                       : imgFormat === "jpg"
                       ? convertedImages.jpg?.toString()
                       : imgFormat === "jpeg"
-                      ? convertedImages.jpeg?.toString()
+                      ? convertedImages.jpg?.toString()
                       : convertedImages.png?.toString()
                     : formatedImg?.toString()
                 }

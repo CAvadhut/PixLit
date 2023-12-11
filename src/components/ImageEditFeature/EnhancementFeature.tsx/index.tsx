@@ -262,12 +262,12 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
     if (props) {
       setOnHover && setOnHover(false);
       setCropImage(false);
-      setConvertedImages({
-        png: "",
-        jpg: "",
-        gif: "",
-        jpeg: ""
-      });
+      // setConvertedImages({
+      //   png: "",
+      //   jpg: "",
+      //   gif: "",
+      //   jpeg: ""
+      // });
       setIconIndex(null);
       setEnableIcons(false);
       setImgFormat("png");
