@@ -20,6 +20,7 @@ const ImageEnhancementDetails: React.FC<IProps> = () => {
     png: "",
     jpg: "",
     gif: "",
+    jpeg: ""
   });
   const [cropImage, setCropImage] = useState<boolean>(false);
   const [iconIndex, setIconIndex] = useState<number | null>(null);
@@ -160,6 +161,8 @@ const ImageEnhancementDetails: React.FC<IProps> = () => {
                       ? convertedImages.png?.toString()
                       : imgFormat === "jpg"
                       ? convertedImages.jpg?.toString()
+                      : imgFormat === "jpeg"
+                      ? convertedImages.jpeg?.toString()
                       : convertedImages.png?.toString()
                     : formatedImg?.toString()
                 }

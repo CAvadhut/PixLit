@@ -17,6 +17,7 @@ const ResizeImage: React.FC<IProps> = () => {
     png: "",
     jpg: "",
     gif: "",
+    jpeg: ""
   });
   const [imageDimensions, setImageDimensions] = useState<ImageDimension>({
     width: 0,
@@ -87,6 +88,7 @@ const ResizeImage: React.FC<IProps> = () => {
               setActiveItemIndex={setActiveItemIndex}
               setHideSidebar={setHideSidebar}
               hideSidebar={hideSidebar}
+              setImageFormat={setImageFormat}
             />
           </Box>
         ) : (
@@ -111,6 +113,7 @@ const ResizeImage: React.FC<IProps> = () => {
                 setActiveItemIndex={setActiveItemIndex}
                 setHideSidebar={setHideSidebar}
                 hideSidebar={hideSidebar}
+                setImageFormat={setImageFormat}
               />
             </Box>
 
@@ -197,6 +200,8 @@ const ResizeImage: React.FC<IProps> = () => {
                       ? convertedImages.png?.toString()
                       : imgFormat === "jpg"
                       ? convertedImages.jpg?.toString()
+                      : imgFormat === "jpeg"
+                      ? convertedImages.jpeg?.toString()
                       : convertedImages.png?.toString()
                     : image?.toString()
                 }

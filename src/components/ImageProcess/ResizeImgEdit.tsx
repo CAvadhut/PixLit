@@ -28,6 +28,7 @@ interface IProp {
   setActiveInstagramIndex: (activeInstagramIndex: number) => void;
   setHideSidebar: (hideSidebar: boolean) => void;
   hideSidebar: boolean;
+  setImageFormat?: (imageFormate: string) => void;
 }
 
 const ResizeImgEdit: React.FC<IProp> = ({
@@ -49,6 +50,7 @@ const ResizeImgEdit: React.FC<IProp> = ({
   setActiveInstagramIndex,
   setHideSidebar,
   hideSidebar,
+  setImageFormat,
 }) => {
   const [openDialog, setOpenDialog] = useState(false);
   const [errorCode, setErrorCode] = useState<number>(0);
@@ -169,6 +171,7 @@ const ResizeImgEdit: React.FC<IProp> = ({
       png: "",
       jpg: "",
       gif: "",
+      jpeg: ""
     });
     setSelectedSize("Instagram");
     setActiveItemIndex && setActiveItemIndex(-1);
@@ -176,6 +179,7 @@ const ResizeImgEdit: React.FC<IProp> = ({
     setActiveInstagramIndex && setActiveInstagramIndex(-1);
     setActiveLinkedInIndex && setActiveLinkedInIndex(-1);
     setValue(true);
+    setImageFormat && setImageFormat("png");
   };
 
   const revertAllChanges = () => {
@@ -188,6 +192,7 @@ const ResizeImgEdit: React.FC<IProp> = ({
       png: "",
       jpg: "",
       gif: "",
+      jpeg: ""
     });
     setImage("");
     setSelectedSize("Instagram");
@@ -197,6 +202,7 @@ const ResizeImgEdit: React.FC<IProp> = ({
     setActiveLinkedInIndex && setActiveLinkedInIndex(-1);
     setHideSidebar(false);
     setValue(false);
+    setImageFormat && setImageFormat("png");
   };
 
   return (

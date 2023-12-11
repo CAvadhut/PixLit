@@ -170,6 +170,7 @@ const BasicToolProcess: React.FC<IProp> = ({
       png: "",
       jpg: "",
       gif: "",
+      jpeg: ""
     });
     setImage("");
     setIconIndex && setIconIndex(null);
@@ -193,6 +194,7 @@ const BasicToolProcess: React.FC<IProp> = ({
       png: "",
       jpg: "",
       gif: "",
+      jpeg: ""
     });
     setEnableIcons && setEnableIcons(false);
   };

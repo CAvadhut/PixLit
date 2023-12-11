@@ -18,25 +18,26 @@ const ImageEnhancementDetails: React.FC<IProps> = () => {
   const [updateImage, setUpdateImage] = useState<File | undefined>();
   const [formatedImg, setFormatedImg] = useState<string | ArrayBuffer | null>(
     ""
-    );
-    const [convertedImages, setConvertedImages] = useState<ConvertedImages>({
-      png: "",
-      jpg: "",
-      gif: "",
-    });
-    const [loading, setLoading] = useState<boolean>(false);
-    const [backgroundBoxIndex, setBackgroundBoxIndex] = useState<number | null>(
-      null
-      );
-      const [shadowBoxIndex, setshadowBoxIndex] = useState<number | null>(null);
-      const [credits, setCredits] = useState<number | undefined>(undefined);
-      const [enableIcons, setEnableIcons] = useState<boolean>(false);
-      const [hideSidebar, setHideSidebar] = useState(false);
-      const [fileName, setFileName] = useState<string>("");
-      const [updatedFileName, setUpdatedFileName] = useState<string>("");
-      const contextValue = useContext(CreateContext);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-      const setValue = contextValue ? contextValue.setValue : () => {};
+  );
+  const [convertedImages, setConvertedImages] = useState<ConvertedImages>({
+    png: "",
+    jpg: "",
+    gif: "",
+    jpeg: "",
+  });
+  const [loading, setLoading] = useState<boolean>(false);
+  const [backgroundBoxIndex, setBackgroundBoxIndex] = useState<number | null>(
+    null
+  );
+  const [shadowBoxIndex, setshadowBoxIndex] = useState<number | null>(null);
+  const [credits, setCredits] = useState<number | undefined>(undefined);
+  const [enableIcons, setEnableIcons] = useState<boolean>(false);
+  const [hideSidebar, setHideSidebar] = useState(false);
+  const [fileName, setFileName] = useState<string>("");
+  const [updatedFileName, setUpdatedFileName] = useState<string>("");
+  const contextValue = useContext(CreateContext);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const setValue = contextValue ? contextValue.setValue : () => {};
 
   useEffect(() => {
     if (formatedImg) {
@@ -165,10 +166,13 @@ const ImageEnhancementDetails: React.FC<IProps> = () => {
                 src={
                   convertedImages.gif?.toString() !== "" ||
                   convertedImages.jpg?.toString() !== "" ||
+                  convertedImages.jpeg?.toString() !== "" ||
                   convertedImages.png?.toString() !== ""
                     ? imgFormat === "png"
                       ? convertedImages.png?.toString()
                       : imgFormat === "jpg"
+                      ? convertedImages.jpg?.toString()
+                      : imgFormat === "jpeg"
                       ? convertedImages.jpg?.toString()
                       : convertedImages.png?.toString()
                     : formatedImg?.toString()
