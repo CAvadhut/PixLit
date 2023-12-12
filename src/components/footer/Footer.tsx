@@ -46,7 +46,7 @@ const Footer: React.FC<IProps> = () => {
             >
               <Grid item xs={12} sm={4} md={3.8}>
                 <Box width={"75%"}>
-                  <img onClick={() => scrollToTopHome()} className="footer-logo" src={Logo} />
+                  <img onClick={() => scrollToTopHome()} style={{cursor:"pointer"}} src={Logo} />
                   <p className="footer-sub-heading">
                     PixLit is a state of the art photo or image processing
                     platform equipped with photo resizing, colorizing black and
