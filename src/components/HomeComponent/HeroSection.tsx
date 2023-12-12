@@ -20,7 +20,7 @@ const HeroSection = () => {
       /* you can also use 'auto' behaviour 
          in place of 'smooth' */
     });
-    setOpenDropDown(prev => !prev);
+    setOpenDropDown((prev: boolean) => !prev);
   };
 
   useEffect(() => {
