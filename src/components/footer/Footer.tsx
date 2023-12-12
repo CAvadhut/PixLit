@@ -22,7 +22,7 @@ const Footer: React.FC<IProps> = () => {
       /* you can also use 'auto' behaviour 
          in place of 'smooth' */
     });
-    setOpenDropDown((prev) => !prev);
+    setOpenDropDown((prev: boolean) => !prev);
   };
 
   const scrollToTopHome = () => {
@@ -134,7 +134,7 @@ const Footer: React.FC<IProps> = () => {
                 lg={2}
                 sx={muiStyle.footerBoxContainer}
               >
-                <p className="footer-heading">Contact Us</p>
+                <p className="footer-heading">Reach Out</p>
                 <p className="footer-para">
                   Galore Tech IT Park, 201,LMD Chowk, Bavdhan, Pune, Maharashtra
                   411021
