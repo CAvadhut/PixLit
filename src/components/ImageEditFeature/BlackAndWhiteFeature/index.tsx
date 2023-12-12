@@ -132,13 +132,15 @@ const BlackWhiteFeature: React.FC<IProps> = ({
             }
 
             const pngUrl = transformedCanvas.toDataURL("image/png");
-            const jpgUrl = transformedCanvas.toDataURL("image/jpeg");
+            const jpgUrl = transformedCanvas.toDataURL("image/jpg");
+            const jpegUrl = transformedCanvas.toDataURL("image/jpeg");
             const gifUrl = transformedCanvas.toDataURL("image/gif");
 
             setConvertedImages({
               png: pngUrl,
               jpg: jpgUrl,
               gif: gifUrl,
+              jpeg: jpegUrl
             });
             setCropImage(false);
           };
@@ -225,6 +227,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
         png: "",
         jpg: "",
         gif: "",
+        jpeg: ""
       });
       setSaveConfirm(false);
       setBrightnessValue(100);
@@ -243,11 +246,12 @@ const BlackWhiteFeature: React.FC<IProps> = ({
     if (props) {
       setOnHover && setOnHover(false);
       setCropImage(false);
-      setConvertedImages({
-        png: "",
-        jpg: "",
-        gif: "",
-      });
+      // setConvertedImages({
+      //   png: "",
+      //   jpg: "",
+      //   gif: "",
+      //   jpeg: ""
+      // });
       setIconIndex(null);
       setEnableIcons(false);
       setImgFormat("png");

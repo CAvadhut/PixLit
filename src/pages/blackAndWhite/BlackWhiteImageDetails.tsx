@@ -20,6 +20,7 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
     png: "",
     jpg: "",
     gif: "",
+    jpeg: ""
   });
   const [cropImage, setCropImage] = useState<boolean>(false);
   const [updateImage, setUpdateImage] = useState<File | undefined>();
@@ -162,6 +163,8 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
                     ? imgFormat === "png"
                       ? convertedImages.png?.toString()
                       : imgFormat === "jpg"
+                      ? convertedImages.jpg?.toString()
+                      : imgFormat === "jpeg"
                       ? convertedImages.jpg?.toString()
                       : convertedImages.png?.toString()
                     : formatedImg?.toString()

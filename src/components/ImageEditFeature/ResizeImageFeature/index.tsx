@@ -217,6 +217,7 @@ const ResizeImageFeature: React.FC<IProps> = ({
                 png: base64,
                 jpg: base64,
                 gif: base64,
+                jpeg: base64
               });
             };
             setUpdatedFileName(`processed_${fileName}`);
@@ -558,6 +559,7 @@ const ResizeImageFeature: React.FC<IProps> = ({
       png: "",
       jpg: "",
       gif: "",
+      jpeg: ""
     });
   };
 
@@ -591,6 +593,7 @@ const ResizeImageFeature: React.FC<IProps> = ({
         png: "",
         jpg: "",
         gif: "",
+        jpeg: ""
       });
       setSaveConfirm(false);
       setInstagramHeight(undefined);

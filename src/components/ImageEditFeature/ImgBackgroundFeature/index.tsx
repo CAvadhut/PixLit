@@ -109,13 +109,15 @@ const BackgroundFeature: React.FC<IProps> = ({
               ctx.drawImage(image, 0, 0);
 
               const pngUrl = canvas.toDataURL("image/png");
-              const jpgUrl = canvas.toDataURL("image/jpeg");
+              const jpegUrl = canvas.toDataURL("image/jpeg");
+              const jpgUrl = canvas.toDataURL("image/jpg");
               const gifUrl = canvas.toDataURL("image/gif");
 
               setConvertedImages({
                 png: pngUrl,
                 jpg: jpgUrl,
                 gif: gifUrl,
+                jpeg: jpegUrl
               });
             }
           };
@@ -206,11 +208,13 @@ const BackgroundFeature: React.FC<IProps> = ({
 
   const handleCancel = () => {
     setOnHover && setOnHover(false);
-    setConvertedImages({
-      png: "",
-      jpg: "",
-      gif: "",
-    });
+    // setConvertedImages({
+    //   png: "",
+    //   jpg: "",
+    //   gif: "",
+    //   jpeg: ""
+    // });
+    setEnableIcons(false);
     setBgColorPicker(false);
     setShadowColorPicker(false);
     setBackgroundColor("");
@@ -229,6 +233,7 @@ const BackgroundFeature: React.FC<IProps> = ({
       png: "",
       jpg: "",
       gif: "",
+      jpeg: ""
     });
     setBgColorPicker(false);
     setShadowColorPicker(false);
@@ -305,6 +310,15 @@ const BackgroundFeature: React.FC<IProps> = ({
     setImageOpacity(200);
     setBlurCount(100);
   };
+
+  useEffect(()=>{
+    console.log(enableIcons ||
+      imageFormate !== "png" ||
+      blurCount !== 100 ||
+      verticalShadow !== 100 ||
+      horizontalShadow !== 100 ||
+      imageOpacity !== 200, 'aaaaaaaaaaa', enableIcons, imageFormate, blurCount, verticalShadow, horizontalShadow, imageOpacity);
+  },[blurCount, enableIcons, horizontalShadow, imageFormate, imageOpacity, verticalShadow]);
 
   return (
     <>
@@ -644,7 +658,7 @@ const BackgroundFeature: React.FC<IProps> = ({
             <>
               {(enableIcons ||
                 imageFormate !== "png" ||
-                blurCount !== 50 ||
+                blurCount !== 100 ||
                 verticalShadow !== 100 ||
                 horizontalShadow !== 100 ||
                 imageOpacity !== 200) && (

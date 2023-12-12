@@ -19,6 +19,7 @@ const BasicToolDetails: React.FC<IProps> = () => {
     png: "",
     jpg: "",
     gif: "",
+    jpeg: ""
   });
   const cropperRef = useRef<any>(null);
   const [cropImage, setCropImage] = useState<boolean>(false);
@@ -192,6 +193,8 @@ const BasicToolDetails: React.FC<IProps> = () => {
                         ? imgFormat === "png"
                           ? convertedImages.png?.toString()
                           : imgFormat === "jpg"
+                          ? convertedImages.jpg?.toString()
+                          : imgFormat === "jpeg"
                           ? convertedImages.jpg?.toString()
                           : convertedImages.png?.toString()
                         : image?.toString()

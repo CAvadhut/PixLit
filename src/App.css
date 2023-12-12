@@ -1191,6 +1191,13 @@ output {
   letter-spacing: 0.64px;
 }
 
+.footer-para-two {
+  font-size: 0.9rem;
+  color: #babcbe;
+  margin: 2px;
+  letter-spacing: 0.64px;
+}
+
 .footer-sub-heading {
   font-size: 0.92rem;
   letter-spacing: 0.64px;

@@ -22,7 +22,7 @@ const Footer: React.FC<IProps> = () => {
       /* you can also use 'auto' behaviour 
          in place of 'smooth' */
     });
-    setOpenDropDown((prev) => !prev);
+    setOpenDropDown((prev: boolean) => !prev);
   };
 
   const scrollToTopHome = () => {
@@ -46,7 +46,7 @@ const Footer: React.FC<IProps> = () => {
             >
               <Grid item xs={12} sm={4} md={3.8}>
                 <Box width={"75%"}>
-                  <img className="footer-logo" src={Logo} />
+                  <img onClick={() => scrollToTopHome()} style={{cursor:"pointer"}} src={Logo} />
                   <p className="footer-sub-heading">
                     PixLit is a state of the art photo or image processing
                     platform equipped with photo resizing, colorizing black and
@@ -79,7 +79,7 @@ const Footer: React.FC<IProps> = () => {
                   className="footer-para"
                   onClick={() => {
                     navigate("/contact-us");
-                    setOpenDropDown((prev) => !prev);
+                    setOpenDropDown(false);
                   }}
                 >
                   Contact Us
@@ -97,31 +97,31 @@ const Footer: React.FC<IProps> = () => {
                 <p className="footer-heading">Features</p>
                 <p
                   className="footer-para"
-                  onClick={() => navigate("/b/w-color")}
+                  onClick={() => {navigate("/b/w-color"); setOpenDropDown(false);}}
                 >
                   B/W to Color feature
                 </p>
                 <p
                   className="footer-para"
-                  onClick={() => navigate("/resize-image")}
+                  onClick={() => {navigate("/resize-image"); setOpenDropDown(false);}}
                 >
                   Resizing Image
                 </p>
                 <p
                   className="footer-para"
-                  onClick={() => navigate("/image-enhancement")}
+                  onClick={() => {navigate("/image-enhancement"); setOpenDropDown(false);}}
                 >
                   Image Enhancement
                 </p>
                 <p
                   className="footer-para"
-                  onClick={() => navigate("/background-remover")}
+                  onClick={() => {navigate("/background-remover"); setOpenDropDown(false);}}
                 >
                   Background Remover
                 </p>
                 <p
                   className="footer-para"
-                  onClick={() => navigate("/basictools")}
+                  onClick={() => {navigate("/basictools"); setOpenDropDown(false);}}
                 >
                   Basic Features
                 </p>
@@ -135,13 +135,13 @@ const Footer: React.FC<IProps> = () => {
                 lg={2}
                 sx={muiStyle.footerBoxContainer}
               >
-                <p className="footer-heading">Contact Us</p>
-                <p className="footer-para">
+                <p className="footer-heading">Reach Out</p>
+                <p className="footer-para-two">
                   Galore Tech IT Park, 201,LMD Chowk, Bavdhan, Pune, Maharashtra
                   411021
                 </p>
-                <p className="footer-para">pixlit@gmail.com</p>
-                <p className="footer-para">9999999999</p>
+                <p className="footer-para-two">pixlit@gmail.com</p>
+                <p className="footer-para-two">9999999999</p>
               </Grid>
             </Grid>
           </Grid>

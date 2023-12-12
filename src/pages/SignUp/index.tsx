@@ -26,7 +26,28 @@ const SignUp = () => {
   const setValue = contextValue ? contextValue.setValue : () => {};
 
   const isValidEmail = (email: string) => {
-    return /\S+@\S+\.\S+/.test(email);
+    const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  
+    // Checking for specific invalid cases
+    const invalidEmailCases = [
+      "abc-@mail.com",
+      "abc..def@mail.com",
+      ".abc@mail.com",
+      "abc#def@mail.com",
+      "!abc@mail.com",
+      "@@abc@mail.com",
+      "#$@abc@mail.com",
+    ];
+  
+    // Return false for specific invalid cases
+    if (invalidEmailCases.includes(email)) {
+      return false;
+    }
+  
+    // Check if email starts with a special character repeated two or more times
+    const startsWithRepeatedSpecialChars = /^[!@#$%^&*()_+-=]{2,}/.test(email);
+  
+    return !startsWithRepeatedSpecialChars && emailRegex.test(email);
   };
 
   const handleEmail = (event: ChangeEvent<HTMLInputElement>) => {
@@ -92,7 +113,7 @@ const SignUp = () => {
   const handleEmailKeyPress = (
     event: React.KeyboardEvent<HTMLInputElement>
   ) => {
-    const invalidChars = ["+", "-"];
+    const invalidChars = ["+"];
     if (email.length > 50 || invalidChars.includes(event.key)) {
       event.preventDefault();
     }

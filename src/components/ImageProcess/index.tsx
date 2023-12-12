@@ -149,6 +149,7 @@ const ImageProcess: React.FC<IProp> = ({
                 png: base64,
                 jpg: base64,
                 gif: base64,
+                jpeg: base64,
               });
             };
             if (blackWhiteImg) {
@@ -296,6 +297,7 @@ const ImageProcess: React.FC<IProp> = ({
       png: "",
       jpg: "",
       gif: "",
+      jpeg: ""
     });
     setImage("");
     setIconIndex && setIconIndex(null);
@@ -326,6 +328,7 @@ const ImageProcess: React.FC<IProp> = ({
         png: "",
         jpg: "",
         gif: "",
+        jpeg: ""
       });
     }
   };

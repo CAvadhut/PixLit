@@ -2,6 +2,7 @@ export interface ConvertedImages {
   png: string | ArrayBuffer | null;
   jpg: string | ArrayBuffer | null;
   gif: string | ArrayBuffer | null;
+  jpeg: string | ArrayBuffer | null;
 }
 
 export interface ImageDimension {

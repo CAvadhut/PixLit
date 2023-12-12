@@ -253,7 +253,7 @@ const Navbar = () => {
                           </Box>
                         </details>
                       </div>
-                      <NavLink to={"/contact-us"}>
+                      <NavLink to={"/contact-us"} onClick={()=>setOpenDropDown(false)}>
                         <p className="navbar-item">Contact Us</p>
                       </NavLink>
                       <Box
@@ -277,13 +277,13 @@ const Navbar = () => {
                           <>
                             <button
                               className="login-btn"
-                              onClick={() => navigate("./login")}
+                              onClick={() => {navigate("./login"); setOpenDropDown(false)}}
                             >
                               Sign In
                             </button>
                             <button
                               className="signup-btn"
-                              onClick={() => navigate("/sign-up")}
+                              onClick={() => {navigate("/sign-up"); setOpenDropDown(false)}}
                             >
                               Sign Up
                             </button>
