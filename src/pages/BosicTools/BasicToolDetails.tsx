@@ -19,7 +19,7 @@ const BasicToolDetails: React.FC<IProps> = () => {
     png: "",
     jpg: "",
     gif: "",
-    jpeg: ""
+    jpeg: "",
   });
   const cropperRef = useRef<any>(null);
   const [cropImage, setCropImage] = useState<boolean>(false);
@@ -139,6 +139,7 @@ const BasicToolDetails: React.FC<IProps> = () => {
             display={"flex"}
             justifyContent={"center"}
             alignItems={"center"}
+            sx={{ userSelect: "none" }}
             pt={15}
           >
             {cropImage ? (

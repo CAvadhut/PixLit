@@ -1576,6 +1576,7 @@ output {
   color: #5f5f5f;
   margin: 3px;
   text-align: center;
+  user-select: none;
 }
 
 .ratio-size {
@@ -2111,6 +2112,7 @@ output {
 
   .ratio-txt {
     font-size: 1rem;
+    user-select: none;
   }
 
   .save-target-txt {
