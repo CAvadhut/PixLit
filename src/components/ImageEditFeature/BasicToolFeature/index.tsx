@@ -248,7 +248,7 @@ const BasicToolFeature: React.FC<IProps> = ({
               }
 
               const pngUrl = transformedCanvas.toDataURL("image/png");
-              const jpgUrl = transformedCanvas.toDataURL("image/jpg");
+              const jpgUrl = transformedCanvas.toDataURL("image/jpeg");
               const jpegUrl = transformedCanvas.toDataURL("image/jpeg");
               const gifUrl = transformedCanvas.toDataURL("image/gif");
 

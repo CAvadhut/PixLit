@@ -294,15 +294,7 @@ const BasicToolProcess: React.FC<IProp> = ({
                   >
                     <img
                       src={
-                        convertedImages.gif?.toString() !== "" ||
-                        convertedImages.jpg?.toString() !== "" ||
-                        convertedImages.png?.toString() !== ""
-                          ? imageFormat === "png"
-                            ? convertedImages.png?.toString()
-                            : imageFormat === "jpg"
-                            ? convertedImages.jpg?.toString()
-                            : convertedImages.png?.toString()
-                          : image.toString()
+                         image.toString()
                       }
                       alt="Preview"
                       style={{

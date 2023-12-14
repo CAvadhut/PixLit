@@ -13,7 +13,7 @@ interface IProps {}
 const BasicToolDetails: React.FC<IProps> = () => {
   const [image, setImage] = useState<string | ArrayBuffer | null>(null);
   const [onHover, setOnHover] = useState<boolean>(false);
-  const [imgFormat, setImageFormat] = useState<string>("png");
+  const [imgFormat, setImageFormat] = useState<string>("jpg");
   const [updateImage, setUpdateImage] = useState<File | undefined>();
   const [convertedImages, setConvertedImages] = useState<ConvertedImages>({
     png: "",
