@@ -12,8 +12,12 @@ interface IProps {}
 
 const BasicToolDetails: React.FC<IProps> = () => {
   const [image, setImage] = useState<string | ArrayBuffer | null>(null);
+  const [updatedImage, setUpdatedImage] = useState<string | ArrayBuffer | null>(
+    null
+  );
   const [onHover, setOnHover] = useState<boolean>(false);
-  const [imgFormat, setImageFormat] = useState<string>("jpg");
+  const [uploadImgFormat , setUploadImgFormat] = useState<string>("");
+  const [imgFormat, setImageFormat] = useState<string>(uploadImgFormat);
   const [updateImage, setUpdateImage] = useState<File | undefined>();
   const [convertedImages, setConvertedImages] = useState<ConvertedImages>({
     png: "",
@@ -66,6 +70,10 @@ const BasicToolDetails: React.FC<IProps> = () => {
               fileName={fileName}
               setUpdatedFileName={setUpdatedFileName}
               updatedFileName={updatedFileName}
+              setUpdatedImage={setUpdatedImage}
+              updatedImage={updatedImage}
+              setUploadImgFormat={setUploadImgFormat}
+              uploadImgFormat={uploadImgFormat}
             />
           </Box>
         ) : (
@@ -90,6 +98,10 @@ const BasicToolDetails: React.FC<IProps> = () => {
                 fileName={fileName}
                 setUpdatedFileName={setUpdatedFileName}
                 updatedFileName={updatedFileName}
+                setUpdatedImage={setUpdatedImage}
+                updatedImage={updatedImage}
+                setUploadImgFormat={setUploadImgFormat}
+                uploadImgFormat={uploadImgFormat}
               />
             </Box>
             {image && (
@@ -126,6 +138,9 @@ const BasicToolDetails: React.FC<IProps> = () => {
                     hideSidebar={hideSidebar}
                     setEnableIcons={setEnableIcons}
                     enableIcons={enableIcons}
+                    setUpdatedImage={setUpdatedImage}
+                    setUploadImgFormat={setUploadImgFormat}
+                    uploadImgFormat={uploadImgFormat}
                   />
                 </div>
               </>
@@ -149,14 +164,8 @@ const BasicToolDetails: React.FC<IProps> = () => {
                 ) : (
                   <Cropper
                     src={
-                      convertedImages.gif !== "" ||
-                      convertedImages.jpg !== "" ||
-                      convertedImages.png !== ""
-                        ? imgFormat === "png"
-                          ? convertedImages.png?.toString()
-                          : imgFormat === "jpg"
-                          ? convertedImages.jpg?.toString()
-                          : convertedImages.png?.toString()
+                      updatedImage?.toString()
+                        ? updatedImage.toString()
                         : image?.toString()
                     }
                     style={{
@@ -188,16 +197,8 @@ const BasicToolDetails: React.FC<IProps> = () => {
                   <img
                     className="upload-image"
                     src={
-                      convertedImages.gif !== "" ||
-                      convertedImages.jpg !== "" ||
-                      convertedImages.png !== ""
-                        ? imgFormat === "png"
-                          ? convertedImages.png?.toString()
-                          : imgFormat === "jpg"
-                          ? convertedImages.jpg?.toString()
-                          : imgFormat === "jpeg"
-                          ? convertedImages.jpg?.toString()
-                          : convertedImages.png?.toString()
+                      updatedImage?.toString()
+                        ? updatedImage.toString()
                         : image?.toString()
                     }
                     alt="Preview"
@@ -232,6 +233,9 @@ const BasicToolDetails: React.FC<IProps> = () => {
                 hideSidebar={hideSidebar}
                 setEnableIcons={setEnableIcons}
                 enableIcons={enableIcons}
+                setUpdatedImage={setUpdatedImage}
+                setUploadImgFormat={setUploadImgFormat}
+                uploadImgFormat={uploadImgFormat}
               />
             </div>
           </Box>

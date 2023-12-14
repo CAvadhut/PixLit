@@ -28,6 +28,10 @@ interface IProp {
   fileName?: string;
   setUpdatedFileName?: (updatedFileName: string) => void;
   updatedFileName?: string;
+  updatedImage: string | ArrayBuffer | null;
+  setUploadImgFormat: (uploadImgFormat: string) => void;
+  uploadImgFormat: string;
+  setUpdatedImage: (image: string | ArrayBuffer | null) => void;
 }
 
 const BasicToolProcess: React.FC<IProp> = ({
@@ -38,7 +42,7 @@ const BasicToolProcess: React.FC<IProp> = ({
   onHover,
   imageFormat,
   setUpdateImage,
-  convertedImages,
+  // convertedImages,
   setConvertedImages,
   setIconIndex,
   setHideSidebar,
@@ -47,6 +51,10 @@ const BasicToolProcess: React.FC<IProp> = ({
   setImageFormat,
   setFileName,
   fileName,
+  updatedImage,
+  setUploadImgFormat,
+  setUpdatedImage,
+  uploadImgFormat
   // setUpdatedFileName,
   // updatedFileName,
 }) => {
@@ -141,6 +149,8 @@ const BasicToolProcess: React.FC<IProp> = ({
 
   const handleImageUpload = (file: File) => {
     setFileName && setFileName(file.name.split(".")[0]);
+    setUploadImgFormat && setUploadImgFormat(file.name.split(".")[1].toLocaleLowerCase())
+    setImageFormat && setImageFormat(file.name.split(".")[1].toLocaleLowerCase())
     const reader = new FileReader();
 
     reader.onload = () => {
@@ -151,18 +161,44 @@ const BasicToolProcess: React.FC<IProp> = ({
   };
 
   const downloadImage = () => {
-    const convertedUrl =
-      imageFormat === "png"
-        ? convertedImages.png?.toString()
-        : imageFormat === "jpg"
-        ? convertedImages.jpg?.toString()
-        : convertedImages.gif?.toString();
-    if (convertedUrl) {
-      const a = document.createElement("a");
-      a.href = convertedUrl;
-      a.download = `processed_${fileName}.${imageFormat}`;
-      a.click();
+    // const convertedUrl =
+    //   imageFormat === "png"
+    //     ? convertedImages.png?.toString()
+    //     : imageFormat === "jpg"
+    //     ? convertedImages.jpg?.toString()
+    //     : convertedImages.gif?.toString();
+    // if (convertedUrl) {
+    //   const a = document.createElement("a");
+    //   a.href = convertedUrl;
+    //   a.download = `processed_${fileName}.${imageFormat}`;
+    //   a.click();
+    // }
+    // Convert base64 JPEG to Blob
+    if(updatedImage){
+      const img: any = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+  
+        const ctx = canvas.getContext('2d');
+        ctx && ctx.drawImage(img, 0, 0);
+  
+        // Convert canvas content to PNG
+        const pngData = canvas.toDataURL(imageFormat === 'png' ? 'image/png' : imageFormat === 'jpg' ? 'image/jpeg' : 'image/jpeg');
+  
+        // Create a temporary anchor element
+        const anchor = document.createElement('a');
+        anchor.href = pngData;
+        anchor.download = `processed_${fileName}.${imageFormat}`;
+  
+        // Trigger download
+        anchor.click();
+      };
+  
+      img.src = updatedImage;
     }
+    
   };
 
   const closeImage = () => {
@@ -172,12 +208,13 @@ const BasicToolProcess: React.FC<IProp> = ({
       gif: "",
       jpeg: ""
     });
+    setUpdatedImage && setUpdatedImage("")
     setImage("");
     setIconIndex && setIconIndex(null);
     setHideSidebar && setHideSidebar(false);
     setEnableIcons && setEnableIcons(false);
     setValue(false);
-    setImageFormat && setImageFormat("png");
+    setImageFormat && setImageFormat(uploadImgFormat);
   };
 
   const revertAllChanges = () => {
@@ -188,7 +225,7 @@ const BasicToolProcess: React.FC<IProp> = ({
   const confirmChanges = () => {
     setHideSidebar && setHideSidebar(false);
     setIconIndex && setIconIndex(null);
-    setImageFormat && setImageFormat("png");
+    setImageFormat && setImageFormat(uploadImgFormat);
     setValue(true);
     setConvertedImages({
       png: "",
@@ -196,6 +233,7 @@ const BasicToolProcess: React.FC<IProp> = ({
       gif: "",
       jpeg: ""
     });
+    setUpdatedImage("")
     setEnableIcons && setEnableIcons(false);
   };
 
@@ -294,7 +332,8 @@ const BasicToolProcess: React.FC<IProp> = ({
                   >
                     <img
                       src={
-                         image.toString()
+                        updatedImage?.toString() ? updatedImage.toString() 
+                        : image?.toString()
                       }
                       alt="Preview"
                       style={{
