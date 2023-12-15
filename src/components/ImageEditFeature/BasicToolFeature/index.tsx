@@ -268,7 +268,7 @@ const BasicToolFeature: React.FC<IProps> = ({
                   : uploadImgFormat === "jpg"
                   ? "image/jpeg"
                   : "image/jpeg",
-                1
+                0.2
               );
               setConvertedImages(jpegUrl);
               setCropImage(false);
@@ -394,7 +394,8 @@ const BasicToolFeature: React.FC<IProps> = ({
               ? "image/png"
               : imageFormate === "jpg"
               ? "image/jpeg"
-              : "image/jpeg"
+              : "image/jpeg",
+              0.99
           );
           setConvertedImages(pngData);
           setDownlodLoading(false);
