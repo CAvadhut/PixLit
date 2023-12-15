@@ -60,6 +60,7 @@ const BasicToolProcess: React.FC<IProp> = ({
 }) => {
   const [openDialog, setOpenDialog] = useState(false);
   const [errorCode, setErrorCode] = useState<number>(0);
+  const [downlodLoading , setDownlodLoading] = useState(false);
 
   const navigate = useNavigate();
   const contextValue = useContext(CreateContext);
@@ -174,9 +175,12 @@ const BasicToolProcess: React.FC<IProp> = ({
     //   a.click();
     // }
     // Convert base64 JPEG to Blob
+    
     if(updatedImage){
+      setDownlodLoading(true);
       const img: any = new Image();
       img.onload = function () {
+        const startTime = performance.now();
         const canvas = document.createElement('canvas');
         canvas.width = img.width;
         canvas.height = img.height;
@@ -185,7 +189,8 @@ const BasicToolProcess: React.FC<IProp> = ({
         ctx && ctx.drawImage(img, 0, 0);
   
         // Convert canvas content to PNG
-        const pngData = canvas.toDataURL(imageFormat === 'png' ? 'image/png' : imageFormat === 'jpg' ? 'image/jpeg' : 'image/jpeg');
+        const pngData = canvas.toDataURL(imageFormat === 'png' ? 'image/png' : imageFormat === 'jpg' ? 'image/jpeg' : 'image/jpeg', 0.5);
+        console.log(pngData,'pngData');
   
         // Create a temporary anchor element
         const anchor = document.createElement('a');
@@ -194,6 +199,10 @@ const BasicToolProcess: React.FC<IProp> = ({
   
         // Trigger download
         anchor.click();
+        const endTime = performance.now(); // Record end time
+      const downloadTime = endTime - startTime; // Calculate download time
+      console.log(`Image download time: ${downloadTime} milliseconds`);
+      setDownlodLoading(false);
       };
   
       img.src = updatedImage;
@@ -355,9 +364,12 @@ const BasicToolProcess: React.FC<IProp> = ({
           >
             <>
               {!onHover && hideSidebar && (
+                <div style={{display:"flex", justifyContent:"center", alignItems:"center"}}>
                 <button className="download-file" onClick={downloadImage}>
                   Download
                 </button>
+                {downlodLoading && <div className="loader"></div>}
+                </div>
               )}
               {hideSidebar && (
                 <button className="download-file" onClick={revertAllChanges}>
