@@ -164,7 +164,6 @@ const BasicToolFeature: React.FC<IProps> = ({
 
           // const pngUrl = transformedCanvas.toDataURL("image/png");
           // const jpgUrl = transformedCanvas.toDataURL("image/jpg");
-          console.log(uploadImgFormat, "uploadImgFormat1");
           const jpegUrl = transformedCanvas.toDataURL(
             uploadImgFormat === "png"
               ? "image/png"
@@ -272,7 +271,6 @@ const BasicToolFeature: React.FC<IProps> = ({
 
               // const pngUrl = transformedCanvas.toDataURL("image/png");
               // const jpgUrl = transformedCanvas.toDataURL("image/jpeg");
-              console.log(uploadImgFormat, "uploadImgFormat2");
               const jpegUrl = transformedCanvas.toDataURL(
                 uploadImgFormat === "png"
                   ? "image/png"

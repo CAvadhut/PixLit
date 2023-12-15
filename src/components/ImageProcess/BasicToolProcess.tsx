@@ -54,13 +54,13 @@ const BasicToolProcess: React.FC<IProp> = ({
   updatedImage,
   setUploadImgFormat,
   setUpdatedImage,
-  uploadImgFormat
+  uploadImgFormat,
   // setUpdatedFileName,
   // updatedFileName,
 }) => {
   const [openDialog, setOpenDialog] = useState(false);
   const [errorCode, setErrorCode] = useState<number>(0);
-  const [downlodLoading , setDownlodLoading] = useState(false);
+  const [downlodLoading, setDownlodLoading] = useState(false);
 
   const navigate = useNavigate();
   const contextValue = useContext(CreateContext);
@@ -150,8 +150,10 @@ const BasicToolProcess: React.FC<IProp> = ({
 
   const handleImageUpload = (file: File) => {
     setFileName && setFileName(file.name.split(".")[0]);
-    setUploadImgFormat && setUploadImgFormat(file.name.split(".")[1].toLocaleLowerCase())
-    setImageFormat && setImageFormat(file.name.split(".")[1].toLocaleLowerCase())
+    setUploadImgFormat &&
+      setUploadImgFormat(file.name.split(".")[1].toLocaleLowerCase());
+    setImageFormat &&
+      setImageFormat(file.name.split(".")[1].toLocaleLowerCase());
     const reader = new FileReader();
 
     reader.onload = () => {
@@ -175,39 +177,40 @@ const BasicToolProcess: React.FC<IProp> = ({
     //   a.click();
     // }
     // Convert base64 JPEG to Blob
-    
-    if(updatedImage){
+
+    if (updatedImage) {
       setDownlodLoading(true);
       const img: any = new Image();
       img.onload = function () {
-        const startTime = performance.now();
-        const canvas = document.createElement('canvas');
+        const canvas = document.createElement("canvas");
         canvas.width = img.width;
         canvas.height = img.height;
-  
-        const ctx = canvas.getContext('2d');
+
+        const ctx = canvas.getContext("2d");
         ctx && ctx.drawImage(img, 0, 0);
-  
+
         // Convert canvas content to PNG
-        const pngData = canvas.toDataURL(imageFormat === 'png' ? 'image/png' : imageFormat === 'jpg' ? 'image/jpeg' : 'image/jpeg', 0.5);
-        console.log(pngData,'pngData');
-  
+        const pngData = canvas.toDataURL(
+          imageFormat === "png"
+            ? "image/png"
+            : imageFormat === "jpg"
+            ? "image/jpeg"
+            : "image/jpeg",
+          0.5
+        );
+
         // Create a temporary anchor element
-        const anchor = document.createElement('a');
+        const anchor = document.createElement("a");
         anchor.href = pngData;
         anchor.download = `processed_${fileName}.${imageFormat}`;
-  
+
         // Trigger download
         anchor.click();
-        const endTime = performance.now(); // Record end time
-      const downloadTime = endTime - startTime; // Calculate download time
-      console.log(`Image download time: ${downloadTime} milliseconds`);
-      setDownlodLoading(false);
+        setDownlodLoading(false);
       };
-  
+
       img.src = updatedImage;
     }
-    
   };
 
   const closeImage = () => {
@@ -215,9 +218,9 @@ const BasicToolProcess: React.FC<IProp> = ({
       png: "",
       jpg: "",
       gif: "",
-      jpeg: ""
+      jpeg: "",
     });
-    setUpdatedImage && setUpdatedImage("")
+    setUpdatedImage && setUpdatedImage("");
     setImage("");
     setIconIndex && setIconIndex(null);
     setHideSidebar && setHideSidebar(false);
@@ -240,9 +243,9 @@ const BasicToolProcess: React.FC<IProp> = ({
       png: "",
       jpg: "",
       gif: "",
-      jpeg: ""
+      jpeg: "",
     });
-    setUpdatedImage("")
+    setUpdatedImage("");
     setEnableIcons && setEnableIcons(false);
   };
 
@@ -341,8 +344,9 @@ const BasicToolProcess: React.FC<IProp> = ({
                   >
                     <img
                       src={
-                        updatedImage?.toString() ? updatedImage.toString() 
-                        : image?.toString()
+                        updatedImage?.toString()
+                          ? updatedImage.toString()
+                          : image?.toString()
                       }
                       alt="Preview"
                       style={{
@@ -364,11 +368,18 @@ const BasicToolProcess: React.FC<IProp> = ({
           >
             <>
               {!onHover && hideSidebar && (
-                <div style={{display:"flex", justifyContent:"center", alignItems:"center"}}>
-                <button className="download-file" onClick={downloadImage}>
-                  Download
-                </button>
-                {downlodLoading && <div className="loader"></div>}
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap:"10px"
+                  }}
+                >
+                  <button className="download-file" onClick={downloadImage}>
+                    Download
+                  </button>
+                  {downlodLoading && <div className="loader" style={{marginTop:"15px"}}></div>}
                 </div>
               )}
               {hideSidebar && (
