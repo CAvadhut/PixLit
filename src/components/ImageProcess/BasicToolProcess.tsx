@@ -68,9 +68,140 @@ const BasicToolProcess: React.FC<IProp> = ({
   const handleDrop = (e: DragEvent) => {
     e.preventDefault();
     const file = (e.dataTransfer.files[0] as File) || null;
+    setUpdateImage(undefined);
     if (file) {
-      handleImageUpload(file);
-      setUpdateImage(file);
+      if (file.size / 1024 / 1024 >= 50) {
+        setOpenDialog(true);
+        setErrorCode(102);
+      } else if(file.size / 1024 / 1024 >= 11){
+         setErrorMsg(true);
+         const heicType = file.name.split(".")[1];
+        if (
+          (file.type && file.type.startsWith("image/png")) ||
+          (file.type && file.type.startsWith("image/jpg")) ||
+          (file.type && file.type.startsWith("image/jpeg")) ||
+          (file.type && file.type.startsWith("image/webp"))
+        ) {
+          handleImageUpload(file);
+          setUpdateImage(file);
+        } else if (
+          (file.type && file.type.startsWith("image/heif")) ||
+          heicType === "heic" ||
+          heicType === "HEIC" ||
+          (file.type && file.type.startsWith("image/heic"))
+        ) {
+          heic2any({
+            blob: file,
+            toType: "image/jpeg",
+            quality: 0.9, // Adjust the quality if needed
+          })
+            .then((convertedBlob: Blob | Blob[]) => {
+              if (Array.isArray(convertedBlob)) {
+                // Handle multiple Blobs if received
+                convertedBlob.forEach((blob: Blob, index: number) => {
+                  const convertedFile = new File(
+                    [blob],
+                    `${file.name}_${index}`,
+                    {
+                      type: "image/jpeg",
+                    }
+                  );
+                  handleImageUpload(convertedFile);
+                  // Handle other operations with individual blobs
+                  if (index === 0) {
+                    // Example: setting only the first blob as the update image
+                    setUpdateImage(convertedFile);
+                  }
+                });
+              } else {
+                // Handle single Blob
+                const convertedFile = new File([convertedBlob], file.name, {
+                  type: "image/jpeg",
+                });
+                handleImageUpload(convertedFile);
+                setUpdateImage(convertedFile);
+              }
+            })
+            .catch((error) => {
+              if (error.code === 1) {
+                handleImageUpload(file);
+                setUpdateImage(file);
+              }
+
+              console.error("Error converting HEIC to JPEG:", error);
+              // Handle conversion errors
+            });
+        } else {
+          setOpenDialog(true);
+          setErrorCode(415);
+          // You can add an error message or perform any other necessary action here
+        }
+        setTimeout(() => {
+          setErrorMsg(false);
+        }, 8000);
+      } else {
+        const heicType = file.name.split(".")[1];
+        if (
+          (file.type && file.type.startsWith("image/png")) ||
+          (file.type && file.type.startsWith("image/jpg")) ||
+          (file.type && file.type.startsWith("image/jpeg")) ||
+          (file.type && file.type.startsWith("image/webp"))
+        ) {
+          handleImageUpload(file);
+          setUpdateImage(file);
+        } else if (
+          (file.type && file.type.startsWith("image/heif")) ||
+          heicType === "heic" ||
+          heicType === "HEIC" ||
+          (file.type && file.type.startsWith("image/heic"))
+        ) {
+          heic2any({
+            blob: file,
+            toType: "image/jpeg",
+            quality: 0.9, // Adjust the quality if needed
+          })
+            .then((convertedBlob: Blob | Blob[]) => {
+              if (Array.isArray(convertedBlob)) {
+                // Handle multiple Blobs if received
+                convertedBlob.forEach((blob: Blob, index: number) => {
+                  const convertedFile = new File(
+                    [blob],
+                    `${file.name}_${index}`,
+                    {
+                      type: "image/jpeg",
+                    }
+                  );
+                  handleImageUpload(convertedFile);
+                  // Handle other operations with individual blobs
+                  if (index === 0) {
+                    // Example: setting only the first blob as the update image
+                    setUpdateImage(convertedFile);
+                  }
+                });
+              } else {
+                // Handle single Blob
+                const convertedFile = new File([convertedBlob], file.name, {
+                  type: "image/jpeg",
+                });
+                handleImageUpload(convertedFile);
+                setUpdateImage(convertedFile);
+              }
+            })
+            .catch((error) => {
+              if (error.code === 1) {
+                handleImageUpload(file);
+                setUpdateImage(file);
+              }
+
+              console.error("Error converting HEIC to JPEG:", error);
+              // Handle conversion errors
+            });
+        } else {
+          setOpenDialog(true);
+          setErrorCode(415);
+          // You can add an error message or perform any other necessary action here
+        }
+      }
     }
   };
 
