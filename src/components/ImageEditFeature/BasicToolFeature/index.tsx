@@ -31,6 +31,7 @@ interface IProps {
   setEnableIcons: (enableIcon: boolean) => void;
   enableIcons: boolean;
   setUpdatedImage: (image: string | ArrayBuffer | null) => void;
+  updatedImage: string | ArrayBuffer | null;
   setUploadImgFormat: (uploadImgFormat: string) => void;
   uploadImgFormat: string;
 }
@@ -53,6 +54,7 @@ const BasicToolFeature: React.FC<IProps> = ({
   enableIcons,
   setUpdatedImage,
   uploadImgFormat,
+  updatedImage,
   // setUploadImgFormat,
 }) => {
   const [saveConfirm, setSaveConfirm] = useState(false);
@@ -65,6 +67,7 @@ const BasicToolFeature: React.FC<IProps> = ({
   const [contrast, setContrast] = useState(false);
   const [contrastValue, setContrastValue] = useState(100);
   const [prevCropImg, setPrevCropImg] = useState<any>("");
+  const [downlodLoading, setDownlodLoading] = useState(false);
   const contextValue = useContext(CreateContext);
   const setValue = contextValue ? contextValue.setValue : () => {};
 
@@ -313,7 +316,7 @@ const BasicToolFeature: React.FC<IProps> = ({
   );
 
   useEffect(() => {
-    if (props) {
+    if (props && enableIcons) {
       imgEnhancement(
         flipHorizontal,
         flipVertical,
@@ -331,6 +334,7 @@ const BasicToolFeature: React.FC<IProps> = ({
     imgEnhancement,
     rotation,
     props,
+    enableIcons,
   ]);
 
   const handleCrop = () => {
@@ -396,11 +400,37 @@ const BasicToolFeature: React.FC<IProps> = ({
 
   const handleConfirm = () => {
     if (props) {
-      setSaveConfirm((prev) => !prev);
-      setOnHover && setOnHover(false);
-      setHideSidebar(true);
-      setEnableIcons(false);
-      setValue(false);
+      if (updatedImage) {
+        setDownlodLoading(true);
+        const img: any = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+
+          const ctx = canvas.getContext("2d");
+          ctx && ctx.drawImage(img, 0, 0);
+
+          // Convert canvas content to PNG
+          const pngData = canvas.toDataURL(
+            imageFormate === "png"
+              ? "image/png"
+              : imageFormate === "jpg"
+              ? "image/jpeg"
+              : "image/jpeg",
+            0.5
+          );
+          setUpdatedImage(pngData);
+          setDownlodLoading(false);
+          setSaveConfirm((prev) => !prev);
+          setOnHover && setOnHover(false);
+          setHideSidebar(true);
+          setEnableIcons(false);
+          setValue(false);
+        };
+
+        img.src = updatedImage;
+      }
     }
   };
 
@@ -634,7 +664,7 @@ const BasicToolFeature: React.FC<IProps> = ({
             <button
               className="resize-cancel-btn"
               onClick={handleRevert}
-              disabled={saveConfirm ? false : true}
+              disabled={downlodLoading}
             >
               Revert
             </button>
@@ -645,7 +675,7 @@ const BasicToolFeature: React.FC<IProps> = ({
             </button>
           )}
           {saveConfirm ? (
-            <button className="resize-review-btn" onClick={handleConfirm}>
+            <button className="resize-review-btn" disabled={downlodLoading} onClick={handleConfirm}>
               Confirm
             </button>
           ) : (
@@ -660,6 +690,7 @@ const BasicToolFeature: React.FC<IProps> = ({
               )}
             </>
           )}
+          {downlodLoading && <div className="loader"></div>}
         </div>
       )}
     </>

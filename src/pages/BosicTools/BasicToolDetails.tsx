@@ -141,6 +141,7 @@ const BasicToolDetails: React.FC<IProps> = () => {
                     setUpdatedImage={setUpdatedImage}
                     setUploadImgFormat={setUploadImgFormat}
                     uploadImgFormat={uploadImgFormat}
+                    updatedImage={updatedImage}
                   />
                 </div>
               </>
@@ -248,6 +249,7 @@ const BasicToolDetails: React.FC<IProps> = () => {
                 setUpdatedImage={setUpdatedImage}
                 setUploadImgFormat={setUploadImgFormat}
                 uploadImgFormat={uploadImgFormat}
+                updatedImage={updatedImage}
               />
             </div>
           </Box>

@@ -809,7 +809,7 @@ a.nav.active:hover {
 .resize-cancel-btn {
   width: 25%;
   border: 1px solid #ba316e;
-  border-radius: 30px;
+  border-radius: 50px;
   color: #c23373;
   font-size: 1.1rem !important;
   padding: 17px 0;
@@ -1623,6 +1623,7 @@ output {
   padding: 0;
   margin: 0;
   font-size: 1.1rem;
+  user-select: none;
 }
 
 .slider-wrapper {
