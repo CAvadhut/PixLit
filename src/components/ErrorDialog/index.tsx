@@ -206,6 +206,19 @@ const ResponsiveDialog: React.FC<IProps> = ({
                   Are you sure? Do you want to revert all changes?
                 </p>
               </>
+            ) : errorCode === 102 ? (
+              <>
+                <img
+                  style={{ maxHeight: "70%", maxWidth: "70%" }}
+                  src={ErrorImg}
+                  alt=""
+                />
+                <h1 className="img-upload-heading">Oops! Sorry</h1>
+                <p className="error-msg-tex">
+                  For swift processing, please upload images of up to 10 MB in
+                  size
+                </p>
+              </>
             ) : errorCode === 500 ? (
               <>
                 <img
