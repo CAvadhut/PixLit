@@ -5,7 +5,6 @@ import { Box } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import ImageIcon from "../../svg/ImageIcon";
-import { ConvertedImages } from "../../interfaces/Interfaces";
 import { CreateContext } from "../../App";
 import ResponsiveDialog from "../ErrorDialog";
 
@@ -17,8 +16,6 @@ interface IProp {
   onHover?: boolean;
   imageFormat: string;
   setUpdateImage: (updatedImg: File | undefined) => void;
-  convertedImages: ConvertedImages;
-  setConvertedImages: (convertedImages: ConvertedImages) => void;
   setIconIndex?: (iconIndex: number | null) => void;
   setHideSidebar?: (hideSidebar: boolean) => void;
   hideSidebar?: boolean;
@@ -28,10 +25,10 @@ interface IProp {
   fileName?: string;
   setUpdatedFileName?: (updatedFileName: string) => void;
   updatedFileName?: string;
-  updatedImage: string | ArrayBuffer | null;
+  convertedImages: string | ArrayBuffer | null;
   setUploadImgFormat: (uploadImgFormat: string) => void;
   uploadImgFormat: string;
-  setUpdatedImage: (image: string | ArrayBuffer | null) => void;
+  setConvertedImages: (image: string | ArrayBuffer | null) => void;
 }
 
 const BasicToolProcess: React.FC<IProp> = ({
@@ -42,8 +39,6 @@ const BasicToolProcess: React.FC<IProp> = ({
   onHover,
   imageFormat,
   setUpdateImage,
-  // convertedImages,
-  setConvertedImages,
   setIconIndex,
   setHideSidebar,
   hideSidebar,
@@ -51,12 +46,10 @@ const BasicToolProcess: React.FC<IProp> = ({
   setImageFormat,
   setFileName,
   fileName,
-  updatedImage,
+  convertedImages,
   setUploadImgFormat,
-  setUpdatedImage,
+  setConvertedImages,
   uploadImgFormat,
-  // setUpdatedFileName,
-  // updatedFileName,
 }) => {
   const [openDialog, setOpenDialog] = useState(false);
   const [errorCode, setErrorCode] = useState<number>(0);
@@ -163,36 +156,16 @@ const BasicToolProcess: React.FC<IProp> = ({
   };
 
   const downloadImage = () => {
-    // const convertedUrl =
-    //   imageFormat === "png"
-    //     ? convertedImages.png?.toString()
-    //     : imageFormat === "jpg"
-    //     ? convertedImages.jpg?.toString()
-    //     : convertedImages.gif?.toString();
-    // if (convertedUrl) {
-    //   const a = document.createElement("a");
-    //   a.href = convertedUrl;
-    //   a.download = `processed_${fileName}.${imageFormat}`;
-    //   a.click();
-    // }
-    // Convert base64 JPEG to Blob
-
-    if (updatedImage) {
+    if (convertedImages) {
       const anchor = document.createElement("a");
-      anchor.href = updatedImage.toString();
+      anchor.href = convertedImages.toString();
       anchor.download = `processed_${fileName}.${imageFormat}`;
       anchor.click();
     }
   };
 
   const closeImage = () => {
-    setConvertedImages({
-      png: "",
-      jpg: "",
-      gif: "",
-      jpeg: "",
-    });
-    setUpdatedImage && setUpdatedImage("");
+    setConvertedImages && setConvertedImages("");
     setImage("");
     setIconIndex && setIconIndex(null);
     setHideSidebar && setHideSidebar(false);
@@ -211,13 +184,7 @@ const BasicToolProcess: React.FC<IProp> = ({
     setIconIndex && setIconIndex(null);
     setImageFormat && setImageFormat(uploadImgFormat);
     setValue(true);
-    setConvertedImages({
-      png: "",
-      jpg: "",
-      gif: "",
-      jpeg: "",
-    });
-    setUpdatedImage("");
+    setConvertedImages("");
     setEnableIcons && setEnableIcons(false);
   };
 
@@ -316,8 +283,8 @@ const BasicToolProcess: React.FC<IProp> = ({
                   >
                     <img
                       src={
-                        updatedImage?.toString()
-                          ? updatedImage.toString()
+                        convertedImages?.toString()
+                          ? convertedImages.toString()
                           : image?.toString()
                       }
                       alt="Preview"

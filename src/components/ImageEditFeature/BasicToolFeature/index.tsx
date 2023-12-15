@@ -8,7 +8,6 @@ import Rotate from "../../../svg/Rotate";
 import Brightness from "../../../svg/Brightness";
 import Contrast from "../../../svg/Contrast";
 import CustomSlider from "../../CustomSlider";
-import { ConvertedImages } from "../../../interfaces/Interfaces";
 import { CreateContext } from "../../../App";
 
 interface IProps {
@@ -16,8 +15,6 @@ interface IProps {
   setImgFormat: (formate: string) => void;
   imageFormate: string;
   updateImage: File | undefined;
-  setConvertedImages: (convertedImages: ConvertedImages) => void;
-  convertedImages: ConvertedImages;
   props?: boolean;
   cropperRef: any | null;
   setCropImage: (cropImage: boolean) => void;
@@ -30,8 +27,8 @@ interface IProps {
   hideSidebar: boolean;
   setEnableIcons: (enableIcon: boolean) => void;
   enableIcons: boolean;
-  setUpdatedImage: (image: string | ArrayBuffer | null) => void;
-  updatedImage: string | ArrayBuffer | null;
+  setConvertedImages: (image: string | ArrayBuffer | null) => void;
+  convertedImages: string | ArrayBuffer | null;
   setUploadImgFormat: (uploadImgFormat: string) => void;
   uploadImgFormat: string;
 }
@@ -40,7 +37,6 @@ const BasicToolFeature: React.FC<IProps> = ({
   setImgFormat,
   imageFormate,
   setOnHover,
-  setConvertedImages,
   props,
   updateImage,
   setCropImage,
@@ -52,9 +48,9 @@ const BasicToolFeature: React.FC<IProps> = ({
   setHideSidebar,
   setEnableIcons,
   enableIcons,
-  setUpdatedImage,
+  setConvertedImages,
   uploadImgFormat,
-  updatedImage,
+  convertedImages,
   // setUploadImgFormat,
 }) => {
   const [saveConfirm, setSaveConfirm] = useState(false);
@@ -176,15 +172,7 @@ const BasicToolFeature: React.FC<IProps> = ({
               ? "image/jpeg"
               : "image/jpeg"
           );
-          // const gifUrl = transformedCanvas.toDataURL("image/gif");
-
-          // setConvertedImages({
-          //   png: pngUrl,
-          //   jpg: jpgUrl,
-          //   gif: gifUrl,
-          //   jpeg: jpegUrl
-          // });
-          setUpdatedImage(jpegUrl);
+          setConvertedImages(jpegUrl);
           setCropImage(false);
           setLoading(false);
         }
@@ -272,8 +260,6 @@ const BasicToolFeature: React.FC<IProps> = ({
                 transformedCanvas = tempCanvas;
               }
 
-              // const pngUrl = transformedCanvas.toDataURL("image/png");
-              // const jpgUrl = transformedCanvas.toDataURL("image/jpeg");
               const jpegUrl = transformedCanvas.toDataURL(
                 uploadImgFormat === "png"
                   ? "image/png"
@@ -282,17 +268,9 @@ const BasicToolFeature: React.FC<IProps> = ({
                   : uploadImgFormat === "jpg"
                   ? "image/jpeg"
                   : "image/jpeg",
-                0.7
+                1
               );
-              // const gifUrl = transformedCanvas.toDataURL("image/gif");
-
-              // setConvertedImages({
-              //   png: pngUrl,
-              //   jpg: jpgUrl,
-              //   gif: gifUrl,
-              //   jpeg: jpegUrl
-              // });
-              setUpdatedImage(jpegUrl);
+              setConvertedImages(jpegUrl);
               setCropImage(false);
             };
           }
@@ -307,10 +285,9 @@ const BasicToolFeature: React.FC<IProps> = ({
       flipHorizontal,
       flipVertical,
       rotation,
-      // setConvertedImages,
       setCropImage,
       updateImage,
-      setUpdatedImage,
+      setConvertedImages,
       uploadImgFormat,
     ]
   );
@@ -400,7 +377,7 @@ const BasicToolFeature: React.FC<IProps> = ({
 
   const handleConfirm = () => {
     if (props) {
-      if (updatedImage) {
+      if (convertedImages) {
         setDownlodLoading(true);
         const img: any = new Image();
         img.onload = function () {
@@ -417,10 +394,9 @@ const BasicToolFeature: React.FC<IProps> = ({
               ? "image/png"
               : imageFormate === "jpg"
               ? "image/jpeg"
-              : "image/jpeg",
-            0.5
+              : "image/jpeg"
           );
-          setUpdatedImage(pngData);
+          setConvertedImages(pngData);
           setDownlodLoading(false);
           setSaveConfirm((prev) => !prev);
           setOnHover && setOnHover(false);
@@ -429,21 +405,15 @@ const BasicToolFeature: React.FC<IProps> = ({
           setValue(false);
         };
 
-        img.src = updatedImage;
+        img.src = convertedImages;
       }
     }
   };
 
   const handleRevert = () => {
     if (props) {
-      setConvertedImages({
-        png: "",
-        jpg: "",
-        gif: "",
-        jpeg: "",
-      });
       cropperRef!.current = null;
-      setUpdatedImage && setUpdatedImage("");
+      setConvertedImages && setConvertedImages("");
       setSaveConfirm(false);
       setApplyCrop(false);
       setBrightnessValue(100);
@@ -463,13 +433,7 @@ const BasicToolFeature: React.FC<IProps> = ({
     if (props) {
       setOnHover && setOnHover(false);
       setCropImage(false);
-      setConvertedImages({
-        png: "",
-        jpg: "",
-        gif: "",
-        jpeg: "",
-      });
-      setUpdatedImage && setUpdatedImage("");
+      setConvertedImages && setConvertedImages("");
       setIconIndex(null);
       setEnableIcons(false);
       setImgFormat(uploadImgFormat);
