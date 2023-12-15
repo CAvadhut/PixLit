@@ -7,6 +7,7 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import ImageIcon from "../../svg/ImageIcon";
 import { CreateContext } from "../../App";
 import ResponsiveDialog from "../ErrorDialog";
+import WbIncandescentIcon from "@mui/icons-material/WbIncandescent";
 
 interface IProp {
   setImage: (image: string | ArrayBuffer | null) => void;
@@ -53,6 +54,7 @@ const BasicToolProcess: React.FC<IProp> = ({
 }) => {
   const [openDialog, setOpenDialog] = useState(false);
   const [errorCode, setErrorCode] = useState<number>(0);
+  const [errorMsg , setErrorMsg] = useState(false);
 
   const navigate = useNavigate();
   const contextValue = useContext(CreateContext);
@@ -76,10 +78,76 @@ const BasicToolProcess: React.FC<IProp> = ({
     const file = (e.target.files && e.target.files[0]) || null;
     setUpdateImage(undefined);
     if (file) {
-      if((file.size/1024)/1024 > 11){
+      if (file.size / 1024 / 1024 >= 50) {
         setOpenDialog(true);
         setErrorCode(102);
-      } else{
+      } else if(file.size / 1024 / 1024 >= 11){
+         setErrorMsg(true);
+         const heicType = file.name.split(".")[1];
+        if (
+          (file.type && file.type.startsWith("image/png")) ||
+          (file.type && file.type.startsWith("image/jpg")) ||
+          (file.type && file.type.startsWith("image/jpeg")) ||
+          (file.type && file.type.startsWith("image/webp"))
+        ) {
+          handleImageUpload(file);
+          setUpdateImage(file);
+        } else if (
+          (file.type && file.type.startsWith("image/heif")) ||
+          heicType === "heic" ||
+          heicType === "HEIC" ||
+          (file.type && file.type.startsWith("image/heic"))
+        ) {
+          heic2any({
+            blob: file,
+            toType: "image/jpeg",
+            quality: 0.9, // Adjust the quality if needed
+          })
+            .then((convertedBlob: Blob | Blob[]) => {
+              if (Array.isArray(convertedBlob)) {
+                // Handle multiple Blobs if received
+                convertedBlob.forEach((blob: Blob, index: number) => {
+                  const convertedFile = new File(
+                    [blob],
+                    `${file.name}_${index}`,
+                    {
+                      type: "image/jpeg",
+                    }
+                  );
+                  handleImageUpload(convertedFile);
+                  // Handle other operations with individual blobs
+                  if (index === 0) {
+                    // Example: setting only the first blob as the update image
+                    setUpdateImage(convertedFile);
+                  }
+                });
+              } else {
+                // Handle single Blob
+                const convertedFile = new File([convertedBlob], file.name, {
+                  type: "image/jpeg",
+                });
+                handleImageUpload(convertedFile);
+                setUpdateImage(convertedFile);
+              }
+            })
+            .catch((error) => {
+              if (error.code === 1) {
+                handleImageUpload(file);
+                setUpdateImage(file);
+              }
+
+              console.error("Error converting HEIC to JPEG:", error);
+              // Handle conversion errors
+            });
+        } else {
+          setOpenDialog(true);
+          setErrorCode(415);
+          // You can add an error message or perform any other necessary action here
+        }
+        setTimeout(() => {
+          setErrorMsg(false);
+        }, 8000);
+      } else {
         const heicType = file.name.split(".")[1];
         if (
           (file.type && file.type.startsWith("image/png")) ||
@@ -132,7 +200,7 @@ const BasicToolProcess: React.FC<IProp> = ({
                 handleImageUpload(file);
                 setUpdateImage(file);
               }
-  
+
               console.error("Error converting HEIC to JPEG:", error);
               // Handle conversion errors
             });
@@ -266,6 +334,24 @@ const BasicToolProcess: React.FC<IProp> = ({
             >
               {!onHover && (
                 <>
+                 {errorMsg ? <div
+                    style={{
+                      display: "flex",
+                      gap:"10px",
+                      alignItems:"center",
+                      justifyContent:"center",
+                      borderRadius:"10px",
+                      cursor: "pointer",
+                      width: "70%",
+                      backgroundColor: "rgb(246, 204, 204)",
+                    }}
+                  >
+                    <WbIncandescentIcon />
+                    <p>
+                      For swift processing, please upload images of up to 10 MB
+                      in size
+                    </p>
+                  </div> : ""}
                   <Box
                     sx={{ cursor: "pointer", width: "100%", textAlign: "end" }}
                     onClick={closeImage}

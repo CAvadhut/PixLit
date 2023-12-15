@@ -215,8 +215,7 @@ const ResponsiveDialog: React.FC<IProps> = ({
                 />
                 <h1 className="img-upload-heading">Oops! Sorry</h1>
                 <p className="error-msg-tex">
-                  For swift processing, please upload images of up to 10 MB in
-                  size
+                  We currently don't accept images larger than 50MB
                 </p>
               </>
             ) : errorCode === 500 ? (

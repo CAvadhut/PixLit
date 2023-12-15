@@ -171,7 +171,7 @@ const BasicToolFeature: React.FC<IProps> = ({
               : uploadImgFormat === "jpg"
               ? "image/jpeg"
               : "image/jpeg",
-              0.1
+              0.7
           );
           setConvertedImages(jpegUrl);
           setCropImage(false);
@@ -233,7 +233,7 @@ const BasicToolFeature: React.FC<IProps> = ({
                   ctx.drawImage(image, 0, 0, image.width, image.height);
                 }
               }
-
+              
               if (rotate !== 0) {
                 const tempCanvas = document.createElement("canvas");
                 const tempCtx = tempCanvas.getContext("2d");
@@ -269,7 +269,7 @@ const BasicToolFeature: React.FC<IProps> = ({
                   : uploadImgFormat === "jpg"
                   ? "image/jpeg"
                   : "image/jpeg",
-                0.1
+                0.7
               );
               setConvertedImages(jpegUrl);
               setCropImage(false);
