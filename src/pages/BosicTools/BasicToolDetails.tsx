@@ -16,7 +16,7 @@ const BasicToolDetails: React.FC<IProps> = () => {
     null
   );
   const [onHover, setOnHover] = useState<boolean>(false);
-  const [uploadImgFormat , setUploadImgFormat] = useState<string>("");
+  const [uploadImgFormat, setUploadImgFormat] = useState<string>("");
   const [imgFormat, setImageFormat] = useState<string>(uploadImgFormat);
   const [updateImage, setUpdateImage] = useState<File | undefined>();
   const [convertedImages, setConvertedImages] = useState<ConvertedImages>({
@@ -194,20 +194,32 @@ const BasicToolDetails: React.FC<IProps> = () => {
                 {loading ? (
                   <div className="loader"></div>
                 ) : (
-                  <img
-                    className="upload-image"
-                    src={
-                      updatedImage?.toString()
-                        ? updatedImage.toString()
-                        : image?.toString()
-                    }
-                    alt="Preview"
+                  <div
                     style={{
-                      maxHeight: "50vh",
-                      maxWidth: "50%",
-                      objectFit: "cover",
+                      width: "50%",
+                      height: "50%",
+                      // border: "2px solid red",
+                      objectFit: "fill",
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
                     }}
-                  />
+                  >
+                    <img
+                      className="upload-image"
+                      src={
+                        updatedImage?.toString()
+                          ? updatedImage.toString()
+                          : image?.toString()
+                      }
+                      alt="Preview"
+                      style={{
+                        maxHeight: "100%",
+                        maxWidth: "100%",
+                        objectFit: "fill",
+                      }}
+                    />
+                  </div>
                 )}
               </>
             )}

@@ -64,8 +64,8 @@ const BasicToolFeature: React.FC<IProps> = ({
   const [brightnessValue, setBrightnessValue] = useState<number>(100);
   const [contrast, setContrast] = useState(false);
   const [contrastValue, setContrastValue] = useState(100);
-  const [prevCropImg , setPrevCropImg] = useState<any>("");
-    const contextValue = useContext(CreateContext);
+  const [prevCropImg, setPrevCropImg] = useState<any>("");
+  const contextValue = useContext(CreateContext);
   const setValue = contextValue ? contextValue.setValue : () => {};
 
   const imgEnhancement = useCallback(
@@ -103,7 +103,7 @@ const BasicToolFeature: React.FC<IProps> = ({
             }
 
             ctx.filter = filter;
-            
+
             // if (flipHorizontal) {
             //   ctx.translate(canvas.width, 0);
             //   ctx.scale(-1, 1);
@@ -115,24 +115,23 @@ const BasicToolFeature: React.FC<IProps> = ({
             // }
 
             if (flipHorizontal) {
-              if(rotation === 90 || rotation === 270){
+              if (rotation === 90 || rotation === 270) {
                 ctx.translate(0, canvas.height);
                 ctx.scale(1, -1);
-              } else{
+              } else {
                 ctx.translate(canvas.width, 0);
                 ctx.scale(-1, 1);
               }
             }
 
             if (flipVertical) {
-              if(rotation === 0 || rotation === 180 || rotation === 360){
+              if (rotation === 0 || rotation === 180 || rotation === 360) {
                 ctx.translate(0, canvas.height);
                 ctx.scale(1, -1);
-              } else{
+              } else {
                 ctx.translate(canvas.width, 0);
                 ctx.scale(-1, 1);
               }
-              
             }
 
             ctx.drawImage(canvas, 0, 0, canvas.width, canvas.height);
@@ -165,8 +164,16 @@ const BasicToolFeature: React.FC<IProps> = ({
 
           // const pngUrl = transformedCanvas.toDataURL("image/png");
           // const jpgUrl = transformedCanvas.toDataURL("image/jpg");
-          console.log(uploadImgFormat, 'uploadImgFormat1');
-          const jpegUrl = transformedCanvas.toDataURL(uploadImgFormat === "png" ? "image/png" : uploadImgFormat === "jpeg" ? "image/jpeg" : uploadImgFormat === "jpg" ? "image/jpeg" : "image/jpeg");
+          console.log(uploadImgFormat, "uploadImgFormat1");
+          const jpegUrl = transformedCanvas.toDataURL(
+            uploadImgFormat === "png"
+              ? "image/png"
+              : uploadImgFormat === "jpeg"
+              ? "image/jpeg"
+              : uploadImgFormat === "jpg"
+              ? "image/jpeg"
+              : "image/jpeg"
+          );
           // const gifUrl = transformedCanvas.toDataURL("image/gif");
 
           // setConvertedImages({
@@ -190,8 +197,8 @@ const BasicToolFeature: React.FC<IProps> = ({
               let transformedCanvas = document.createElement("canvas");
               const ctx: CanvasRenderingContext2D | null =
                 transformedCanvas.getContext("2d");
-                transformedCanvas.width = image.width;
-                transformedCanvas.height = image.height;
+              transformedCanvas.width = image.width;
+              transformedCanvas.height = image.height;
               if (ctx) {
                 if (horizontal || vertical || bright || contra) {
                   let filter = "";
@@ -204,24 +211,28 @@ const BasicToolFeature: React.FC<IProps> = ({
                   }
 
                   ctx.filter = filter;
-                  
+
                   if (flipHorizontal) {
-                  setLoading(true);
-                  if(rotation === 90 || rotation === 270){
+                    setLoading(true);
+                    if (rotation === 90 || rotation === 270) {
                       ctx.translate(0, image.height);
                       ctx.scale(1, -1);
-                    } else{
+                    } else {
                       ctx.translate(image.width, 0);
                       ctx.scale(-1, 1);
                     }
                   }
 
                   if (flipVertical) {
-                  setLoading(true);
-                  if(rotation === 0 || rotation === 180 || rotation === 360){
+                    setLoading(true);
+                    if (
+                      rotation === 0 ||
+                      rotation === 180 ||
+                      rotation === 360
+                    ) {
                       ctx.translate(0, image.height);
                       ctx.scale(1, -1);
-                    } else{
+                    } else {
                       ctx.translate(image.width, 0);
                       ctx.scale(-1, 1);
                     }
@@ -236,16 +247,18 @@ const BasicToolFeature: React.FC<IProps> = ({
                 const tempCanvas = document.createElement("canvas");
                 const tempCtx = tempCanvas.getContext("2d");
 
+                // Calculate the rotated dimensions
                 const rotatedWidth =
-                  Math.abs(image.height * Math.sin(rotation * Math.PI - 90)) +
-                  Math.abs(image.width * Math.cos(rotation * Math.PI - 90));
+                  Math.abs(image.width * Math.cos((rotation * Math.PI) / 180)) +
+                  Math.abs(image.height * Math.sin((rotation * Math.PI) / 180));
                 const rotatedHeight =
-                  Math.abs(image.height * Math.cos(rotation * Math.PI - 90)) +
-                  Math.abs(image.width * Math.sin(rotation * Math.PI - 90));
+                  Math.abs(image.width * Math.sin((rotation * Math.PI) / 180)) +
+                  Math.abs(image.height * Math.cos((rotation * Math.PI) / 180));
 
                 tempCanvas.width = rotatedWidth;
                 tempCanvas.height = rotatedHeight;
 
+                // Translate and rotate to draw the rotated image
                 tempCtx!.translate(rotatedWidth / 2, rotatedHeight / 2);
                 tempCtx!.rotate((rotation * Math.PI) / 180);
                 tempCtx!.drawImage(
@@ -259,8 +272,17 @@ const BasicToolFeature: React.FC<IProps> = ({
 
               // const pngUrl = transformedCanvas.toDataURL("image/png");
               // const jpgUrl = transformedCanvas.toDataURL("image/jpeg");
-              console.log(uploadImgFormat, 'uploadImgFormat2');
-              const jpegUrl = transformedCanvas.toDataURL(uploadImgFormat === "png" ? "image/png" : uploadImgFormat === "jpeg" ? "image/jpeg" : uploadImgFormat === "jpg" ? "image/jpeg" : "image/jpeg", 0.7);
+              console.log(uploadImgFormat, "uploadImgFormat2");
+              const jpegUrl = transformedCanvas.toDataURL(
+                uploadImgFormat === "png"
+                  ? "image/png"
+                  : uploadImgFormat === "jpeg"
+                  ? "image/jpeg"
+                  : uploadImgFormat === "jpg"
+                  ? "image/jpeg"
+                  : "image/jpeg",
+                0.7
+              );
               // const gifUrl = transformedCanvas.toDataURL("image/gif");
 
               // setConvertedImages({
@@ -278,7 +300,7 @@ const BasicToolFeature: React.FC<IProps> = ({
 
         reader.readAsDataURL(updateImage as File);
       }
-          },
+    },
     [
       cropperRef,
       flipHorizontal,
@@ -288,12 +310,12 @@ const BasicToolFeature: React.FC<IProps> = ({
       setCropImage,
       updateImage,
       setUpdatedImage,
-      uploadImgFormat
+      uploadImgFormat,
     ]
   );
 
   useEffect(() => {
-    if(props){
+    if (props) {
       imgEnhancement(
         flipHorizontal,
         flipVertical,
@@ -310,7 +332,7 @@ const BasicToolFeature: React.FC<IProps> = ({
     flipVertical,
     imgEnhancement,
     rotation,
-    props
+    props,
   ]);
 
   const handleCrop = () => {
@@ -324,14 +346,7 @@ const BasicToolFeature: React.FC<IProps> = ({
       setBrightnessValue(100);
       setContrastValue(100);
       if (cropperRef) {
-        imgEnhancement(
-          false,
-          false,
-          0,
-          true,
-          100,
-          100,
-        );
+        imgEnhancement(false, false, 0, true, 100, 100);
       }
     }
   };
@@ -359,7 +374,9 @@ const BasicToolFeature: React.FC<IProps> = ({
       setEnableIcons(true);
       setLoading(true);
       setIconIndex(5);
-      setRotation((prevRotation) => prevRotation === 360 ? 90 : prevRotation + 90);
+      setRotation((prevRotation) =>
+        prevRotation === 360 ? 90 : prevRotation + 90
+      );
     }
   };
 
@@ -395,10 +412,10 @@ const BasicToolFeature: React.FC<IProps> = ({
         png: "",
         jpg: "",
         gif: "",
-        jpeg: ""
+        jpeg: "",
       });
       cropperRef!.current = null;
-      setUpdatedImage && setUpdatedImage("")
+      setUpdatedImage && setUpdatedImage("");
       setSaveConfirm(false);
       setApplyCrop(false);
       setBrightnessValue(100);
@@ -410,7 +427,7 @@ const BasicToolFeature: React.FC<IProps> = ({
       setFlipVertical(false);
       setEnableIcons(false);
       setImgFormat(uploadImgFormat);
-      setRotation(0)
+      setRotation(0);
     }
   };
 
@@ -422,9 +439,9 @@ const BasicToolFeature: React.FC<IProps> = ({
         png: "",
         jpg: "",
         gif: "",
-        jpeg: ""
+        jpeg: "",
       });
-      setUpdatedImage && setUpdatedImage("")
+      setUpdatedImage && setUpdatedImage("");
       setIconIndex(null);
       setEnableIcons(false);
       setImgFormat(uploadImgFormat);
@@ -625,10 +642,7 @@ const BasicToolFeature: React.FC<IProps> = ({
             </button>
           )}
           {!saveConfirm && (
-            <button
-              className="resize-cancel-btn"
-              onClick={handleCancel}
-            >
+            <button className="resize-cancel-btn" onClick={handleCancel}>
               Cancel
             </button>
           )}
