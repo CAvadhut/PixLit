@@ -156,7 +156,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
   );
 
   useEffect(() => {
-    if (props && enableIcons) {
+    if (props && enableIcons && iconIndex !== null) {
       imgEnhancement(
         flipHorizontal,
         flipVertical,

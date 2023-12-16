@@ -155,7 +155,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
   );
 
   useEffect(() => {
-    if (props && enableIcons) {
+    if (props && enableIcons && iconIndex !== null) {
       imgEnhancement(
         flipHorizontal,
         flipVertical,
@@ -175,6 +175,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
     saturationValue,
     enableIcons,
     props,
+    iconIndex
   ]);
 
   const handleCrop = () => {
@@ -264,7 +265,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
   const handleCancel = () => {
     if (props) {
       setOnHover && setOnHover(false);
-      setConvertedImages(formatedImg)
+      setConvertedImages(formatedImg);
       setIconIndex(null);
       setEnableIcons(false);
       setImgFormat("png");
@@ -468,7 +469,6 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
               value={imageFormate}
               onChange={(e) => {
                 handleTarget(e);
-                setEnableIcons(true);
               }}
               onOpen={() => {
                 setBrightness(false);
