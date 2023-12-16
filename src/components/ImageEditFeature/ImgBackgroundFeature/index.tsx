@@ -12,7 +12,6 @@ import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownR
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { muiStyle } from "../../../theme/MuiStyle";
 import CustomSlider from "../../CustomSlider";
-import { ConvertedImages } from "../../../interfaces/Interfaces";
 import { CreateContext } from "../../../App";
 
 interface IProps {
@@ -20,8 +19,8 @@ interface IProps {
   setImgFormat: (formate: string) => void;
   imageFormate: string;
   updateImage: File | undefined;
-  setConvertedImages: (convertedImages: ConvertedImages) => void;
-  convertedImages: ConvertedImages;
+  setConvertedImages: (convertedImages: string | ArrayBuffer | null) => void;
+  convertedImages: string | ArrayBuffer | null;
   props?: boolean;
   setLoading: (loading: boolean) => void;
   loading: boolean;
@@ -52,6 +51,7 @@ const BackgroundFeature: React.FC<IProps> = ({
   setEnableIcons,
   enableIcons,
   setHideSidebar,
+  convertedImages,
 }) => {
   const [backgroundColor, setBackgroundColor] = useState<string>("");
   const [shadowColor, setShadowColor] = useState<string>("");
@@ -63,8 +63,8 @@ const BackgroundFeature: React.FC<IProps> = ({
   const [openClose, setOpenClose] = useState(false);
   const [bgColorPicker, setBgColorPicker] = useState(false);
   const [shadowColorPicker, setShadowColorPicker] = useState(false);
-  const [apply, setApply] = useState(false);
-  
+  const [downlodLoading, setDownlodLoading] = useState(false);
+
   const contextValue = useContext(CreateContext);
   const setValue = contextValue ? contextValue.setValue : () => {};
 
@@ -109,16 +109,8 @@ const BackgroundFeature: React.FC<IProps> = ({
               ctx.drawImage(image, 0, 0);
 
               const pngUrl = canvas.toDataURL("image/png");
-              const jpegUrl = canvas.toDataURL("image/jpeg");
-              const jpgUrl = canvas.toDataURL("image/jpg");
-              const gifUrl = canvas.toDataURL("image/gif");
 
-              setConvertedImages({
-                png: pngUrl,
-                jpg: jpgUrl,
-                gif: gifUrl,
-                jpeg: jpegUrl
-              });
+              setConvertedImages(pngUrl);
             }
           };
         }
@@ -133,7 +125,7 @@ const BackgroundFeature: React.FC<IProps> = ({
   const applyShadow = () => {
     if (props && !saveConfirm) {
       setOpenClose(false);
-      setApply(true);
+      // setApply(true);
       imageEnhancement(
         backgroundColor,
         shadowColor,
@@ -147,7 +139,11 @@ const BackgroundFeature: React.FC<IProps> = ({
   };
 
   useEffect(() => {
-    if (props && !saveConfirm) {
+    if (
+      props &&
+      !saveConfirm &&
+      (shadowBoxIndex !== null || backgroundBoxIndex !== null)
+    ) {
       imageEnhancement(
         backgroundColor,
         shadowColor,
@@ -158,7 +154,6 @@ const BackgroundFeature: React.FC<IProps> = ({
       );
     }
   }, [
-    apply,
     backgroundColor,
     blurCount,
     horizontalShadow,
@@ -168,6 +163,8 @@ const BackgroundFeature: React.FC<IProps> = ({
     saveConfirm,
     shadowColor,
     verticalShadow,
+    shadowBoxIndex,
+    backgroundBoxIndex,
   ]);
 
   const handleShadow = (color: string, index: number) => {
@@ -175,7 +172,7 @@ const BackgroundFeature: React.FC<IProps> = ({
       setLoading(true);
       setshadowBoxIndex(index);
       setShadowColor(color);
-      setApply(false);
+      // setApply(false);
       imageEnhancement(
         backgroundColor,
         color,
@@ -193,7 +190,7 @@ const BackgroundFeature: React.FC<IProps> = ({
       setLoading(true);
       setBackgroundBoxIndex(boxIndex);
       setBackgroundColor(color);
-      setApply(false);
+      // setApply(false);
       imageEnhancement(
         color,
         shadowColor,
@@ -208,12 +205,7 @@ const BackgroundFeature: React.FC<IProps> = ({
 
   const handleCancel = () => {
     setOnHover && setOnHover(false);
-    // setConvertedImages({
-    //   png: "",
-    //   jpg: "",
-    //   gif: "",
-    //   jpeg: ""
-    // });
+    setConvertedImages("")
     setEnableIcons(false);
     setBgColorPicker(false);
     setShadowColorPicker(false);
@@ -229,12 +221,7 @@ const BackgroundFeature: React.FC<IProps> = ({
   };
 
   const handleRevert = () => {
-    setConvertedImages({
-      png: "",
-      jpg: "",
-      gif: "",
-      jpeg: ""
-    });
+    setConvertedImages("");
     setBgColorPicker(false);
     setShadowColorPicker(false);
     setSaveConfirm(false);
@@ -251,18 +238,46 @@ const BackgroundFeature: React.FC<IProps> = ({
   };
 
   const handleConfirm = () => {
-    setSaveConfirm((prev) => !prev);
-    setOnHover && setOnHover(false);
-    setBgColorPicker(false);
-    setShadowColorPicker(false);
-    setHideSidebar(true);
-    setValue(false);
+    if (props) {
+      if (convertedImages) {
+        setDownlodLoading(true);
+        const img: any = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+
+          const ctx = canvas.getContext("2d");
+          ctx && ctx.drawImage(img, 0, 0);
+
+          // Convert canvas content to PNG
+          const pngData = canvas.toDataURL(
+            imageFormate === "png"
+              ? "image/png"
+              : imageFormate === "jpg"
+              ? "image/jpeg"
+              : "image/jpeg",
+            1
+          );
+          setConvertedImages(pngData);
+          setDownlodLoading(false);
+          setSaveConfirm((prev) => !prev);
+          setOnHover && setOnHover(false);
+          setBgColorPicker(false);
+          setShadowColorPicker(false);
+          setHideSidebar(true);
+          setValue(false);
+        };
+
+        img.src = convertedImages;
+      }
+    }
   };
 
   const handleBgColorPicker = (color: ColorResult) => {
     if (props && !saveConfirm) {
       setBackgroundColor(color.hex);
-      setApply(false);
+      // setApply(false);
       imageEnhancement(
         color.hex,
         shadowColor,
@@ -278,7 +293,7 @@ const BackgroundFeature: React.FC<IProps> = ({
   const handleShadowPicker = (color: ColorResult) => {
     if (props && !saveConfirm) {
       setShadowColor(color.hex);
-      setApply(false);
+      // setApply(false);
       imageEnhancement(
         backgroundColor,
         color.hex,
@@ -297,28 +312,44 @@ const BackgroundFeature: React.FC<IProps> = ({
       setVerticalShadow(100);
       setBlurCount(100);
       setImageOpacity(200);
-      setApply(false);
+      // setApply(false);
       setOpenClose(false);
     }
   };
 
   const closeShadowDrawer = () => {
     setOpenClose(false);
-    setApply(false);
+    // setApply(false);
     setHorizontalShadow(100);
     setVerticalShadow(100);
     setImageOpacity(200);
     setBlurCount(100);
   };
 
-  useEffect(()=>{
-    console.log(enableIcons ||
-      imageFormate !== "png" ||
-      blurCount !== 100 ||
-      verticalShadow !== 100 ||
-      horizontalShadow !== 100 ||
-      imageOpacity !== 200, 'aaaaaaaaaaa', enableIcons, imageFormate, blurCount, verticalShadow, horizontalShadow, imageOpacity);
-  },[blurCount, enableIcons, horizontalShadow, imageFormate, imageOpacity, verticalShadow]);
+  useEffect(() => {
+    console.log(
+      enableIcons ||
+        imageFormate !== "png" ||
+        blurCount !== 100 ||
+        verticalShadow !== 100 ||
+        horizontalShadow !== 100 ||
+        imageOpacity !== 200,
+      "aaaaaaaaaaa",
+      enableIcons,
+      imageFormate,
+      blurCount,
+      verticalShadow,
+      horizontalShadow,
+      imageOpacity
+    );
+  }, [
+    blurCount,
+    enableIcons,
+    horizontalShadow,
+    imageFormate,
+    imageOpacity,
+    verticalShadow,
+  ]);
 
   return (
     <>
@@ -636,7 +667,7 @@ const BackgroundFeature: React.FC<IProps> = ({
             <button
               className="resize-cancel-btn"
               onClick={handleRevert}
-              disabled={saveConfirm ? false : true}
+              disabled={downlodLoading}
             >
               Revert
             </button>
@@ -651,7 +682,7 @@ const BackgroundFeature: React.FC<IProps> = ({
             </button>
           )}
           {saveConfirm ? (
-            <button className="resize-review-btn" onClick={handleConfirm}>
+            <button className="resize-review-btn" onClick={handleConfirm} disabled={downlodLoading}>
               Confirm
             </button>
           ) : (
@@ -672,6 +703,7 @@ const BackgroundFeature: React.FC<IProps> = ({
               )}
             </>
           )}
+          {downlodLoading && <div className="loader"></div>}
         </div>
       )}
     </>

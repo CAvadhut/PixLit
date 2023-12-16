@@ -5,7 +5,6 @@ import FlipBack from "../../../svg/FlipBack";
 import FlipFront from "../../../svg/FlipFront";
 import Brightness from "../../../svg/Brightness";
 import Contrast from "../../../svg/Contrast";
-import { ConvertedImages } from "../../../interfaces/Interfaces";
 import CustomSlider from "../../CustomSlider";
 import { CreateContext } from "../../../App";
 
@@ -14,8 +13,8 @@ interface IProps {
   setImgFormat: (formate: string) => void;
   imageFormate: string;
   updateImage: File | undefined;
-  setConvertedImages: (convertedImages: ConvertedImages) => void;
-  convertedImages: ConvertedImages;
+  setConvertedImages: (convertedImages: string | ArrayBuffer | null) => void;
+  convertedImages: string | ArrayBuffer | null;
   props?: boolean;
   setCropImage: (cropImage: boolean) => void;
   cropImage: boolean;
@@ -46,6 +45,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
   setEnableIcons,
   enableIcons,
   setHideSidebar,
+  convertedImages,
 }) => {
   const [saveConfirm, setSaveConfirm] = useState(false);
   const [flipHorizontal, setFlipHorizontal] = useState<boolean>(false);
@@ -55,6 +55,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
   const [brightnessValue, setBrightnessValue] = useState<number>(100);
   const [contrast, setContrast] = useState(false);
   const [contrastValue, setContrastValue] = useState(100);
+  const [downlodLoading, setDownlodLoading] = useState(false);
 
   const contextValue = useContext(CreateContext);
   const setValue = contextValue ? contextValue.setValue : () => {};
@@ -131,17 +132,9 @@ const BlackWhiteFeature: React.FC<IProps> = ({
               transformedCanvas = tempCanvas;
             }
 
-            const pngUrl = transformedCanvas.toDataURL("image/png");
-            const jpgUrl = transformedCanvas.toDataURL("image/jpg");
-            const jpegUrl = transformedCanvas.toDataURL("image/jpeg");
-            const gifUrl = transformedCanvas.toDataURL("image/gif");
+            const pngUrl = transformedCanvas.toDataURL("image/png", 0.5);
 
-            setConvertedImages({
-              png: pngUrl,
-              jpg: jpgUrl,
-              gif: gifUrl,
-              jpeg: jpegUrl
-            });
+            setConvertedImages(pngUrl);
             setCropImage(false);
           };
         }
@@ -156,19 +149,20 @@ const BlackWhiteFeature: React.FC<IProps> = ({
       rotation,
       setConvertedImages,
       setCropImage,
-      setLoading,
       updateImage,
     ]
   );
 
   useEffect(() => {
-    imgEnhancement(
-      flipHorizontal,
-      flipVertical,
-      rotation,
-      brightnessValue,
-      contrastValue
-    );
+    if (props && enableIcons) {
+      imgEnhancement(
+        flipHorizontal,
+        flipVertical,
+        rotation,
+        brightnessValue,
+        contrastValue
+      );
+    }
   }, [
     brightnessValue,
     contrastValue,
@@ -176,6 +170,8 @@ const BlackWhiteFeature: React.FC<IProps> = ({
     flipVertical,
     imgEnhancement,
     rotation,
+    enableIcons,
+    props,
   ]);
 
   const handleFlipHorizontal = () => {
@@ -213,22 +209,43 @@ const BlackWhiteFeature: React.FC<IProps> = ({
 
   const handleConfirm = () => {
     if (props) {
-      setSaveConfirm((prev) => !prev);
-      setOnHover && setOnHover(false);
-      setEnableIcons(false);
-      setHideSidebar(true);
-      setValue(false);
+      if (convertedImages) {
+        setDownlodLoading(true);
+        const img: any = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+
+          const ctx = canvas.getContext("2d");
+          ctx && ctx.drawImage(img, 0, 0);
+
+          // Convert canvas content to PNG
+          const pngData = canvas.toDataURL(
+            imageFormate === "png"
+              ? "image/png"
+              : imageFormate === "jpg"
+              ? "image/jpeg"
+              : "image/jpeg",
+            1
+          );
+          setConvertedImages(pngData);
+          setDownlodLoading(false);
+          setSaveConfirm((prev) => !prev);
+          setOnHover && setOnHover(false);
+          setEnableIcons(false);
+          setHideSidebar(true);
+          setValue(false);
+        };
+
+        img.src = convertedImages;
+      }
     }
   };
 
   const handleRevert = () => {
     if (props) {
-      setConvertedImages({
-        png: "",
-        jpg: "",
-        gif: "",
-        jpeg: ""
-      });
+      setConvertedImages("");
       setSaveConfirm(false);
       setBrightnessValue(100);
       setContrastValue(100);
@@ -246,12 +263,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
     if (props) {
       setOnHover && setOnHover(false);
       setCropImage(false);
-      // setConvertedImages({
-      //   png: "",
-      //   jpg: "",
-      //   gif: "",
-      //   jpeg: ""
-      // });
+      setConvertedImages("");
       setIconIndex(null);
       setEnableIcons(false);
       setImgFormat("png");
@@ -344,6 +356,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
             onClick={() => {
               props && !saveConfirm && setBrightness(true);
               props && !saveConfirm && setIconIndex(2);
+              props && !saveConfirm && setEnableIcons(true);
             }}
           >
             <Brightness
@@ -359,6 +372,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
             onClick={() => {
               props && !saveConfirm && setContrast(true);
               props && !saveConfirm && setIconIndex(3);
+              props && !saveConfirm && setEnableIcons(true);
             }}
           >
             <Contrast
@@ -407,7 +421,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
             <button
               className="resize-cancel-btn"
               onClick={handleRevert}
-              disabled={saveConfirm ? false : true}
+              disabled={downlodLoading}
             >
               Revert
             </button>
@@ -418,7 +432,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
             </button>
           )}
           {saveConfirm ? (
-            <button className="resize-review-btn" onClick={handleConfirm}>
+            <button className="resize-review-btn" onClick={handleConfirm} disabled={downlodLoading}>
               Confirm
             </button>
           ) : (
@@ -433,6 +447,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
               )}
             </>
           )}
+          {downlodLoading && <div className="loader"></div>}
         </div>
       )}
     </>

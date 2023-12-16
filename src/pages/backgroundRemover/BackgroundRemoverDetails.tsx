@@ -3,7 +3,6 @@ import { CreateContext } from "../../App.tsx";
 import { Box, Dialog } from "@mui/material";
 import ImageProcess from "../../components/ImageProcess";
 import BackgroundFeature from "../../components/ImageEditFeature/ImgBackgroundFeature/index.tsx";
-import { ConvertedImages } from "../../interfaces/Interfaces.ts";
 import {
   BackgeoundRemoverPara,
   BackgroundRemoverHeading,
@@ -19,12 +18,7 @@ const ImageEnhancementDetails: React.FC<IProps> = () => {
   const [formatedImg, setFormatedImg] = useState<string | ArrayBuffer | null>(
     ""
   );
-  const [convertedImages, setConvertedImages] = useState<ConvertedImages>({
-    png: "",
-    jpg: "",
-    gif: "",
-    jpeg: "",
-  });
+  const [convertedImages, setConvertedImages] = useState<string | ArrayBuffer | null>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [backgroundBoxIndex, setBackgroundBoxIndex] = useState<number | null>(
     null
@@ -161,29 +155,32 @@ const ImageEnhancementDetails: React.FC<IProps> = () => {
             {loading ? (
               <div className="loader"></div>
             ) : (
-              <img
-                className="upload-image"
-                src={
-                  convertedImages.gif?.toString() !== "" ||
-                  convertedImages.jpg?.toString() !== "" ||
-                  convertedImages.jpeg?.toString() !== "" ||
-                  convertedImages.png?.toString() !== ""
-                    ? imgFormat === "png"
-                      ? convertedImages.png?.toString()
-                      : imgFormat === "jpg"
-                      ? convertedImages.jpg?.toString()
-                      : imgFormat === "jpeg"
-                      ? convertedImages.jpg?.toString()
-                      : convertedImages.png?.toString()
-                    : formatedImg?.toString()
-                }
-                alt="Preview"
+              <div
                 style={{
-                  maxHeight: "50vh",
-                  maxWidth: "100%",
-                  objectFit: "cover",
+                  width: "50%",
+                  height: "50%",
+                  // border: "2px solid red",
+                  objectFit: "fill",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
-              />
+              >
+                <img
+                  className="upload-image"
+                  src={
+                    convertedImages?.toString()
+                      ? convertedImages.toString()
+                      : image?.toString()
+                  }
+                  alt="Preview"
+                  style={{
+                    maxHeight: "100%",
+                    maxWidth: "100%",
+                    objectFit: "fill",
+                  }}
+                />
+              </div>
             )}
           </Box>
           <Box width={"30%"}>

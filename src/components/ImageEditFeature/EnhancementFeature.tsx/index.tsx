@@ -1,18 +1,11 @@
 import React, { useEffect, useState, useCallback, useContext } from "react";
-import {
-  Box,
-  FormControl,
-  Grid,
-  MenuItem,
-  Select,
-} from "@mui/material";
+import { Box, FormControl, Grid, MenuItem, Select } from "@mui/material";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import FlipBack from "../../../svg/FlipBack";
 import FlipFront from "../../../svg/FlipFront";
 import Brightness from "../../../svg/Brightness";
 import Contrast from "../../../svg/Contrast";
 import CustomSlider from "../../CustomSlider";
-import { ConvertedImages } from "../../../interfaces/Interfaces";
 import { CreateContext } from "../../../App";
 import SaturationIcon from "../../../svg/SaturationIcon";
 
@@ -21,8 +14,8 @@ interface IProps {
   setImgFormat: (formate: string) => void;
   imageFormate: string;
   updateImage: File | undefined;
-  setConvertedImages: (convertedImages: ConvertedImages) => void;
-  convertedImages: ConvertedImages;
+  setConvertedImages: (convertedImages: string | ArrayBuffer | null) => void;
+  convertedImages: string | ArrayBuffer | null;
   props?: boolean;
   setCropImage: (cropImage: boolean) => void;
   cropImage: boolean;
@@ -44,8 +37,6 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
   setConvertedImages,
   props,
   updateImage,
-  setCropImage,
-  cropImage,
   setIconIndex,
   iconIndex,
   setLoading,
@@ -53,6 +44,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
   setEnableIcons,
   enableIcons,
   setHideSidebar,
+  convertedImages,
 }) => {
   const [saveConfirm, setSaveConfirm] = useState(false);
   const [flipHorizontal, setFlipHorizontal] = useState<boolean>(false);
@@ -64,7 +56,8 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
   const [contrast, setContrast] = useState(false);
   const [contrastValue, setContrastValue] = useState(100);
   const [saturationValue, setSaturationValue] = useState<number>(100);
-  
+  const [downlodLoading, setDownlodLoading] = useState(false);
+
   const contextValue = useContext(CreateContext);
   const setValue = contextValue ? contextValue.setValue : () => {};
 
@@ -77,7 +70,6 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
       contra: number,
       saturation: number
     ) => {
-      
       const reader = new FileReader();
       reader.onload = (event: ProgressEvent<FileReader>) => {
         const image = new Image();
@@ -91,6 +83,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
             transformedCanvas.width = image.width;
             transformedCanvas.height = image.height;
             if (ctx) {
+              console.log(bright, contra, "aaaaaaaa");
               if (horizontal || vertical || bright || contra || saturation) {
                 let filter = "";
                 if (bright) {
@@ -146,18 +139,9 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
               transformedCanvas = tempCanvas;
             }
 
-            const pngUrl = transformedCanvas.toDataURL("image/png");
-            const jpgUrl = transformedCanvas.toDataURL("image/jpg");
-            const jpegUrl = transformedCanvas.toDataURL("image/jpeg");
-            const gifUrl = transformedCanvas.toDataURL("image/gif");
+            const pngUrl = transformedCanvas.toDataURL("image/png", 0.5);
 
-            setConvertedImages({
-              png: pngUrl,
-              jpg: jpgUrl,
-              gif: gifUrl,
-              jpeg: jpegUrl
-            });
-            setCropImage(false);
+            setConvertedImages(pngUrl);
           };
         }
         setLoading(false);
@@ -165,26 +149,20 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
 
       reader.readAsDataURL(updateImage as File);
     },
-    [
-      flipHorizontal,
-      flipVertical,
-      rotation,
-      setConvertedImages,
-      setCropImage,
-      setLoading,
-      updateImage,
-    ]
+    [flipHorizontal, flipVertical, rotation, setConvertedImages, updateImage]
   );
 
   useEffect(() => {
-    imgEnhancement(
-      flipHorizontal,
-      flipVertical,
-      rotation,
-      brightnessValue,
-      contrastValue,
-      saturationValue
-    );
+    if (props && enableIcons) {
+      imgEnhancement(
+        flipHorizontal,
+        flipVertical,
+        rotation,
+        brightnessValue,
+        contrastValue,
+        saturationValue
+      );
+    }
   }, [
     brightnessValue,
     contrastValue,
@@ -193,6 +171,8 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
     imgEnhancement,
     rotation,
     saturationValue,
+    enableIcons,
+    props,
   ]);
 
   const handleCrop = () => {
@@ -228,22 +208,43 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
 
   const handleConfirm = () => {
     if (props) {
-      setSaveConfirm((prev) => !prev);
-      setOnHover && setOnHover(false);
-      setEnableIcons(false);
-      setHideSidebar(true);
-      setValue(false);
+      if (convertedImages) {
+        setDownlodLoading(true);
+        const img: any = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+
+          const ctx = canvas.getContext("2d");
+          ctx && ctx.drawImage(img, 0, 0);
+
+          // Convert canvas content to PNG
+          const pngData = canvas.toDataURL(
+            imageFormate === "png"
+              ? "image/png"
+              : imageFormate === "jpg"
+              ? "image/jpeg"
+              : "image/jpeg",
+            1
+          );
+          setConvertedImages(pngData);
+          setDownlodLoading(false);
+          setSaveConfirm((prev) => !prev);
+          setOnHover && setOnHover(false);
+          setEnableIcons(false);
+          setHideSidebar(true);
+          setValue(false);
+        };
+
+        img.src = convertedImages;
+      }
     }
   };
 
   const handleRevert = () => {
     if (props) {
-      setConvertedImages({
-        png: "",
-        jpg: "",
-        gif: "",
-        jpeg: ""
-      });
+      setConvertedImages("");
       setSaveConfirm(false);
       setBrightnessValue(100);
       setContrastValue(100);
@@ -261,13 +262,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
   const handleCancel = () => {
     if (props) {
       setOnHover && setOnHover(false);
-      setCropImage(false);
-      // setConvertedImages({
-      //   png: "",
-      //   jpg: "",
-      //   gif: "",
-      //   jpeg: ""
-      // });
+      setConvertedImages("")
       setIconIndex(null);
       setEnableIcons(false);
       setImgFormat("png");
@@ -276,18 +271,12 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
 
   const cancelCrop = () => {
     if (props) {
-      setCropImage(false);
-      setConvertedImages({
-        png: "",
-        jpg: "",
-        gif: "",
-        jpeg: ""
-      });
+      setConvertedImages("");
     }
   };
 
   const handleBrightness = () => {
-    if (props) {
+    if (props && !saveConfirm) {
       imgEnhancement(
         flipHorizontal,
         flipVertical,
@@ -332,7 +321,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
       <p className="resend-text">Remaining Credits: {credits}</p>
       <h1 className="img-setting-txt">Image Settings</h1>
       <h1 className="sub-setting-txt">Basic Tools:</h1>
-      {cropImage || brightness || contrast || saturation ? (
+      {brightness || contrast || saturation ? (
         <Box display={"flex"} gap={2} mt={2} mb={2}>
           {brightness || contrast || saturation ? (
             <>
@@ -421,6 +410,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
             onClick={() => {
               props && !saveConfirm && setBrightness(true);
               props && !saveConfirm && setIconIndex(2);
+              props && !saveConfirm && setEnableIcons(true);
             }}
           >
             <Brightness
@@ -436,6 +426,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
             onClick={() => {
               props && !saveConfirm && setContrast(true);
               props && !saveConfirm && setIconIndex(3);
+              props && !saveConfirm && setEnableIcons(true);
             }}
           >
             <Contrast
@@ -451,6 +442,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
             onClick={() => {
               props && !saveConfirm && setSaturation(true);
               props && !saveConfirm && setIconIndex(4);
+              props && !saveConfirm && setEnableIcons(true);
             }}
           >
             <SaturationIcon
@@ -462,7 +454,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
           </Grid>
         </Grid>
       )}
-      
+
       {brightness || contrast || saturation ? (
         ""
       ) : (
@@ -472,7 +464,10 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
           <FormControl sx={{ minWidth: "50%", height: "5%" }}>
             <Select
               value={imageFormate}
-              onChange={(e) => handleTarget(e)}
+              onChange={(e) => {
+                handleTarget(e);
+                setEnableIcons(true);
+              }}
               onOpen={() => {
                 setBrightness(false);
                 setContrast(false);
@@ -497,7 +492,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
             <button
               className="resize-cancel-btn"
               onClick={handleRevert}
-              disabled={saveConfirm ? false : true}
+              disabled={downlodLoading}
             >
               Revert
             </button>
@@ -512,17 +507,20 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
             </button>
           )}
           {saveConfirm ? (
-            <button className="resize-review-btn" onClick={handleConfirm}>
+            <button
+              className="resize-review-btn"
+              onClick={handleConfirm}
+              disabled={downlodLoading}
+            >
               Confirm
             </button>
           ) : (
             <>
               {(enableIcons ||
                 imageFormate !== "png" ||
-                (
-                  (contrastValue !== 100 ||
-                    brightnessValue !== 100 ||
-                    saturationValue !== 100))) && (
+                contrastValue !== 100 ||
+                brightnessValue !== 100 ||
+                saturationValue !== 100) && (
                 <button
                   className="resize-review-btn"
                   onClick={() => setSaveConfirm((prev) => !prev)}
@@ -533,6 +531,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
               )}
             </>
           )}
+          {downlodLoading && <div className="loader"></div>}
         </div>
       )}
     </>

@@ -565,6 +565,7 @@ const BasicToolFeature: React.FC<IProps> = ({
             onClick={() => {
               props && !saveConfirm && setBrightness(true);
               props && !saveConfirm && setIconIndex(2);
+              props && !saveConfirm && setEnableIcons(true);
             }}
           >
             <Brightness
@@ -580,6 +581,7 @@ const BasicToolFeature: React.FC<IProps> = ({
             onClick={() => {
               props && !saveConfirm && setContrast(true);
               props && !saveConfirm && setIconIndex(3);
+              props && !saveConfirm && setEnableIcons(true);
             }}
           >
             <Contrast

@@ -1,11 +1,10 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Box, Dialog } from "@mui/material";
+import { Box, Dialog, Grid } from "@mui/material";
 import ImageProcess from "../../components/ImageProcess";
 import { BlackWhiteHeading, BlackWhitePara } from "../../Constants";
-import { ConvertedImages } from "../../interfaces/Interfaces";
 import { CreateContext } from "../../App";
 import BlackWhiteFeature from "../../components/ImageEditFeature/BlackAndWhiteFeature";
-import BWMobileFeature from "../../components/ImageEditFeature/BlackAndWhiteFeature/BWMobileFeature";
+// import BWMobileFeature from "../../components/ImageEditFeature/BlackAndWhiteFeature/BWMobileFeature";
 
 interface IProps {}
 
@@ -16,12 +15,9 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
   const [formatedImg, setFormatedImg] = useState<string | ArrayBuffer | null>(
     ""
   );
-  const [convertedImages, setConvertedImages] = useState<ConvertedImages>({
-    png: "",
-    jpg: "",
-    gif: "",
-    jpeg: ""
-  });
+  const [convertedImages, setConvertedImages] = useState<
+    string | ArrayBuffer | null
+  >("");
   const [cropImage, setCropImage] = useState<boolean>(false);
   const [updateImage, setUpdateImage] = useState<File | undefined>();
   const [iconIndex, setIconIndex] = useState<number | null>(null);
@@ -154,28 +150,32 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
             {loading ? (
               <div className="loader"></div>
             ) : (
-              <img
-                className="upload-image"
-                src={
-                  convertedImages.gif !== "" ||
-                  convertedImages.jpg !== "" ||
-                  convertedImages.png !== ""
-                    ? imgFormat === "png"
-                      ? convertedImages.png?.toString()
-                      : imgFormat === "jpg"
-                      ? convertedImages.jpg?.toString()
-                      : imgFormat === "jpeg"
-                      ? convertedImages.jpg?.toString()
-                      : convertedImages.png?.toString()
-                    : formatedImg?.toString()
-                }
-                alt="Preview"
+              <div
                 style={{
-                  maxHeight: "50vh",
-                  maxWidth: "100%",
-                  objectFit: "cover",
+                  width: "50%",
+                  height: "50%",
+                  // border: "2px solid red",
+                  objectFit: "fill",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
-              />
+              >
+                <img
+                  className="upload-image"
+                  src={
+                    convertedImages?.toString()
+                      ? convertedImages.toString()
+                      : image?.toString()
+                  }
+                  alt="Preview"
+                  style={{
+                    maxHeight: "100%",
+                    maxWidth: "100%",
+                    objectFit: "fill",
+                  }}
+                />
+              </div>
             )}
           </Box>
           <Box width={"30%"}>
@@ -206,7 +206,7 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
         {imgSetting && (
           <Box width={"100%"}>
             <div className="sidebar-drawer">
-              <BWMobileFeature
+              {/* <BWMobileFeature
                 setOnHover={setOnHover}
                 setImgFormat={setImageFormat}
                 imageFormate={imgFormat}
@@ -221,7 +221,7 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
                 setLoading={setLoading}
                 loading={loading}
                 setImgSetting={setImgSetting}
-              />
+              /> */}
             </div>
           </Box>
         )}

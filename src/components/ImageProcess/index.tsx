@@ -7,7 +7,6 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import WbIncandescentIcon from "@mui/icons-material/WbIncandescent";
 import ImageIcon from "../../svg/ImageIcon";
 import { CreateContext } from "../../App";
-import { ConvertedImages } from "../../interfaces/Interfaces";
 import CustomHandle from "../CompareImage";
 import LoadingLogo from "../../assets/images/Logo_v2.gif";
 import ResponsiveDialog from "../ErrorDialog";
@@ -24,8 +23,8 @@ interface IProp {
   setUpdateImage: (updatedImg: File | undefined) => void;
   formatedImg: string | ArrayBuffer | null;
   setFormatedImg: (formatedImg: string | ArrayBuffer | null) => void;
-  setConvertedImages: (convertedImages: ConvertedImages) => void;
-  convertedImages: ConvertedImages;
+  setConvertedImages: (convertedImages: string | ArrayBuffer | null) => void;
+  convertedImages: string | ArrayBuffer | null;
   backgroundRemover?: boolean;
   enhancement?: boolean;
   blackWhiteImg?: boolean;
@@ -138,21 +137,17 @@ const ImageProcess: React.FC<IProp> = ({
           setLoading(true);
           if (data instanceof Blob) {
             // Handle the image
-            const imageUrl = URL.createObjectURL(data);
+            // const imageUrl = URL.createObjectURL(data);
 
-            setFormatedImg(imageUrl);
+            
             setUpdateImage(data as File);
 
             const reader = new FileReader();
             reader.readAsDataURL(data);
             reader.onload = () => {
               const base64 = reader.result;
-              setConvertedImages({
-                png: base64,
-                jpg: base64,
-                gif: base64,
-                jpeg: base64,
-              });
+              setConvertedImages(base64);
+              setFormatedImg(base64);
             };
             if (blackWhiteImg) {
               setUpdatedFileName && setUpdatedFileName(`coloured_${fileName}`);
@@ -299,28 +294,19 @@ const ImageProcess: React.FC<IProp> = ({
   };
 
   const downloadImage = () => {
-    const convertedUrl =
-      imageFormat === "png"
-        ? convertedImages.png?.toString()
-        : imageFormat === "jpg"
-        ? convertedImages.jpg?.toString()
-        : convertedImages.gif?.toString();
-    if (convertedUrl) {
-      const a = document.createElement("a");
-      a.href = convertedUrl;
-      a.download = `${updatedFileName}.${imageFormat}`;
-      a.click();
+    console.log(convertedImages, updatedFileName, imageFormat,'convertedImages')
+    const imgUrl = convertedImages?.toString() ? convertedImages.toString() : formatedImg?.toString();
+    if (imgUrl) {
+      const anchor = document.createElement("a");
+      anchor.href = imgUrl;
+      anchor.download = `${updatedFileName}.${imageFormat}`;
+      anchor.click();
     }
   };
 
   const closeImage = () => {
     setFormatedImg("");
-    setConvertedImages({
-      png: "",
-      jpg: "",
-      gif: "",
-      jpeg: "",
-    });
+    setConvertedImages("");
     setImage("");
     setIconIndex && setIconIndex(null);
     setshadowBoxIndex && setshadowBoxIndex(null);
@@ -346,12 +332,7 @@ const ImageProcess: React.FC<IProp> = ({
       setEnableIcons && setEnableIcons(false);
       setshadowBoxIndex && setshadowBoxIndex(null);
       setBackgroundBoxIndex && setBackgroundBoxIndex(null);
-      setConvertedImages({
-        png: "",
-        jpg: "",
-        gif: "",
-        jpeg: "",
-      });
+      setConvertedImages("");
     }
   };
 
@@ -464,7 +445,7 @@ const ImageProcess: React.FC<IProp> = ({
                                     justifyContent: "center",
                                     borderRadius: "10px",
                                     cursor: "pointer",
-                                    width: "30%",
+                                    width: "80%",
                                     backgroundColor: "rgb(246, 204, 204)",
                                   }}
                                 >
@@ -480,7 +461,7 @@ const ImageProcess: React.FC<IProp> = ({
                               <Box
                                 sx={{
                                   cursor: "pointer",
-                                  width: "40%",
+                                  width: "100%",
                                   textAlign: "end",
                                 }}
                                 onClick={closeImage}
@@ -489,7 +470,26 @@ const ImageProcess: React.FC<IProp> = ({
                               </Box>
                               <Box
                                 sx={{ border: "2px dashed #a8a8a8" }}
-                                width={"40%"}
+                                width={{
+                                  xl:
+                                    window.innerWidth > 2200 &&
+                                    window.innerWidth < 2600
+                                      ? "900px"
+                                      : window.innerWidth >= 2600
+                                      ? "1100px"
+                                      : "700px",
+                                  lg: "500px",
+                                  md: "500px",
+                                  sm: "500px",
+                                  xs: "200px",
+                                }}
+                                height={{
+                                  xs: "20vh",
+                                  sm: "50vh",
+                                  md: "35vh",
+                                  lg: "40vh",
+                                  xl: "50vh",
+                                }}
                                 display={"flex"}
                                 justifyContent={"center"}
                                 alignItems={"center"}
@@ -509,7 +509,7 @@ const ImageProcess: React.FC<IProp> = ({
                         </Box>
                       )}
                       <Box
-                        width={"40%"}
+                        width={"100%"}
                         textAlign={"center"}
                         maxHeight={"200px"}
                         mt={5}
@@ -577,15 +577,9 @@ const ImageProcess: React.FC<IProp> = ({
                         style={undefined}
                         imageSourceOne={image?.toString()}
                         imageSourceTwo={
-                          convertedImages.gif?.toString() !== "" ||
-                          convertedImages.jpg?.toString() !== "" ||
-                          convertedImages.png?.toString() !== ""
-                            ? imageFormat === "png"
-                              ? convertedImages.png?.toString()
-                              : imageFormat === "jpg"
-                              ? convertedImages.jpg?.toString()
-                              : convertedImages.png?.toString()
-                            : formatedImg.toString()
+                          convertedImages?.toString()
+                        ? convertedImages.toString()
+                        : formatedImg.toString()
                         }
                         grayScale={0}
                       />
