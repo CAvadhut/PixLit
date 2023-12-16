@@ -17,7 +17,7 @@ const ResizeImage: React.FC<IProps> = () => {
     png: "",
     jpg: "",
     gif: "",
-    jpeg: ""
+    jpeg: "",
   });
   const [imageDimensions, setImageDimensions] = useState<ImageDimension>({
     width: 0,
@@ -188,30 +188,42 @@ const ResizeImage: React.FC<IProps> = () => {
             {loading ? (
               <div className="loader"></div>
             ) : (
-              <img
-                className="upload-image"
-                ref={imageRef}
-                onLoad={handleImageLoad}
-                src={
-                  convertedImages.gif !== "" ||
-                  convertedImages.jpg !== "" ||
-                  convertedImages.png !== ""
-                    ? imgFormat === "png"
-                      ? convertedImages.png?.toString()
-                      : imgFormat === "jpg"
-                      ? convertedImages.jpg?.toString()
-                      : imgFormat === "jpeg"
-                      ? convertedImages.jpg?.toString()
-                      : convertedImages.png?.toString()
-                    : image?.toString()
-                }
-                alt="Preview"
+              <div
                 style={{
-                  maxHeight: "50vh",
-                  maxWidth: "100%",
-                  objectFit: "cover",
+                  width: "50%",
+                  height: "50%",
+                  // border: "2px solid red",
+                  objectFit: "fill",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
-              />
+              >
+                <img
+                  className="upload-image"
+                  ref={imageRef}
+                  onLoad={handleImageLoad}
+                  src={
+                    convertedImages.gif !== "" ||
+                    convertedImages.jpg !== "" ||
+                    convertedImages.png !== ""
+                      ? imgFormat === "png"
+                        ? convertedImages.png?.toString()
+                        : imgFormat === "jpg"
+                        ? convertedImages.jpg?.toString()
+                        : imgFormat === "jpeg"
+                        ? convertedImages.jpg?.toString()
+                        : convertedImages.png?.toString()
+                      : image?.toString()
+                  }
+                  alt="Preview"
+                  style={{
+                    maxHeight: "50vh",
+                    maxWidth: "100%",
+                    objectFit: "cover",
+                  }}
+                />
+              </div>
             )}
           </Box>
           <Box width={"30%"}>
