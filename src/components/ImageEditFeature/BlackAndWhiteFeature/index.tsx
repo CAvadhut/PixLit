@@ -27,6 +27,7 @@ interface IProps {
   enableIcons: boolean;
   setHideSidebar: (hideSidebar: boolean) => void;
   hideSidebar: boolean;
+  formatedImg: string | ArrayBuffer | null;
 }
 
 const BlackWhiteFeature: React.FC<IProps> = ({
@@ -46,6 +47,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
   enableIcons,
   setHideSidebar,
   convertedImages,
+  formatedImg
 }) => {
   const [saveConfirm, setSaveConfirm] = useState(false);
   const [flipHorizontal, setFlipHorizontal] = useState<boolean>(false);
@@ -245,7 +247,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
 
   const handleRevert = () => {
     if (props) {
-      setConvertedImages("");
+      setConvertedImages(formatedImg);
       setSaveConfirm(false);
       setBrightnessValue(100);
       setContrastValue(100);
@@ -263,7 +265,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
     if (props) {
       setOnHover && setOnHover(false);
       setCropImage(false);
-      setConvertedImages("");
+      setConvertedImages(formatedImg);
       setIconIndex(null);
       setEnableIcons(false);
       setImgFormat("png");

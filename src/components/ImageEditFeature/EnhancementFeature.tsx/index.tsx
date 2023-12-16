@@ -28,6 +28,7 @@ interface IProps {
   enableIcons: boolean;
   setHideSidebar: (hideSidebar: boolean) => void;
   hideSidebar: boolean;
+  formatedImg: string | ArrayBuffer | null;
 }
 
 const ImageEnhancementFeature: React.FC<IProps> = ({
@@ -45,6 +46,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
   enableIcons,
   setHideSidebar,
   convertedImages,
+  formatedImg,
 }) => {
   const [saveConfirm, setSaveConfirm] = useState(false);
   const [flipHorizontal, setFlipHorizontal] = useState<boolean>(false);
@@ -244,7 +246,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
 
   const handleRevert = () => {
     if (props) {
-      setConvertedImages("");
+      setConvertedImages(formatedImg);
       setSaveConfirm(false);
       setBrightnessValue(100);
       setContrastValue(100);
@@ -262,7 +264,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
   const handleCancel = () => {
     if (props) {
       setOnHover && setOnHover(false);
-      setConvertedImages("")
+      setConvertedImages(formatedImg)
       setIconIndex(null);
       setEnableIcons(false);
       setImgFormat("png");

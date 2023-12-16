@@ -131,6 +131,7 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
                     enableIcons={enableIcons}
                     setHideSidebar={setHideSidebar}
                     hideSidebar={hideSidebar}
+                    formatedImg={formatedImg}
                   />
                 </div>
               </>
@@ -199,6 +200,7 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
                 enableIcons={enableIcons}
                 setHideSidebar={setHideSidebar}
                 hideSidebar={hideSidebar}
+                formatedImg={formatedImg}
               />
             </div>
           </Box>

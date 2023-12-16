@@ -332,7 +332,7 @@ const ImageProcess: React.FC<IProp> = ({
       setEnableIcons && setEnableIcons(false);
       setshadowBoxIndex && setshadowBoxIndex(null);
       setBackgroundBoxIndex && setBackgroundBoxIndex(null);
-      setConvertedImages("");
+      setConvertedImages(formatedImg);
     }
   };
 

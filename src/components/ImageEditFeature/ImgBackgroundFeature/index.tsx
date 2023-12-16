@@ -33,6 +33,7 @@ interface IProps {
   enableIcons: boolean;
   setHideSidebar: (hideSidebar: boolean) => void;
   hideSidebar: boolean;
+  formatedImg: string | ArrayBuffer | null;
 }
 
 const BackgroundFeature: React.FC<IProps> = ({
@@ -52,6 +53,7 @@ const BackgroundFeature: React.FC<IProps> = ({
   enableIcons,
   setHideSidebar,
   convertedImages,
+  formatedImg,
 }) => {
   const [backgroundColor, setBackgroundColor] = useState<string>("");
   const [shadowColor, setShadowColor] = useState<string>("");
@@ -205,7 +207,7 @@ const BackgroundFeature: React.FC<IProps> = ({
 
   const handleCancel = () => {
     setOnHover && setOnHover(false);
-    setConvertedImages("")
+    setConvertedImages(formatedImg)
     setEnableIcons(false);
     setBgColorPicker(false);
     setShadowColorPicker(false);
@@ -221,7 +223,7 @@ const BackgroundFeature: React.FC<IProps> = ({
   };
 
   const handleRevert = () => {
-    setConvertedImages("");
+    setConvertedImages(formatedImg);
     setBgColorPicker(false);
     setShadowColorPicker(false);
     setSaveConfirm(false);

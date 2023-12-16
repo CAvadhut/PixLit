@@ -134,6 +134,7 @@ const ImageEnhancementDetails: React.FC<IProps> = () => {
                     enableIcons={enableIcons}
                     setHideSidebar={setHideSidebar}
                     hideSidebar={hideSidebar}
+                    formatedImg={formatedImg}
                   />
                 </div>
               </>
@@ -204,6 +205,7 @@ const ImageEnhancementDetails: React.FC<IProps> = () => {
                 enableIcons={enableIcons}
                 setHideSidebar={setHideSidebar}
                 hideSidebar={hideSidebar}
+                formatedImg={formatedImg}
               />
             </div>
           </Box>
