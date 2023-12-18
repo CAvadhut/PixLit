@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState, useRef } from "react";
 import { Box, Dialog } from "@mui/material";
 import { ConvertedImages, ImageDimension } from "../../interfaces/Interfaces";
 import { CreateContext } from "../../App";
-import { ImageResizeHeading, ImageResizePara } from "../../Constants";
+import { ImageResizeHeading, ImageResizePara } from "../../constants/constants";
 import ResizeImageFeature from "../../components/ImageEditFeature/ResizeImageFeature";
 import ResizeImgEdit from "../../components/ImageProcess/ResizeImgEdit";
 

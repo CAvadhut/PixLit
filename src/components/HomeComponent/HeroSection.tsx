@@ -6,7 +6,7 @@ import CaroselLineTwo from "../../assets/images/carosel-line-bg.png";
 import ProductDemo from "./ProductDemo";
 import { CreateContext } from "../../App";
 import EditPhoto from "./EditPhoto";
-import { SliderImageOne, SliderImageThree, SliderImageTwo } from "../../Constants";
+import { SliderImageOne, SliderImageThree, SliderImageTwo } from "../../constants/constants";
 
 const HeroSection = () => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);

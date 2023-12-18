@@ -7,7 +7,7 @@ import {
   Button,
 } from "@mui/material";
 import DropBox from "../../svg/DropBox";
-import { editingArr } from "../../data";
+import { editingArr } from "../../data/data";
 import { CreateContext } from "../../App";
 import { muiStyle } from "../../theme/MuiStyle";
 

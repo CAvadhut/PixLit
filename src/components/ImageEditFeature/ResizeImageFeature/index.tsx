@@ -16,7 +16,7 @@ import {
   instagramRatio,
   linkedInRatio,
   twitterRatio,
-} from "../../../data";
+} from "../../../data/data";
 import {
   ConvertedImages,
   ImageDimension,

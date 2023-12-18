@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import Logo from "../../assets/images/Navbar-logo.png";
 import { CreateContext } from "../../App";
-import { termsValues } from "../../data";
+import { termsValues } from "../../data/data";
 
 const TermsAndConditions = () => {
   const navigate = useNavigate();

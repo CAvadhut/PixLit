@@ -6,7 +6,7 @@ import BackgroundFeature from "../../components/ImageEditFeature/ImgBackgroundFe
 import {
   BackgeoundRemoverPara,
   BackgroundRemoverHeading,
-} from "../../Constants";
+} from "../../constants/constants.ts";
 
 interface IProps {}
 

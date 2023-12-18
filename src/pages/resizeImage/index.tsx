@@ -1,6 +1,6 @@
 import React from 'react'
 import FeatureDetails from '../../components/FeatureDetails/FeatureDetails'
-import { ResizeDetailsHeading, ResizeDetailsPara1, ResizeDetailsUrl, ResizeImage } from '../../Constants';
+import { ResizeDetailsHeading, ResizeDetailsPara1, ResizeDetailsUrl, ResizeImage } from '../../constants/constants';
 import LowQualityImg from "../../assets/images/resize-low-image.jpg"
 
 interface IProps {

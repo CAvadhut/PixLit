@@ -7,7 +7,7 @@ import {
   Link,
 } from "@mui/material";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
-import { plansArr, unlimitedplansArr } from "../../data";
+import { plansArr, unlimitedplansArr } from "../../data/data";
 import PlanCheckIcon from "../../svg/PlanCheckIcon";
 
 interface IProps {}

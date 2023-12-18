@@ -30,7 +30,7 @@ import {
   FeatureOneB,
   FeaturetwoA,
   FeatureTwoB,
-} from "../../Constants";
+} from "../../constants/constants";
 
 const Loading = () => {
   const imgArr = [

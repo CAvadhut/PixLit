@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Box, Dialog } from "@mui/material";
 import ImageProcess from "../../components/ImageProcess";
 import ImageEnhancementFeature from "../../components/ImageEditFeature/EnhancementFeature.tsx";
-import { ImageEnhanceHeading, ImageEnhancePara } from "../../Constants";
+import { ImageEnhanceHeading, ImageEnhancePara } from "../../constants/constants.ts";
 import { CreateContext } from "../../App.tsx";
 
 interface IProps {}

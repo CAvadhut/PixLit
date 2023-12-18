@@ -1,7 +1,7 @@
 import React from 'react'
 import FeatureDetails from '../../components/FeatureDetails/FeatureDetails'
 import ImageCaption from '../../assets/images/image-captioning.png'
-import { CaptioningDetailsHeading, CaptioningDetailsPara1, CaptioningDetailsPara2, CaptioningDetailsUrl } from '../../Constants';
+import { CaptioningDetailsHeading, CaptioningDetailsPara1, CaptioningDetailsPara2, CaptioningDetailsUrl } from '../../constants/constants';
 
 interface IProps {
 

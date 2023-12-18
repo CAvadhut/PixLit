@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Box, Dialog, Grid } from "@mui/material";
 import ImageProcess from "../../components/ImageProcess";
-import { BlackWhiteHeading, BlackWhitePara } from "../../Constants";
+import { BlackWhiteHeading, BlackWhitePara } from "../../constants/constants";
 import { CreateContext } from "../../App";
 import BlackWhiteFeature from "../../components/ImageEditFeature/BlackAndWhiteFeature";
 // import BWMobileFeature from "../../components/ImageEditFeature/BlackAndWhiteFeature/BWMobileFeature";

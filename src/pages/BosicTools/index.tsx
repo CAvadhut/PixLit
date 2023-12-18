@@ -1,7 +1,7 @@
 import React from 'react'
 import FeatureDetails from '../../components/FeatureDetails/FeatureDetails'
 // import ResizeImage from '../../assets/images/image-enhancement.png'
-import { BasicDetailsHeading, BasicDetailsUrl, BasicFeatureDetailsPara, EnhancementImage, ImgEnhanceDetailsPara2 } from '../../Constants';
+import { BasicDetailsHeading, BasicDetailsUrl, BasicFeatureDetailsPara, EnhancementImage, ImgEnhanceDetailsPara2 } from '../../constants/constants';
 import LowQualityImg from "../../assets/images/low-enhance-img.jpg";
 
 interface IProps {

@@ -1,6 +1,6 @@
 import React from 'react'
 import FeatureDetails from '../../components/FeatureDetails/FeatureDetails'
-import { EnhancementImage, ImgEnhanceDetailsHeading, ImgEnhanceDetailsPara1, ImgEnhanceDetailsPara2, ImgEnhanceDetailsUrl } from '../../Constants';
+import { EnhancementImage, ImgEnhanceDetailsHeading, ImgEnhanceDetailsPara1, ImgEnhanceDetailsPara2, ImgEnhanceDetailsUrl } from '../../constants/constants';
 import LowQualityImg from "../../assets/images/low-enhance-img.jpg";
 
 interface IProps {

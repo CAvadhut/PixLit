@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import ImageProcess from '../../components/ImageProcess'
-import { ImageCaptioningHeading, ImageCaptioningPara } from '../../Constants';
+import { ImageCaptioningHeading, ImageCaptioningPara } from '../../constants/constants';
 
 interface IProps {
 

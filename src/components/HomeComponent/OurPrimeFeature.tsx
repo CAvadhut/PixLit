@@ -1,7 +1,7 @@
 import React from "react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import { Box, Grid } from "@mui/material";
-import { FeatureOneA, FeatureOneB, FeatureTwoB, FeaturetwoA } from "../../Constants";
+import { FeatureOneA, FeatureOneB, FeatureTwoB, FeaturetwoA } from "../../constants/constants";
 
 interface IProps {}
 

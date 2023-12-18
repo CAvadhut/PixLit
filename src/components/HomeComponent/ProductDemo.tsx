@@ -26,7 +26,7 @@ import {
   ImgEnhancementTwoA,
   ImgEnhancementTwoB,
   ImgEnhancementTwoC,
-} from "../../Constants";
+} from "../../constants/constants";
 import DemoImageCompare from "../CompareImage/DemoImageCompare";
 
 const IOSSwitch = styled((props: SwitchProps) => (

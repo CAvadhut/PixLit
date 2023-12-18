@@ -1,6 +1,6 @@
 import React from 'react'
 import FeatureDetails from '../../components/FeatureDetails/FeatureDetails'
-import { BlackWhitDetailsHeading, BlackWhiteDetailsPara1, BlackWhiteDetailsPara2, BlackWhiteDetailsUrl, SliderImageOne } from '../../Constants';
+import { BlackWhitDetailsHeading, BlackWhiteDetailsPara1, BlackWhiteDetailsPara2, BlackWhiteDetailsUrl, SliderImageOne } from '../../constants/constants';
 import LowQualityImg from "../../assets/images/black-white-low-background.jpg";
 
 interface IProps {

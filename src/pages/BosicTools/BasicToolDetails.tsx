@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState, useRef } from "react";
 import Cropper from "react-cropper";
 import "cropperjs/dist/cropper.css";
 import { Box, Dialog } from "@mui/material";
-import { BasicFeatureHeading, BasicFeaturePara } from "../../Constants";
+import { BasicFeatureHeading, BasicFeaturePara } from "../../constants/constants.ts";
 import { CreateContext } from "../../App.tsx";
 import BasicToolProcess from "../../components/ImageProcess/BasicToolProcess.tsx";
 import BasicToolFeature from "../../components/ImageEditFeature/BasicToolFeature/index.tsx";

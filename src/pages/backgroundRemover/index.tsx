@@ -1,6 +1,6 @@
 import React from 'react'
 import FeatureDetails from '../../components/FeatureDetails/FeatureDetails'
-import { BWImage, BackgroundDetailsHeading, BackgroundDetailsPara1, BackgroundDetailsPara2, BackgroundDetailsUrl } from '../../Constants';
+import { BWImage, BackgroundDetailsHeading, BackgroundDetailsPara1, BackgroundDetailsPara2, BackgroundDetailsUrl } from '../../constants/constants';
 import LowQualityBackground from "../../assets/images/low-background.jpg"
 
 interface IProps {

@@ -14,7 +14,7 @@ import {
   SliderImageOne,
   SliderImageThree,
   SliderImageTwo,
-} from "../../Constants";
+} from "../../constants/constants";
 
 const Home = () => {
   const [visible, setVisible] = useState(false);
