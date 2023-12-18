@@ -8,7 +8,6 @@ import ImageSlider from "../ImageSlider";
 
 const HeroSection = () => {
   const { setOpenDropDown } = useContext(CreateContext);
-  console.log('hero section');
 
   const scrollToTop = () => {
     window.scrollTo({

@@ -36,7 +36,7 @@ const PrivacyAndPolicy = React.lazy(
   () => import("./components/PrivacyAndPolicy")
 );
 const TermsAndConditions = React.lazy(
-  () => import("./components/TermsAndCndition")
+  () => import("./components/TermsAndCondition")
 );
 
 export const CreateContext = createContext<MyContextValue | undefined>(

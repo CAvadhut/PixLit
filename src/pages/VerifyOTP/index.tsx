@@ -12,6 +12,7 @@ import {
   verifyCreateUser,
   verifyLoginUser,
 } from "../../Services/imageApi";
+import Timer from "../../components/Timer";
 
 interface IProps {}
 
@@ -28,36 +29,20 @@ const VerifyOTP: React.FC<IProps> = () => {
   const [error, setError] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const navigate = useNavigate();
-  const [minutes, setMinutes] = useState<number>(1);
-  const [seconds, setSeconds] = useState<number>(59);
+  // const [minutes, setMinutes] = useState<number>(1);
+  // const [seconds, setSeconds] = useState<number>(59);
   const [loading, setLoading] = useState(false);
   const [otpMsg, setOtpMsg] = useState("");
+  const [isTimerRunning , setIsTimerRunning] = useState<boolean>(false);
   
   const contextValue = useContext(CreateContext);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const setCreditsVal = contextValue ? contextValue.setCreditsVal : () => {};
   const setValue = contextValue ? contextValue.setValue : () => {};
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (seconds > 0) {
-        setSeconds(seconds - 1);
-      }
+  console.log("verify otp")
 
-      if (seconds === 0) {
-        if (minutes === 0) {
-          clearInterval(interval);
-        } else {
-          setSeconds(59);
-          setMinutes(minutes - 1);
-        }
-      }
-    }, 1000);
-
-    return () => {
-      clearInterval(interval);
-    };
-  }, [seconds]);
+  
 
   useEffect(() => {
     if (location.state.errorCode === 403) {
@@ -123,9 +108,10 @@ const VerifyOTP: React.FC<IProps> = () => {
       try {
         const resp = await resendOtpLoginUser(email || location.state.email);
         if (resp.status === 200) {
+          setIsTimerRunning(true);
           setResendVerify(false);
-          setSeconds(59);
-          setMinutes(1);
+          // setSeconds(59);
+          // setMinutes(1);
           setOtpMsg("OTP has been sent");
 
           // Clear the message after 5 seconds
@@ -136,15 +122,17 @@ const VerifyOTP: React.FC<IProps> = () => {
       } catch (error) {
         console.error(error);
       }
+
     } else {
       try {
         const resp = await resendOtpCreateUser(
           email || location.state.body.email
         );
         if (resp.status === 200) {
+          setIsTimerRunning(true);
           setResendVerify(false);
-          setSeconds(59);
-          setMinutes(1);
+          // setSeconds(59);
+          // setMinutes(1);
         }
       } catch (error) {
         console.error(error);
@@ -310,17 +298,8 @@ const VerifyOTP: React.FC<IProps> = () => {
               <Box width={"85%"}>
                 {error && <p className="error-msg">{error}</p>}
               </Box>
-              {seconds > 0 || minutes > 0 ? (
-                <>
-                  <p className="otp-txt">{otpMsg}</p>
-                  <p>
-                    Time Remaining: {minutes < 10 ? `0${minutes}` : minutes}:
-                    {seconds < 10 ? `0${seconds}` : seconds}
-                  </p>
-                </>
-              ) : (
-                <p>Time Out, Please Resend OTP</p>
-              )}
+               
+               <Timer otpMsg={otpMsg} timer={isTimerRunning} setIsTimerRunning={setIsTimerRunning}/>
 
               <div
                 style={{
