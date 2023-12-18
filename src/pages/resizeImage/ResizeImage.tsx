@@ -184,6 +184,7 @@ const ResizeImage: React.FC<IProps> = () => {
             justifyContent={"center"}
             alignItems={"center"}
             pt={15}
+            sx={{userSelect:"none"}}
           >
             {loading ? (
               <div className="loader"></div>
