@@ -81,14 +81,14 @@ const ImageProcess: React.FC<IProp> = ({
 
   const removeBackground = async () => {
     if (uploadedImg) {
-      const auth = localStorage.getItem("token");
+      const auth: any = localStorage.getItem("token");
       const formData = new FormData();
       formData.append("imageFile", uploadedImg);
       setLoading(true); // Set loading to true before the API request
-      const headers: HeadersInit = {};
-      if (auth) {
-        headers.authorization = auth;
-      }
+      // const headers: HeadersInit = {};
+      // if (auth) {
+      //   headers.authorization = auth;
+      // }
       fetch(
         blackWhiteImg
           ? baseUrl + colouring
@@ -98,7 +98,9 @@ const ImageProcess: React.FC<IProp> = ({
         {
           method: "POST",
           body: formData,
-          headers,
+          headers: {
+            authorization: auth || null,
+          },
         }
       )
         .then((response) => {
