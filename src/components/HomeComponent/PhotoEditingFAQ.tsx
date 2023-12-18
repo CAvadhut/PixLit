@@ -78,7 +78,7 @@ const PhotoEditingFAQ: React.FC<IProps> = () => {
         sx={muiStyle.TryMeBtnTwo}
         onClick={scrollToTop}
       >
-        Discover
+        Try PixLit
       </Button>
     </Box>
   );

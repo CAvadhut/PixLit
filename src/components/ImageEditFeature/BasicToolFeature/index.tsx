@@ -355,7 +355,7 @@ const BasicToolFeature: React.FC<IProps> = ({
       setLoading(true);
       setIconIndex(5);
       setRotation((prevRotation) =>
-        prevRotation === 360 ? 90 : prevRotation + 90
+        prevRotation === 360 ? (flipHorizontal && !flipVertical) || (!flipHorizontal && flipVertical) ? -90 : 90 : (flipHorizontal && !flipVertical) || (!flipHorizontal && flipVertical) ? prevRotation === 0 ? 270 : (prevRotation - 90) : prevRotation + 90
       );
     }
   };

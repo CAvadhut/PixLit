@@ -79,7 +79,7 @@ const HeroSection = () => {
                 className="try-me"
                 onClick={scrollToTop}
               >
-                Discover
+                Try PixLit
               </button>
             </Grid>
             <Grid xs={12} sm={6} item pl={{ xl: 15, lg: 12, md: 10, sm: 2 }}>

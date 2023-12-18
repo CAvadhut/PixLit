@@ -106,7 +106,7 @@ const BasicToolDetails: React.FC<IProps> = () => {
                           setCropImage(false);
                         }}
                       >
-                        Click to Activate
+                        Start Editing Image
                       </button>
                     </div>
                   )}

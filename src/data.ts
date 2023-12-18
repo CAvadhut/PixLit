@@ -148,7 +148,7 @@ export const editingArr = [
     id: 2,
     question: "How does PixLit work?",
     answer:
-      "PixLit utilizes cutting-edge AI and deep learning techniques and enhanced algorithms to attain the highest quality results. PixLit is also constantly being updated with new features and improvements.",
+      "PixLit utilizes cutting-edge AI and Deep Learning techniques and enhanced algorithms to attain the highest quality results. PixLit is also constantly being updated with new features and improvements.",
   },
   {
     id: 3,
@@ -240,7 +240,7 @@ export const PrivacyValues = [
   {
     index: 1,
     heading: "Information Collection",
-    paragraph:'Pixlit collects personal information, including but not limited to names, email addresses, and usage data, to provide and improve the Service.'
+    paragraph:'Pixlit collects personal information, including but not limited to names, email addresses, and usage data, to provide and improve the service.'
   },
 
   {
@@ -252,7 +252,7 @@ export const PrivacyValues = [
   {
     index: 3,
     heading: "Use of Information",
-    paragraph:'Personal information is used to personalize user experience, improve the Service, and send periodic emails.'
+    paragraph:'Personal information is used to personalize user experience, improve the service, and send periodic emails.'
   },
 
   {
@@ -290,7 +290,7 @@ export const termsValues = [
   {
     index: 1,
     heading: "Acceptance of Terms",
-    paragraph:'By accessing and using Pixlit (the "Service"), you agree to comply with and be bound by these terms and conditions.'
+    paragraph:'By accessing and using Pixlit (the "service"), you agree to comply with and be bound by these terms and conditions.'
   },
 
   {
@@ -301,8 +301,8 @@ export const termsValues = [
 
   {
     index: 3,
-    heading: "Use of the Service",
-    paragraph:'Pixlit grants users a non-exclusive, non-transferable license to use the Service for personal and non-commercial purposes.Personal information is used to personalize user experience, improve the Service, and send periodic emails.'
+    heading: "Use of the service",
+    paragraph:'Pixlit grants users a non-exclusive, non-transferable license to use the service for personal and non-commercial purposes.Personal information is used to personalize user experience, improve the service, and send periodic emails.'
   },
 
   {

@@ -129,7 +129,7 @@ const ResizeImage: React.FC<IProps> = () => {
                           setValue(true);
                         }}
                       >
-                        Click to Activate
+                        Start Editing Image
                       </button>
                     </div>
                   )}
