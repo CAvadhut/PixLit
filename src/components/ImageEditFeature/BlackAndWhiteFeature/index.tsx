@@ -233,7 +233,7 @@ const BlackWhiteFeature: React.FC<IProps> = ({
           );
           setConvertedImages(pngData);
           setDownlodLoading(false);
-          setSaveConfirm((prev) => !prev);
+          // setSaveConfirm((prev) => !prev);
           setOnHover && setOnHover(false);
           setEnableIcons(false);
           setHideSidebar(true);

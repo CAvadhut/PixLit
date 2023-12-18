@@ -85,7 +85,6 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
             transformedCanvas.width = image.width;
             transformedCanvas.height = image.height;
             if (ctx) {
-              console.log(bright, contra, "aaaaaaaa");
               if (horizontal || vertical || bright || contra || saturation) {
                 let filter = "";
                 if (bright) {
@@ -233,7 +232,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
           );
           setConvertedImages(pngData);
           setDownlodLoading(false);
-          setSaveConfirm((prev) => !prev);
+          // setSaveConfirm((prev) => !prev);
           setOnHover && setOnHover(false);
           setEnableIcons(false);
           setHideSidebar(true);

@@ -294,7 +294,6 @@ const ImageProcess: React.FC<IProp> = ({
   };
 
   const downloadImage = () => {
-    console.log(convertedImages, updatedFileName, imageFormat,'convertedImages')
     const imgUrl = convertedImages?.toString() ? convertedImages.toString() : formatedImg?.toString();
     if (imgUrl) {
       const anchor = document.createElement("a");

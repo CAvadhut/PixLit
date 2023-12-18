@@ -263,7 +263,7 @@ const BackgroundFeature: React.FC<IProps> = ({
           );
           setConvertedImages(pngData);
           setDownlodLoading(false);
-          setSaveConfirm((prev) => !prev);
+          // setSaveConfirm((prev) => !prev);
           setOnHover && setOnHover(false);
           setBgColorPicker(false);
           setShadowColorPicker(false);
@@ -327,31 +327,6 @@ const BackgroundFeature: React.FC<IProps> = ({
     setImageOpacity(200);
     setBlurCount(100);
   };
-
-  useEffect(() => {
-    console.log(
-      enableIcons ||
-        imageFormate !== "png" ||
-        blurCount !== 100 ||
-        verticalShadow !== 100 ||
-        horizontalShadow !== 100 ||
-        imageOpacity !== 200,
-      "aaaaaaaaaaa",
-      enableIcons,
-      imageFormate,
-      blurCount,
-      verticalShadow,
-      horizontalShadow,
-      imageOpacity
-    );
-  }, [
-    blurCount,
-    enableIcons,
-    horizontalShadow,
-    imageFormate,
-    imageOpacity,
-    verticalShadow,
-  ]);
 
   return (
     <>
