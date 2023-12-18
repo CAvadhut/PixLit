@@ -7,7 +7,6 @@ import Switch, { SwitchProps } from "@mui/material/Switch";
 import BWImage from "../../svg/BWImage";
 import EnhancementIcon from "../../svg/EnhancementIcon";
 import BackgroundRemover from "../../svg/BackgroundRemover";
-import CustomHandle from "../CompareImage";
 import {
   BackgroundRemoveOneA,
   BackgroundRemoveOneB,
@@ -28,6 +27,7 @@ import {
   ImgEnhancementTwoB,
   ImgEnhancementTwoC,
 } from "../../Constants";
+import DemoImageCompare from "../CompareImage/DemoImageCompare";
 
 const IOSSwitch = styled((props: SwitchProps) => (
   <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props} />
@@ -283,8 +283,8 @@ const ProductDemo: React.FC<IProps> = () => {
               <Grid item xs={12} sm={12} md={7}>
                 <Grid container>
                   <Grid item xs={12}>
-                    <div className="slider-Wrapper">
-                      <CustomHandle
+                    <div className="demo-img-slider-Wrapper">
+                      <DemoImageCompare
                         style={undefined}
                         imageSourceOne={sourceOne}
                         imageSourceTwo={sourceTwo}

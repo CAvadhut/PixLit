@@ -1631,6 +1631,38 @@ output {
   height: 100%;
 }
 
+.demo-slider-wrapper {
+  display: flex;
+  height: 100%;
+}
+
+.demo-img-slider-Wrapper > div {
+  display: flex;
+  justify-content: center;
+}
+
+.demo-img-slider-Wrapper {
+  display: contents;
+}
+
+.demo-img-slider-Wrapper > div:nth-child(1) > div > span {
+  display: contents !important;
+}
+
+.demo-img-slider-Wrapper > div > div:nth-child(2) {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.demo-img-slider-Wrapper > div > span {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 .slider-Wrapper > div {
   display: flex;
   justify-content: center;
@@ -1638,7 +1670,6 @@ output {
 
 .slider-Wrapper {
   display: contents;
-  background-color: red;
 }
 
 .slider-Wrapper > div:nth-child(1) > div > span {
