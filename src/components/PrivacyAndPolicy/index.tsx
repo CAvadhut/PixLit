@@ -26,7 +26,6 @@ const PrivacyAndPolicy = () => {
               onClick={() => {
                 navigate("/sign-up");
                 setValue(false);
-                window.location.reload();
               }}
             >
               <ArrowBackIcon fontSize="medium" />
