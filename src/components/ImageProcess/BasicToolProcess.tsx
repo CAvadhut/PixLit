@@ -166,10 +166,14 @@ const BasicToolProcess: React.FC<IProp> = ({
 
   const handleImageUpload = (file: File) => {
     setFileName && setFileName(file.name.split(".")[0]);
-    setUploadImgFormat &&
-      setUploadImgFormat(file.name.split(".")[1].toLocaleLowerCase());
-    setImageFormat &&
-      setImageFormat(file.name.split(".")[1].toLocaleLowerCase());
+    if (file.name.split(".")[1].toLocaleLowerCase() === "png" || file.name.split(".")[1].toLocaleLowerCase() === "jpg" || file.name.split(".")[1].toLocaleLowerCase() === "jpeg") {
+      setUploadImgFormat && setUploadImgFormat(file.name.split(".")[1].toLocaleLowerCase());
+      setImageFormat && setImageFormat(file.name.split(".")[1].toLocaleLowerCase());
+    } else {
+      setUploadImgFormat && setUploadImgFormat("png");
+      setImageFormat && setImageFormat("png");
+    }
+
     const reader = new FileReader();
 
     reader.onload = () => {
