@@ -40,10 +40,6 @@ const VerifyOTP: React.FC<IProps> = () => {
   const setCreditsVal = contextValue ? contextValue.setCreditsVal : () => {};
   const setValue = contextValue ? contextValue.setValue : () => {};
 
-  console.log("verify otp")
-
-  
-
   useEffect(() => {
     if (location.state.errorCode === 403) {
       setResendVerify(true);
