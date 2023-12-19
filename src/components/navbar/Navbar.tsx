@@ -111,7 +111,7 @@ const Navbar = () => {
           position="static"
           sx={{ backgroundColor: "white", boxShadow: "none" }}
         >
-          <Toolbar sx={{ color: "#5F5F5F" }}>
+          <Toolbar sx={{ color: "#5F5F5F", userSelect:"none" }}>
             <Grid
               container
               display={"flex"}

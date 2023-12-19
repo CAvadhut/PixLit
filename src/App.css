@@ -263,6 +263,7 @@ input[type="radio"] {
   background-color: #c23373;
   border-radius: 30px;
   font-weight: 100;
+  user-select: none;
 }
 
 /* Feature Dropdown CSS */
@@ -611,6 +612,7 @@ a.nav.active:hover {
   border: none;
   outline: none;
   cursor: pointer;
+  user-select: none;
 }
 
 .login-button:hover {
@@ -737,6 +739,7 @@ a.nav.active:hover {
   z-index: 100;
   overflow-x: hidden;
   background-color: #1f2029bf;
+  user-select: none;
 }
 
 .sidebar-drawer {
@@ -1343,6 +1346,7 @@ output {
   align-items: center;
   gap: 15px;
   cursor: pointer;
+  user-select: none;
 }
 
 .try-me-details:focus {
@@ -1385,6 +1389,7 @@ output {
   margin-top: 15px;
   font-weight: 100;
   cursor: pointer;
+  user-select: none;
 }
 
 .try-me:focus {
@@ -1789,6 +1794,7 @@ output {
   align-items: center;
   gap: 20px;
   font-weight: 200;
+  user-select: none;
 }
 
 @-webkit-keyframes spin {
@@ -2040,9 +2046,6 @@ output {
   height: 70vh;
   overflow: auto;
   padding: 30px 30px;
-  background: transparent
-    url("https://pix-lit-bucket.s3.ap-south-1.amazonaws.com/Background/login_bg.png")
-    0% 0% no-repeat padding-box;
   box-shadow: 0px 8px 40px #00000029;
   border-radius: 8px;
   display: flex;
