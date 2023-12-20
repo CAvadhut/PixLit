@@ -147,7 +147,7 @@ const Navbar = () => {
                       display={{ xs: "none", sm: "flex" }}
                       justifyContent={"end"}
                       alignItems={"center"}
-                      gap={6}
+                      gap={{sm: 2, md:4, lg: 6}}
                     >
                       {window.location.pathname !== "/" &&
                         window.location.pathname !== "/home" && (

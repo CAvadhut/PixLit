@@ -1,4 +1,4 @@
-import React, {useContext} from "react";
+import React, { useContext } from "react";
 import {
   Accordion,
   AccordionDetails,
@@ -17,7 +17,6 @@ const PhotoEditingFAQ: React.FC<IProps> = () => {
   const [expanded, setExpanded] = React.useState<number | false>(false);
   const { setOpenDropDown } = useContext(CreateContext);
 
-
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -25,9 +24,8 @@ const PhotoEditingFAQ: React.FC<IProps> = () => {
       /* you can also use 'auto' behaviour 
          in place of 'smooth' */
     });
-    setOpenDropDown(prev => !prev);
+    setOpenDropDown((prev: boolean) => !prev);
   };
-
 
   const handleChange =
     (panel: number) => (event: React.SyntheticEvent, isExpanded: boolean) => {
@@ -51,10 +49,14 @@ const PhotoEditingFAQ: React.FC<IProps> = () => {
         display={"flex"}
         justifyContent={"center"}
       >
-        <Box width={{ xl: "63%", lg: "60%", md: "70%", sm: "70%", xs:"90%" }}>
+        <Box width={{ xl: "63%", lg: "60%", md: "70%", sm: "70%", xs: "90%" }}>
           {editingArr.map((item) => {
             return (
-              <Accordion key={item.id} expanded={expanded === item.id} onChange={handleChange(item.id)}>
+              <Accordion
+                key={item.id}
+                expanded={expanded === item.id}
+                onChange={handleChange(item.id)}
+              >
                 <AccordionSummary
                   expandIcon={<DropBox />}
                   aria-controls="panel1a-content"
@@ -63,23 +65,16 @@ const PhotoEditingFAQ: React.FC<IProps> = () => {
                   <p className="question">{item.question}</p>
                 </AccordionSummary>
                 <AccordionDetails>
-                  <p className="answer">
-                    {item.answer}
-                  </p>
+                  <p className="answer">{item.answer}</p>
                 </AccordionDetails>
               </Accordion>
             );
           })}
         </Box>
       </Box>
-      <Button
-        variant="contained"
-        className="try-me-btn"
-        sx={muiStyle.TryMeBtnTwo}
-        onClick={scrollToTop}
-      >
+      <button className="try-me-faq" onClick={scrollToTop}>
         Try PixLit
-      </Button>
+      </button>
     </Box>
   );
 };

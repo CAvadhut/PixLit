@@ -120,6 +120,20 @@ const Sidebar: React.FC<IProps> = ({ handleDrawerToggle }) => {
               Background remover
             </Typography>
           </NavLink>
+          <NavLink
+            className="nav"
+            to="/basictools"
+            onClick={closeDrawer}
+            style={({ isActive }) => {
+              return {
+                color: isActive ? "#C23373" : "#5F5F5F",
+              };
+            }}
+          >
+            <Typography fontSize={"2rem"} fontWeight={600}>
+              Basic Features
+            </Typography>
+          </NavLink>
         </Box>
       ) : (
         " "

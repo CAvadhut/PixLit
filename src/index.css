@@ -188,7 +188,7 @@ h1 {
   font-size: 1rem !important;
 }
 
-@media (min-width: 1000px) and (max-width: 1300px){
+@media (max-width: 1300px){
   .css-dqa1oh{
     padding: 20px 40px !important;
   }

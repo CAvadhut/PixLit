@@ -425,7 +425,7 @@ const ProductDemo: React.FC<IProps> = () => {
                     gap={{ xs: 2, sm: 5 }}
                     mt={{ xs: 2, sm: 5, md: 2, lg: 5, xl: 5 }}
                   >
-                    <Grid container spacing={2} display={"flex"} gap={1}>
+                    <Grid container spacing={2} display={"flex"} justifyContent={{xs:"center", sm: "center", md: "start"}} gap={1}>
                       <Grid item>
                         <BWImage />
                       </Grid>
@@ -458,7 +458,7 @@ const ProductDemo: React.FC<IProps> = () => {
                         />
                       </Grid>
                     </Grid>
-                    <Grid container spacing={2} display={"flex"} gap={1}>
+                    <Grid container spacing={2} display={"flex"} justifyContent={{xs:"center", sm: "center", md: "start"}} gap={1}>
                       <Grid item>
                         <EnhancementIcon />
                       </Grid>
@@ -491,7 +491,7 @@ const ProductDemo: React.FC<IProps> = () => {
                       </Grid>
                     </Grid>
 
-                    <Grid container spacing={2} display={"flex"} gap={1}>
+                    <Grid container spacing={2} display={"flex"} justifyContent={{xs:"center", sm: "center", md: "start"}} gap={1}>
                       <Grid item>
                         <BackgroundRemover />
                       </Grid>
