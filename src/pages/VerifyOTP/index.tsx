@@ -84,8 +84,12 @@ const VerifyOTP: React.FC<IProps> = () => {
         };
         const resp = await verifyCreateUser(payload);
         if (resp.status === 200) {
-          // localStorage.setItem("token", resp.data.access_token);
-          navigate("/login");
+          localStorage.setItem("token", resp.data.access_token);
+          localStorage.setItem("first_name", resp.data.first_name);
+          localStorage.setItem("last_name", resp.data.last_name);
+          localStorage.setItem("credits", resp.data.credits);
+          setCreditsVal(resp.data.credits);
+          navigate("/");
         }
       } catch (error) {
         const axiosError = error as AxiosError<CustomError>;
