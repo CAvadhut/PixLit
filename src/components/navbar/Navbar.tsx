@@ -111,7 +111,7 @@ const Navbar = () => {
           position="static"
           sx={{ backgroundColor: "white", boxShadow: "none" }}
         >
-          <Toolbar sx={{ color: "#5F5F5F", userSelect:"none" }}>
+          <Toolbar sx={{ color: "#5F5F5F", userSelect: "none" }}>
             <Grid
               container
               display={"flex"}
@@ -147,7 +147,7 @@ const Navbar = () => {
                       display={{ xs: "none", sm: "flex" }}
                       justifyContent={"end"}
                       alignItems={"center"}
-                      gap={{sm: 2, md:4, lg: 6}}
+                      gap={{ sm: 2, md: 4, lg: 6 }}
                     >
                       {window.location.pathname !== "/" &&
                         window.location.pathname !== "/home" && (
@@ -169,6 +169,22 @@ const Navbar = () => {
                           </summary>
                           <Box className="list">
                             <ul>
+                              <li>
+                                <NavLink
+                                  className="nav"
+                                  to="/background-remover"
+                                  style={({ isActive }) => {
+                                    return {
+                                      color: isActive ? "#C23373" : "#5F5F5F",
+                                    };
+                                  }}
+                                  onClick={closeDropdown}
+                                >
+                                  <p style={{ fontWeight: "600" }}>
+                                    Background remover
+                                  </p>
+                                </NavLink>
+                              </li>
                               <li>
                                 <NavLink
                                   className="nav"
@@ -217,22 +233,7 @@ const Navbar = () => {
                                   </p>
                                 </NavLink>
                               </li>
-                              <li>
-                                <NavLink
-                                  className="nav"
-                                  to="/background-remover"
-                                  style={({ isActive }) => {
-                                    return {
-                                      color: isActive ? "#C23373" : "#5F5F5F",
-                                    };
-                                  }}
-                                  onClick={closeDropdown}
-                                >
-                                  <p style={{ fontWeight: "600" }}>
-                                    Background remover
-                                  </p>
-                                </NavLink>
-                              </li>
+
                               <li>
                                 <NavLink
                                   className="nav"
@@ -253,7 +254,10 @@ const Navbar = () => {
                           </Box>
                         </details>
                       </div>
-                      <NavLink to={"/contact-us"} onClick={()=>setOpenDropDown(false)}>
+                      <NavLink
+                        to={"/contact-us"}
+                        onClick={() => setOpenDropDown(false)}
+                      >
                         <p className="navbar-item">Contact Us</p>
                       </NavLink>
                       <Box
@@ -277,13 +281,19 @@ const Navbar = () => {
                           <>
                             <button
                               className="login-btn"
-                              onClick={() => {navigate("./login"); setOpenDropDown(false)}}
+                              onClick={() => {
+                                navigate("./login");
+                                setOpenDropDown(false);
+                              }}
                             >
                               Sign In
                             </button>
                             <button
                               className="signup-btn"
-                              onClick={() => {navigate("/sign-up"); setOpenDropDown(false)}}
+                              onClick={() => {
+                                navigate("/sign-up");
+                                setOpenDropDown(false);
+                              }}
                             >
                               Sign Up
                             </button>
