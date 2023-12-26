@@ -228,8 +228,8 @@ const ResizeImgEdit: React.FC<IProp> = ({
         p={2}
         display={"flex"}
         flexDirection={{ xs: "column", sm: "row" }}
-        gap={{ xs: 1, sm: 7 }}
-        ml={{ sm: 10 }}
+        gap={{xs: 2, sm: 4, md: 4, lg:7}} 
+        ml={{xs: 3, sm: 5, md: 5, lg: 10}}
       >
         <span
           className="arrow"

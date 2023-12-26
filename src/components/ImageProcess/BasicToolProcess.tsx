@@ -218,7 +218,7 @@ const BasicToolProcess: React.FC<IProp> = ({
 
   return (
     <Box width={"100%"} pt={5} className="image-process">
-      <Box display={"flex"} gap={7} ml={10}>
+      <Box display={"flex"} gap={{xs: 2, sm: 4, md: 4, lg:7}} ml={{xs: 3, sm: 5, md: 5, lg: 10}}>
         <span
           className="arrow"
           onClick={() => {
