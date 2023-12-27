@@ -161,7 +161,6 @@ const ImageProcess: React.FC<IProp> = ({
               setUpdatedFileName && setUpdatedFileName(`processed_${fileName}`);
             }
           } else {
-            console.log(data)
             // Handle the JSON response
             setOpenDialog(true);
             if (data.code) {

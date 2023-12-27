@@ -9,7 +9,7 @@ import Map from "../../assets/images/map.png";
 import Gmail from "../../assets/images/email.png";
 import Phone from "../../assets/images/phone-call.png";
 import { contact } from "../../Services/imageApi";
-import { CreateContext } from "../../App";
+import { CreateContext } from "../../components/Context/intex";
 
 interface CustomError {
   response?: {
@@ -27,8 +27,7 @@ const ContactUs = () => {
   const [successMsg, setSuccessmsg] = useState("");
   
   const navigate = useNavigate();
-  const contextValue = useContext(CreateContext);
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   const isValidEmail = (email: string) => {
     const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -155,7 +154,7 @@ const ContactUs = () => {
               className="form-arrow-icon"
               onClick={() => {
                 navigate("/");
-                setValue(false);
+                setValue && setValue(false);
               }}
             >
               <ArrowBackIcon fontSize="medium" />

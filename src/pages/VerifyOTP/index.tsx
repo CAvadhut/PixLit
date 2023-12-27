@@ -67,9 +67,10 @@ const VerifyOTP: React.FC<IProps> = () => {
         const axiosError = error as AxiosError<CustomError>;
         if (axiosError.response?.status === 403) {
           setError("Invalid OTP, Please Resend");
-        }
-        if (axiosError.response?.status === 401) {
+        }else if (axiosError.response?.status === 401) {
           setError("Invalid OTP, Please Enter Vailid OTP");
+        }else{
+          setError("Something went wrong!")
         }
         console.error(axiosError);
       }
@@ -93,6 +94,8 @@ const VerifyOTP: React.FC<IProps> = () => {
         const axiosError = error as AxiosError<CustomError>;
         if (axiosError.response?.status === 403) {
           setError("Invalid OTP, Please Resend");
+        }else{
+          setError("Something went wrong!")
         }
         console.error(axiosError);
       }

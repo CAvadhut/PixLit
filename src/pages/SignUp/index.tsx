@@ -104,6 +104,8 @@ const SignUp = () => {
       const axiosError = error as AxiosError<CustomError>;
       if (axiosError.response?.status === 400) {
         setError("User Already Exist");
+      }else{
+        setError("Something went wrong!")
       }
     }
     setLoading(false);
