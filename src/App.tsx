@@ -10,7 +10,6 @@ import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import VerifyOTP from "./pages/VerifyOTP";
 import "./App.css";
-// import { MyContextValue } from "./interfaces/Interfaces";
 import ContextProvider from "./components/Context/intex";
 
 const BlackWhite = React.lazy(() => import("./pages/blackAndWhite"));
@@ -40,25 +39,7 @@ const TermsAndConditions = React.lazy(
   () => import("./components/TermsAndCondition")
 );
 
-// export const CreateContext = createContext<MyContextValue | undefined>(
-//   undefined
-// );
-
 function App() {
-  // const [value, setValue] = useState<boolean>(false);
-  // const [openDropDown, setOpenDropDown] = useState<boolean>(false);
-  // const [creditsVal, setCreditsVal] = useState<string | null>(
-  //   localStorage.getItem("credits")
-  // );
-
-  // const contextValue: MyContextValue = {
-  //   value,
-  //   setValue,
-  //   openDropDown,
-  //   setOpenDropDown,
-  //   creditsVal,
-  //   setCreditsVal,
-  // };
 
   return (
     <ThemeProvider theme={theme}>
