@@ -11,7 +11,7 @@ const OurPrimeFeature: React.FC<IProps> = () => {
       <h1 className="heading">Our Prime Features</h1>
       <p className="sub-heading">Unlock the Full Potential of Your Photos</p>
       <Grid container display={"flex"} justifyContent={"center"} mt={7}>
-        <Grid xs={10.2}>
+        <Grid item xs={10.2}>
           <Grid
             container
             spacing={{ xl: 15, lg: 15, md: 10, sm: 5 }}
@@ -67,7 +67,7 @@ const OurPrimeFeature: React.FC<IProps> = () => {
         </Grid>
       </Grid>
       <Grid container display={"flex"} justifyContent={"center"} mt={{xs:0, sm: 10}}>
-        <Grid xs={10.2}>
+        <Grid item xs={10.2}>
           <Grid
             container
             display={"flex"}
@@ -75,6 +75,7 @@ const OurPrimeFeature: React.FC<IProps> = () => {
             flexDirection={{ xs: "column-reverse", sm: "row" }}
           >
             <Grid
+              item
               xs={12}
               sm={6}
               display={"flex"}
