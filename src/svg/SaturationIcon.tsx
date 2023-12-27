@@ -56,7 +56,7 @@ const SaturationIcon: React.FC<IProps> = ({
           transform="translate(-1306.5 1175.5)"
           fill="#f0f0f0"
           stroke="#d5d5d7"
-          stroke-width="1"
+          strokeWidth="1"
         />
         <g
           id="saturation-2"

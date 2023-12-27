@@ -43,7 +43,7 @@ const Rotate: React.FC<IProps> = ({ iconIndex, index, saveConfirm }) => {
               rx="25"
               fill="#f0f0f0"
               stroke="#d5d5d7"
-              stroke-width="1"
+              strokeWidth="1"
             />
           </g>
         </g>
