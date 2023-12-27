@@ -3,9 +3,9 @@ import Cropper from "react-cropper";
 import "cropperjs/dist/cropper.css";
 import { Box, Dialog } from "@mui/material";
 import { BasicFeatureHeading, BasicFeaturePara } from "../../constants/constants.ts";
-import { CreateContext } from "../../App.tsx";
 import BasicToolProcess from "../../components/ImageProcess/BasicToolProcess.tsx";
 import BasicToolFeature from "../../components/ImageEditFeature/BasicToolFeature/index.tsx";
+import { CreateContext } from "../../components/Context/intex.tsx";
 
 interface IProps {}
 
@@ -27,15 +27,13 @@ const BasicToolDetails: React.FC<IProps> = () => {
   const [updatedFileName, setUpdatedFileName] = useState<string>("");
   const [enableIcons, setEnableIcons] = useState<boolean>(false);
 
-  const contextValue = useContext(CreateContext);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   useEffect(() => {
     if (image) {
-      setValue(true);
+      setValue && setValue(true);
     } else {
-      setValue(false);
+      setValue && setValue(false);
     }
   }, [image, setValue]);
 
@@ -102,7 +100,7 @@ const BasicToolDetails: React.FC<IProps> = () => {
                         className="transparent-btn"
                         onClick={() => {
                           setOnHover(true);
-                          setValue(true);
+                          setValue && setValue(true);
                           setCropImage(false);
                         }}
                       >

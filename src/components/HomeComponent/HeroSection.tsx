@@ -2,9 +2,9 @@ import { useContext } from "react";
 import { Box, Grid } from "@mui/material";
 
 import ProductDemo from "./ProductDemo";
-import { CreateContext } from "../../App";
 import EditPhoto from "./EditPhoto";
 import ImageSlider from "../ImageSlider";
+import { CreateContext } from "../Context/intex";
 
 const HeroSection = () => {
   const { setOpenDropDown } = useContext(CreateContext);
@@ -16,7 +16,7 @@ const HeroSection = () => {
       /* you can also use 'auto' behaviour 
          in place of 'smooth' */
     });
-    setOpenDropDown((prev: boolean) => !prev);
+    setOpenDropDown && setOpenDropDown((prev: boolean) => !prev);
   };
 
   return (

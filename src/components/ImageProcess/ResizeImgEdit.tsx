@@ -6,9 +6,9 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import WbIncandescentIcon from "@mui/icons-material/WbIncandescent";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import ImageIcon from "../../svg/ImageIcon";
-import { CreateContext } from "../../App";
 import { ConvertedImages } from "../../interfaces/Interfaces";
 import ResponsiveDialog from "../ErrorDialog";
+import { CreateContext } from "../Context/intex";
 
 interface IProp {
   setImage: (image: string | ArrayBuffer | null) => void;
@@ -58,8 +58,7 @@ const ResizeImgEdit: React.FC<IProp> = ({
   const [errorMsg, setErrorMsg] = useState(false);
 
   const navigate = useNavigate();
-  const contextValue = useContext(CreateContext);
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   const uploadImage = (file: File) =>{
     const heicType = file.name.split(".")[1];
@@ -195,7 +194,7 @@ const ResizeImgEdit: React.FC<IProp> = ({
     setActiveFacebookIndex && setActiveFacebookIndex(-1);
     setActiveInstagramIndex && setActiveInstagramIndex(-1);
     setActiveLinkedInIndex && setActiveLinkedInIndex(-1);
-    setValue(true);
+    setValue && setValue(true);
     setImageFormat && setImageFormat("png");
   };
 
@@ -218,7 +217,7 @@ const ResizeImgEdit: React.FC<IProp> = ({
     setActiveInstagramIndex && setActiveInstagramIndex(-1);
     setActiveLinkedInIndex && setActiveLinkedInIndex(-1);
     setHideSidebar(false);
-    setValue(false);
+    setValue && setValue(false);
     setImageFormat && setImageFormat("png");
   };
 
@@ -235,7 +234,7 @@ const ResizeImgEdit: React.FC<IProp> = ({
           className="arrow"
           onClick={() => {
             navigate(-1);
-            setValue(false);
+            setValue && setValue(false);
           }}
         >
           <ArrowBackIcon fontSize="large" />

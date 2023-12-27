@@ -12,7 +12,7 @@ import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownR
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { muiStyle } from "../../../theme/MuiStyle";
 import CustomSlider from "../../CustomSlider";
-import { CreateContext } from "../../../App";
+import { CreateContext } from "../../Context/intex";
 
 interface IProps {
   setOnHover?: (isHover: boolean) => void;
@@ -67,8 +67,7 @@ const BackgroundFeature: React.FC<IProps> = ({
   const [shadowColorPicker, setShadowColorPicker] = useState(false);
   const [downlodLoading, setDownlodLoading] = useState(false);
 
-  const contextValue = useContext(CreateContext);
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   const imageEnhancement = useCallback(
     (
@@ -268,7 +267,7 @@ const BackgroundFeature: React.FC<IProps> = ({
           setBgColorPicker(false);
           setShadowColorPicker(false);
           setHideSidebar(true);
-          setValue(false);
+          setValue && setValue(false);
         };
 
         img.src = convertedImages;

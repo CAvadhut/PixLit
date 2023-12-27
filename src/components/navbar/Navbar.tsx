@@ -14,9 +14,9 @@ import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import MenuIcon from "@mui/icons-material/Menu";
 import Logo from "../../assets/images/Navbar-logo.png";
 import UserLogo from "../../assets/images/user-logo.png";
-import { CreateContext } from "../../App";
 import Sidebar from "../Sidebar/Sidebar";
 import { logoutUser } from "../../Services/imageApi";
+import { CreateContext } from "../Context/intex";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -130,7 +130,7 @@ const Navbar = () => {
               <Grid item xs={11.5}>
                 <Grid container>
                   <Grid item xs={6} pl={{ xl: 7, lg: 2 }}>
-                    <NavLink to="/" onClick={() => setValue(false)}>
+                    <NavLink to="/" onClick={() => setValue && setValue(false)}>
                       <img className="img-logo" src={Logo} />
                     </NavLink>
                   </Grid>
@@ -151,7 +151,7 @@ const Navbar = () => {
                     >
                       {window.location.pathname !== "/" &&
                         window.location.pathname !== "/home" && (
-                          <NavLink to="/" onClick={() => setValue(false)}>
+                          <NavLink to="/" onClick={() => setValue && setValue(false)}>
                             <p className="navbar-item">Home</p>
                           </NavLink>
                         )}
@@ -159,7 +159,7 @@ const Navbar = () => {
                         <details
                           className="dropdown"
                           ref={dropdownRef}
-                          onClick={() => setOpenDropDown(false)}
+                          onClick={() => setOpenDropDown && setOpenDropDown(false)}
                         >
                           <summary role="button">
                             <p className="navbar-item">Features</p>
@@ -256,7 +256,7 @@ const Navbar = () => {
                       </div>
                       <NavLink
                         to={"/contact-us"}
-                        onClick={() => setOpenDropDown(false)}
+                        onClick={() => setOpenDropDown && setOpenDropDown(false)}
                       >
                         <p className="navbar-item">Contact Us</p>
                       </NavLink>
@@ -283,7 +283,7 @@ const Navbar = () => {
                               className="login-btn"
                               onClick={() => {
                                 navigate("./login");
-                                setOpenDropDown(false);
+                                setOpenDropDown && setOpenDropDown(false);
                               }}
                             >
                               Sign In
@@ -292,7 +292,7 @@ const Navbar = () => {
                               className="signup-btn"
                               onClick={() => {
                                 navigate("/sign-up");
-                                setOpenDropDown(false);
+                                setOpenDropDown && setOpenDropDown(false);
                               }}
                             >
                               Sign Up

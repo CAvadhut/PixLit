@@ -7,7 +7,7 @@ import SignUpIllustration from "../../assets/images/sign-up-illustration.jpg";
 import Logo from "../../assets/images/Navbar-logo.png";
 import { muiStyle } from "../../theme/MuiStyle";
 import { createUser } from "../../Services/imageApi";
-import { CreateContext } from "../../App";
+import { CreateContext } from "../../components/Context/intex";
 
 interface CustomError {
   response?: {
@@ -22,8 +22,7 @@ const SignUp = () => {
   const [firstName, setFirstName] = useState<string>("");
   const [lastName, setLastName] = useState<string>("");
   const [loading, setLoading] = useState(false);
-  const contextValue = useContext(CreateContext);
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   const isValidEmail = (email: string) => {
     const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -133,7 +132,7 @@ const SignUp = () => {
               className="form-arrow-icon"
               onClick={() => {
                 navigate("/");
-                setValue(false);
+                setValue && setValue(false);
               }}
             >
               <ArrowBackIcon fontSize="medium" />

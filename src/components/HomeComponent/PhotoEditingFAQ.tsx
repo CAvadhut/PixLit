@@ -4,12 +4,10 @@ import {
   AccordionDetails,
   AccordionSummary,
   Box,
-  Button,
 } from "@mui/material";
 import DropBox from "../../svg/DropBox";
 import { editingArr } from "../../data/data";
-import { CreateContext } from "../../App";
-import { muiStyle } from "../../theme/MuiStyle";
+import { CreateContext } from "../Context/intex";
 
 interface IProps {}
 
@@ -24,7 +22,7 @@ const PhotoEditingFAQ: React.FC<IProps> = () => {
       /* you can also use 'auto' behaviour 
          in place of 'smooth' */
     });
-    setOpenDropDown((prev: boolean) => !prev);
+    setOpenDropDown && setOpenDropDown((prev: boolean) => !prev);
   };
 
   const handleChange =

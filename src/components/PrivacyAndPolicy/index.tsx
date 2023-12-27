@@ -3,13 +3,12 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { Box } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import Logo from "../../assets/images/Navbar-logo.png";
-import { CreateContext } from "../../App";
 import { PrivacyValues } from "../../data/data";
+import { CreateContext } from "../Context/intex";
 
 const PrivacyAndPolicy = () => {
   const navigate = useNavigate();
-  const contextValue = useContext(CreateContext);
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   return (
     <Box className="login-container" pb={8}>
@@ -25,7 +24,7 @@ const PrivacyAndPolicy = () => {
               className="form-arrow-icon"
               onClick={() => {
                 navigate("/sign-up");
-                setValue(false);
+                setValue && setValue(false);
               }}
             >
               <ArrowBackIcon fontSize="medium" />

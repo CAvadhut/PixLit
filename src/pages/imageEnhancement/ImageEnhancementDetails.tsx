@@ -3,7 +3,7 @@ import { Box, Dialog } from "@mui/material";
 import ImageProcess from "../../components/ImageProcess";
 import ImageEnhancementFeature from "../../components/ImageEditFeature/EnhancementFeature.tsx";
 import { ImageEnhanceHeading, ImageEnhancePara } from "../../constants/constants.ts";
-import { CreateContext } from "../../App.tsx";
+import { CreateContext } from "../../components/Context/intex.tsx";
 
 interface IProps {}
 
@@ -25,15 +25,13 @@ const ImageEnhancementDetails: React.FC<IProps> = () => {
   const [fileName, setFileName] = useState<string>("");
   const [updatedFileName, setUpdatedFileName] = useState<string>("");
 
-  const contextValue = useContext(CreateContext);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   useEffect(() => {
     if (formatedImg) {
-      setValue(true);
+      setValue && setValue(true);
     } else {
-      setValue(false);
+      setValue && setValue(false);
     }
   }, [formatedImg, setValue]);
 
@@ -102,7 +100,7 @@ const ImageEnhancementDetails: React.FC<IProps> = () => {
                         className="transparent-btn"
                         onClick={() => {
                           setOnHover(true);
-                          setValue(true);
+                          setValue && setValue(true);
                         }}
                       >
                         Start Editing Image

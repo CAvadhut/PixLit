@@ -1,10 +1,10 @@
 import React, { useContext, useEffect, useState, useRef } from "react";
 import { Box, Dialog } from "@mui/material";
 import { ConvertedImages, ImageDimension } from "../../interfaces/Interfaces";
-import { CreateContext } from "../../App";
 import { ImageResizeHeading, ImageResizePara } from "../../constants/constants";
 import ResizeImageFeature from "../../components/ImageEditFeature/ResizeImageFeature";
 import ResizeImgEdit from "../../components/ImageProcess/ResizeImgEdit";
+import { CreateContext } from "../../components/Context/intex";
 
 interface IProps {}
 
@@ -44,16 +44,14 @@ const ResizeImage: React.FC<IProps> = () => {
   );
   const [hideSidebar, setHideSidebar] = useState(false);
 
-  const contextValue = useContext(CreateContext);
   const [loading, setLoading] = useState<boolean>(false);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   useEffect(() => {
     if (image) {
-      setValue(true);
+      setValue && setValue(true);
     } else {
-      setValue(false);
+      setValue && setValue(false);
     }
   }, [image, setValue]);
 
@@ -126,7 +124,7 @@ const ResizeImage: React.FC<IProps> = () => {
                         className="transparent-btn"
                         onClick={() => {
                           setOnHover(true);
-                          setValue(true);
+                          setValue && setValue(true);
                         }}
                       >
                         Start Editing Image

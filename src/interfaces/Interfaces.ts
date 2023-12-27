@@ -24,6 +24,15 @@ export interface IContactpayload {
   description: string;
 }
 
+export interface MyContext {
+  value?: boolean;
+  setValue?: React.Dispatch<React.SetStateAction<boolean>>;
+  openDropDown?: boolean;
+  setOpenDropDown?: React.Dispatch<React.SetStateAction<boolean>>;
+  creditsVal?: string | null;
+  setCreditsVal?: React.Dispatch<React.SetStateAction<string | null>>;
+}
+
 export interface MyContextValue {
   value: boolean;
   setValue: React.Dispatch<React.SetStateAction<boolean>>;

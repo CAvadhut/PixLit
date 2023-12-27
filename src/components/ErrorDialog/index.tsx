@@ -2,8 +2,8 @@ import React, { useContext } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import ErrorImg from "../../assets/images/error-img.jpg";
-import { CreateContext } from "../../App";
 import { logoutUser } from "../../Services/imageApi";
+import { CreateContext } from "../Context/intex";
 
 interface IProps {
   openDialog: boolean;
@@ -21,9 +21,9 @@ const ResponsiveDialog: React.FC<IProps> = ({
   confirmChanges,
 }) => {
   const navigate = useNavigate();
-  const contextValue = useContext(CreateContext);
+  const {setValue} = useContext(CreateContext);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  // const setValue = contextValue ? contextValue.setValue : () => {};
 
   const handleAgainLogin = async () => {
     const token = localStorage.getItem("token");
@@ -33,20 +33,20 @@ const ResponsiveDialog: React.FC<IProps> = ({
         if (resp.status === 200) {
           localStorage.clear();
           navigate("/login");
-          setValue(false);
+          setValue && setValue(false);
         }
       } catch (error) {
         console.error(error);
         localStorage.clear();
         navigate("/login");
-        setValue(false);
+        setValue && setValue(false);
       }
       localStorage.clear();
       navigate("/login");
-      setValue(false);
+      setValue && setValue(false);
     } else {
       navigate("/login");
-      setValue(false);
+      setValue && setValue(false);
     }
   };
 

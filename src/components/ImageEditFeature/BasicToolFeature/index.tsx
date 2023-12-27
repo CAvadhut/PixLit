@@ -8,7 +8,7 @@ import Rotate from "../../../svg/Rotate";
 import Brightness from "../../../svg/Brightness";
 import Contrast from "../../../svg/Contrast";
 import CustomSlider from "../../CustomSlider";
-import { CreateContext } from "../../../App";
+import { CreateContext } from "../../Context/intex";
 
 interface IProps {
   setOnHover?: (isHover: boolean) => void;
@@ -64,8 +64,7 @@ const BasicToolFeature: React.FC<IProps> = ({
   const [contrastValue, setContrastValue] = useState(100);
   const [prevCropImg, setPrevCropImg] = useState<any>("");
   const [downlodLoading, setDownlodLoading] = useState(false);
-  const contextValue = useContext(CreateContext);
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   const imgEnhancement = useCallback(
     (
@@ -404,7 +403,7 @@ const BasicToolFeature: React.FC<IProps> = ({
           setOnHover && setOnHover(false);
           setHideSidebar(true);
           setEnableIcons(false);
-          setValue(false);
+          setValue && setValue(false);
         };
 
         img.src = convertedImages;

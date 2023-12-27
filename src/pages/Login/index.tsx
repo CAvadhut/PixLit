@@ -4,10 +4,10 @@ import { AxiosError } from "axios";
 import { Box, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { muiStyle } from "../../theme/MuiStyle";
-import { CreateContext } from "../../App";
 import Logo from "../../assets/images/Navbar-logo.png";
 import LoginIllustration from "../../assets/images/login-illustration.jpg";
 import { loginUser } from "../../Services/imageApi";
+import { CreateContext } from "../../components/Context/intex";
 
 interface CustomError {
   response?: {
@@ -25,8 +25,7 @@ const Login = () => {
   const [errorCode, setErrorCode] = useState<number>(0);
   const [loading, setLoading] = useState(false);
 
-  const contextValue = useContext(CreateContext);
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   const isValidEmail = (email: string) => {
     const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -79,10 +78,10 @@ const Login = () => {
       if (axiosError.response?.status === 403) {
         setError(axiosError.response?.data?.detail);
         setErrorCode(403);
-      }
-
-      if (axiosError.response?.status === 404) {
+      }else if (axiosError.response?.status === 404) {
         setError("User does not exist. Please Sign up.");
+      } else{
+        setError("Something went wrong!")
       }
     }
     setLoading(false);
@@ -117,7 +116,7 @@ const Login = () => {
               className="form-arrow-icon"
               onClick={() => {
                 navigate("/");
-                setValue(false);
+                setValue && setValue(false);
               }}
             >
               <ArrowBackIcon fontSize="medium" />

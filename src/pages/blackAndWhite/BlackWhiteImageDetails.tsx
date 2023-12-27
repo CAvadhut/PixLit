@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Box, Dialog, Grid } from "@mui/material";
+import { Box, Dialog } from "@mui/material";
 import ImageProcess from "../../components/ImageProcess";
 import { BlackWhiteHeading, BlackWhitePara } from "../../constants/constants";
-import { CreateContext } from "../../App";
 import BlackWhiteFeature from "../../components/ImageEditFeature/BlackAndWhiteFeature";
+import { CreateContext } from "../../components/Context/intex";
 // import BWMobileFeature from "../../components/ImageEditFeature/BlackAndWhiteFeature/BWMobileFeature";
 
 interface IProps {}
@@ -29,15 +29,13 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
   const [fileName, setFileName] = useState<string>("");
   const [updatedFileName, setUpdatedFileName] = useState<string>("");
 
-  const contextValue = useContext(CreateContext);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   useEffect(() => {
     if (formatedImg) {
-      setValue(true);
+      setValue && setValue(true);
     } else {
-      setValue(false);
+      setValue && setValue(false);
     }
   }, [formatedImg, setValue]);
 
@@ -107,7 +105,7 @@ const BlackWhiteImageDetails: React.FC<IProps> = () => {
                         className="transparent-btn"
                         onClick={() => {
                           setOnHover(true);
-                          setValue(true);
+                          setValue && setValue(true);
                         }}
                       >
                         Start Editing Image

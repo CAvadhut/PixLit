@@ -6,12 +6,12 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import WbIncandescentIcon from "@mui/icons-material/WbIncandescent";
 import ImageIcon from "../../svg/ImageIcon";
-import { CreateContext } from "../../App";
 import CustomHandle from "../CompareImage";
 import LoadingLogo from "../../assets/images/Logo_v2.gif";
 import ResponsiveDialog from "../ErrorDialog";
 import { baseUrl } from "../../config/config";
 import { background, colouring, enhancer } from "../../utils/api.routes";
+import { CreateContext } from "../Context/intex";
 
 interface IProp {
   setImage: (image: string | ArrayBuffer | null) => void;
@@ -70,11 +70,9 @@ const ImageProcess: React.FC<IProp> = ({
   updatedFileName,
 }) => {
   const navigate = useNavigate();
-  const contextValue = useContext(CreateContext);
+  const {setValue, setCreditsVal} = useContext(CreateContext);
   const [loading, setLoading] = useState(false);
   const [uploadedImg, setUploadedImg] = useState<File | undefined>();
-  const setValue = contextValue ? contextValue.setValue : () => {};
-  const setCreditsVal = contextValue ? contextValue.setCreditsVal : () => {};
   const [openDialog, setOpenDialog] = useState(false);
   const [errorCode, setErrorCode] = useState<number>(0);
   const [errorMsg, setErrorMsg] = useState(false);
@@ -104,6 +102,7 @@ const ImageProcess: React.FC<IProp> = ({
         }
       )
         .then((response) => {
+          
           if (response.status !== 0) {
             setErrorCode(response.status);
           }else{
@@ -117,7 +116,7 @@ const ImageProcess: React.FC<IProp> = ({
           if (creditsValus) {
             setCredits && setCredits(parseInt(creditsValus));
             localStorage.setItem("credits", creditsValus);
-            setCreditsVal(creditsValus);
+            setCreditsVal && setCreditsVal(creditsValus);
           }
 
           if (authHeader) {
@@ -162,13 +161,12 @@ const ImageProcess: React.FC<IProp> = ({
               setUpdatedFileName && setUpdatedFileName(`processed_${fileName}`);
             }
           } else {
+            console.log(data)
             // Handle the JSON response
             setOpenDialog(true);
             if (data.code) {
               setErrorCode(data.code);
-            } else{
-              setErrorCode(500);
-            }
+            } 
             // You can update your React state or component with the JSON data
           }
         })
@@ -322,7 +320,7 @@ const ImageProcess: React.FC<IProp> = ({
     setBackgroundBoxIndex && setBackgroundBoxIndex(null);
     setHideSidebar && setHideSidebar(false);
     setEnableIcons && setEnableIcons(false);
-    setValue(false);
+    setValue && setValue(false);
     setImageFormat && setImageFormat("png");
   };
 
@@ -335,7 +333,7 @@ const ImageProcess: React.FC<IProp> = ({
     setHideSidebar && setHideSidebar(false);
     setIconIndex && setIconIndex(null);
     setImageFormat && setImageFormat("png");
-    setValue(true);
+    setValue && setValue(true);
 
     if (background) {
       setEnableIcons && setEnableIcons(false);
@@ -352,7 +350,7 @@ const ImageProcess: React.FC<IProp> = ({
           className="arrow"
           onClick={() => {
             navigate(-1);
-            setValue(false);
+            setValue && setValue(false);
           }}
         >
           <ArrowBackIcon fontSize="large" />

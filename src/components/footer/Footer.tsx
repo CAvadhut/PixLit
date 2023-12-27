@@ -2,12 +2,12 @@ import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Grid, Typography } from "@mui/material";
 import { muiStyle } from "../../theme/MuiStyle";
-import { CreateContext } from "../../App";
 import Logo from "../../assets/images/logo.png";
 import FaceBook from "../../svg/FaceBook";
 import LinkedIn from "../../svg/LinkedIn";
 import Calendar from "../../svg/Calendar";
 import Youtube from "../../svg/Youtube";
+import { CreateContext } from "../Context/intex";
 
 interface IProps {}
 
@@ -22,7 +22,7 @@ const Footer: React.FC<IProps> = () => {
       /* you can also use 'auto' behaviour 
          in place of 'smooth' */
     });
-    setOpenDropDown((prev: boolean) => !prev);
+    setOpenDropDown && setOpenDropDown((prev: boolean) => !prev);
   };
 
   const scrollToTopHome = () => {
@@ -79,7 +79,7 @@ const Footer: React.FC<IProps> = () => {
                   className="footer-para"
                   onClick={() => {
                     navigate("/contact-us");
-                    setOpenDropDown(false);
+                    setOpenDropDown && setOpenDropDown(false);
                   }}
                 >
                   Contact Us
@@ -97,31 +97,31 @@ const Footer: React.FC<IProps> = () => {
                 <p className="footer-heading">Features</p>
                 <p
                   className="footer-para"
-                  onClick={() => {navigate("/b/w-color"); setOpenDropDown(false);}}
+                  onClick={() => {navigate("/b/w-color"); setOpenDropDown && setOpenDropDown(false);}}
                 >
                   B/W to Color feature
                 </p>
                 <p
                   className="footer-para"
-                  onClick={() => {navigate("/resize-image"); setOpenDropDown(false);}}
+                  onClick={() => {navigate("/resize-image"); setOpenDropDown && setOpenDropDown(false);}}
                 >
                   Resizing Image
                 </p>
                 <p
                   className="footer-para"
-                  onClick={() => {navigate("/image-enhancement"); setOpenDropDown(false);}}
+                  onClick={() => {navigate("/image-enhancement"); setOpenDropDown && setOpenDropDown(false);}}
                 >
                   Image Enhancement
                 </p>
                 <p
                   className="footer-para"
-                  onClick={() => {navigate("/background-remover"); setOpenDropDown(false);}}
+                  onClick={() => {navigate("/background-remover"); setOpenDropDown && setOpenDropDown(false);}}
                 >
                   Background Remover
                 </p>
                 <p
                   className="footer-para"
-                  onClick={() => {navigate("/basictools"); setOpenDropDown(false);}}
+                  onClick={() => {navigate("/basictools"); setOpenDropDown && setOpenDropDown(false);}}
                 >
                   Basic Features
                 </p>

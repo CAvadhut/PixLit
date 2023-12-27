@@ -26,8 +26,8 @@ import OpenLock from "../../../svg/OpenLock";
 import ResponsiveDialog from "../../ErrorDialog";
 import { baseUrl } from "../../../config/config";
 import { resize } from "../../../utils/api.routes";
-import { CreateContext } from "../../../App";
 import { muiStyle } from "../../../theme/MuiStyle";
+import { CreateContext } from "../../Context/intex";
 
 interface IProps {
   setOnHover?: (isHover: boolean) => void;
@@ -112,11 +112,7 @@ const ResizeImageFeature: React.FC<IProps> = ({
   const [openDialog, setOpenDialog] = useState(false);
   const [errorCode, setErrorCode] = useState<number>(0);
 
-  const contextValue = useContext(CreateContext);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const setCreditsVal = contextValue ? contextValue.setCreditsVal : () => {};
-  const creditsVal = contextValue ? contextValue.creditsVal : "";
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setCreditsVal, creditsVal, setValue} = useContext(CreateContext);
 
   const handlePreview = async () => {
     setLoading(true);
@@ -188,7 +184,7 @@ const ResizeImageFeature: React.FC<IProps> = ({
 
           if (creditsValus) {
             localStorage.setItem("credits", creditsValus);
-            setCreditsVal(creditsValus);
+            setCreditsVal && setCreditsVal(creditsValus);
           }
 
           if (authHeader) {
@@ -234,8 +230,6 @@ const ResizeImageFeature: React.FC<IProps> = ({
             setOpenDialog(true);
             if (data.code) {
               setErrorCode(data.code);
-            }else{
-              setErrorCode(500);
             }
             // You can update your React state or component with the JSON data
           }
@@ -597,7 +591,7 @@ const ResizeImageFeature: React.FC<IProps> = ({
     setSelectWidth("");
     setOnHover && setOnHover(false);
     setHideSidebar(true);
-    setValue(false);
+    setValue && setValue(false);
   };
 
   const handleRevert = () => {

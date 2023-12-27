@@ -5,7 +5,6 @@ import { Box } from "@mui/material";
 import Logo from "../../assets/images/Navbar-logo.png";
 import VerifyOtpIllustration from "../../assets/images/verify-otp-illustration.jpg";
 import { muiStyle } from "../../theme/MuiStyle";
-import { CreateContext } from "../../App";
 import {
   resendOtpCreateUser,
   resendOtpLoginUser,
@@ -13,6 +12,7 @@ import {
   verifyLoginUser,
 } from "../../Services/imageApi";
 import Timer from "../../components/Timer";
+import { CreateContext } from "../../components/Context/intex";
 
 interface IProps {}
 
@@ -35,10 +35,7 @@ const VerifyOTP: React.FC<IProps> = () => {
   const [otpMsg, setOtpMsg] = useState("");
   const [isTimerRunning , setIsTimerRunning] = useState<boolean>(false);
   
-  const contextValue = useContext(CreateContext);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const setCreditsVal = contextValue ? contextValue.setCreditsVal : () => {};
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue, setCreditsVal} = useContext(CreateContext);
 
   useEffect(() => {
     if (location.state.errorCode === 403) {
@@ -62,8 +59,8 @@ const VerifyOTP: React.FC<IProps> = () => {
           localStorage.setItem("first_name", resp.data.first_name);
           localStorage.setItem("last_name", resp.data.last_name);
           localStorage.setItem("credits", resp.data.credits);
-          setValue(false);
-          setCreditsVal(resp.data.credits);
+          setValue && setValue(false);
+          setCreditsVal && setCreditsVal(resp.data.credits);
           navigate("/");
         }
       } catch (error) {
@@ -88,7 +85,8 @@ const VerifyOTP: React.FC<IProps> = () => {
           localStorage.setItem("first_name", resp.data.first_name);
           localStorage.setItem("last_name", resp.data.last_name);
           localStorage.setItem("credits", resp.data.credits);
-          setCreditsVal(resp.data.credits);
+          setValue && setValue(false);
+          setCreditsVal && setCreditsVal(resp.data.credits);
           navigate("/");
         }
       } catch (error) {

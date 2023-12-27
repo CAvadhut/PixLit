@@ -6,8 +6,8 @@ import FlipFront from "../../../svg/FlipFront";
 import Brightness from "../../../svg/Brightness";
 import Contrast from "../../../svg/Contrast";
 import CustomSlider from "../../CustomSlider";
-import { CreateContext } from "../../../App";
 import SaturationIcon from "../../../svg/SaturationIcon";
+import { CreateContext } from "../../Context/intex";
 
 interface IProps {
   setOnHover?: (isHover: boolean) => void;
@@ -60,8 +60,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
   const [saturationValue, setSaturationValue] = useState<number>(100);
   const [downlodLoading, setDownlodLoading] = useState(false);
 
-  const contextValue = useContext(CreateContext);
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   const imgEnhancement = useCallback(
     (
@@ -236,7 +235,7 @@ const ImageEnhancementFeature: React.FC<IProps> = ({
           setOnHover && setOnHover(false);
           setEnableIcons(false);
           setHideSidebar(true);
-          setValue(false);
+          setValue && setValue(false);
         };
 
         img.src = convertedImages;

@@ -5,9 +5,9 @@ import { Box } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import ImageIcon from "../../svg/ImageIcon";
-import { CreateContext } from "../../App";
 import ResponsiveDialog from "../ErrorDialog";
 import WbIncandescentIcon from "@mui/icons-material/WbIncandescent";
+import { CreateContext } from "../Context/intex";
 
 interface IProp {
   setImage: (image: string | ArrayBuffer | null) => void;
@@ -57,9 +57,7 @@ const BasicToolProcess: React.FC<IProp> = ({
   const [errorMsg, setErrorMsg] = useState(false);
 
   const navigate = useNavigate();
-  const contextValue = useContext(CreateContext);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const setValue = contextValue ? contextValue.setValue : () => {};
+  const {setValue} = useContext(CreateContext);
 
   const uploadImage = (file: File) => {
     const heicType = file.name.split(".")[1];
@@ -198,7 +196,7 @@ const BasicToolProcess: React.FC<IProp> = ({
     setIconIndex && setIconIndex(null);
     setHideSidebar && setHideSidebar(false);
     setEnableIcons && setEnableIcons(false);
-    setValue(false);
+    setValue && setValue(false);
     setImageFormat && setImageFormat(uploadImgFormat);
   };
 
@@ -211,7 +209,7 @@ const BasicToolProcess: React.FC<IProp> = ({
     setHideSidebar && setHideSidebar(false);
     setIconIndex && setIconIndex(null);
     setImageFormat && setImageFormat(uploadImgFormat);
-    setValue(true);
+    setValue && setValue(true);
     setConvertedImages("");
     setEnableIcons && setEnableIcons(false);
   };
@@ -223,7 +221,7 @@ const BasicToolProcess: React.FC<IProp> = ({
           className="arrow"
           onClick={() => {
             navigate(-1);
-            setValue(false);
+            setValue && setValue(false);
           }}
         >
           <ArrowBackIcon fontSize="large" />
