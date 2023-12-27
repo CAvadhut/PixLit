@@ -104,8 +104,11 @@ const ImageProcess: React.FC<IProp> = ({
         }
       )
         .then((response) => {
-          if (response.status) {
+          if (response.status !== 0) {
             setErrorCode(response.status);
+          }else{
+            setOpenDialog(true);
+            setErrorCode(500)
           }
           const contentType = response.headers.get("content-type");
           const authHeader = response.headers.get("x-auth");
@@ -132,6 +135,8 @@ const ImageProcess: React.FC<IProp> = ({
             return response.blob();
           } else {
             // Handle other content types if needed
+            setOpenDialog(true);
+            setErrorCode(500)
             throw new Error("Unsupported content type: " + contentType);
           }
         })
@@ -161,11 +166,14 @@ const ImageProcess: React.FC<IProp> = ({
             setOpenDialog(true);
             if (data.code) {
               setErrorCode(data.code);
+            } else{
+              setErrorCode(500);
             }
             // You can update your React state or component with the JSON data
           }
         })
         .catch((error) => {
+          setOpenDialog(true);
           setErrorCode(500);
           console.error("Error fetching data:", error);
         })

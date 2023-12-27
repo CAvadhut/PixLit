@@ -218,7 +218,7 @@ const ResponsiveDialog: React.FC<IProps> = ({
                   We currently don't accept images larger than 50MB
                 </p>
               </>
-            ) : errorCode === 500 ? (
+            ) : errorCode === 500 || errorCode === 502 || errorCode === 0 ? (
               <>
                 <img
                   style={{ maxHeight: "70%", maxWidth: "70%" }}
@@ -244,7 +244,18 @@ const ResponsiveDialog: React.FC<IProps> = ({
                 </p>
               </>
             ) : (
-              ""
+              <>
+                <img
+                  style={{ maxHeight: "70%", maxWidth: "70%" }}
+                  src={ErrorImg}
+                  alt=""
+                />
+                <h1 className="img-upload-heading">Uh-oh!</h1>
+                <p className="error-msg-tex">
+                  we seem to have hit a server hiccup! 🛠️ It's like the digital
+                  equivalent of a plot twist in a sitcom.
+                </p>
+              </>
             )}
 
             {errorCode === 401 ? (

@@ -178,8 +178,12 @@ const ResizeImageFeature: React.FC<IProps> = ({
           const authHeader = response.headers.get("x-auth");
           const creditsValus = response.headers.get("credits");
 
-          if (response.status) {
+          if (response.status !== 0) {
             setErrorCode(response.status);
+          }else{
+            setSaveConfirm(true)
+            setOpenDialog(true);
+            setErrorCode(500)
           }
 
           if (creditsValus) {
@@ -202,6 +206,9 @@ const ResizeImageFeature: React.FC<IProps> = ({
             return response.blob();
           } else {
             // Handle other content types if needed
+            setSaveConfirm(true)
+            setOpenDialog(true);
+            setErrorCode(500)
             throw new Error("Unsupported content type: " + contentType);
           }
         })
@@ -223,14 +230,20 @@ const ResizeImageFeature: React.FC<IProps> = ({
             setUpdatedFileName(`processed_${fileName}`);
           } else {
             // Handle the JSON response
+            setSaveConfirm(true)
             setOpenDialog(true);
             if (data.code) {
               setErrorCode(data.code);
+            }else{
+              setErrorCode(500);
             }
             // You can update your React state or component with the JSON data
           }
         })
         .catch((error) => {
+          setSaveConfirm(true)
+          setOpenDialog(true);
+          setErrorCode(500);
           console.error("Error fetching data:", error);
         })
         .finally(() => {
