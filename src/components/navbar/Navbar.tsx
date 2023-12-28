@@ -104,6 +104,12 @@ const Navbar = () => {
     setAnchorElUser(null);
   };
 
+  useEffect(()=>{
+    if(value){
+      handleCloseUserMenu()
+    }
+  },[value]);
+
   return (
     <>
       <Box sx={{ flexGrow: 1 }}>
