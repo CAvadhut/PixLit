@@ -8,6 +8,7 @@ import {
 import DropBox from "../../svg/DropBox";
 import { editingArr } from "../../data/data";
 import { CreateContext } from "../Context/intex";
+import { handleScrollToTop } from "../../utils";
 
 interface IProps {}
 
@@ -16,12 +17,7 @@ const PhotoEditingFAQ: React.FC<IProps> = () => {
   const { setOpenDropDown } = useContext(CreateContext);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-      /* you can also use 'auto' behaviour 
-         in place of 'smooth' */
-    });
+    handleScrollToTop();
     setOpenDropDown && setOpenDropDown((prev: boolean) => !prev);
   };
 

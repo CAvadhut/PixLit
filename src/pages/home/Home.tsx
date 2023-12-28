@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import HeroSection from "../../components/HomeComponent/HeroSection";
 import OurPrimeFeature from "../../components/HomeComponent/OurPrimeFeature";
 import PhotoEditingFAQ from "../../components/HomeComponent/PhotoEditingFAQ";
@@ -15,6 +15,7 @@ import {
   SliderImageThree,
   SliderImageTwo,
 } from "../../constants/constants";
+import { handleScrollToTop } from "../../utils";
 
 const Home = () => {
   const [visible, setVisible] = useState(false);
@@ -40,15 +41,12 @@ const Home = () => {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-      /* you can also use 'auto' behaviour 
-         in place of 'smooth' */
-    });
+    handleScrollToTop()
   };
 
-  window.addEventListener("scroll", toggleVisible);
+  useEffect(()=>{
+    window.addEventListener("scroll", toggleVisible);
+  },[]);
 
   return (
     <>

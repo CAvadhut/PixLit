@@ -5,17 +5,13 @@ import ProductDemo from "./ProductDemo";
 import EditPhoto from "./EditPhoto";
 import ImageSlider from "../ImageSlider";
 import { CreateContext } from "../Context/intex";
+import { handleScrollToTop } from "../../utils";
 
 const HeroSection = () => {
   const { setOpenDropDown } = useContext(CreateContext);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-      /* you can also use 'auto' behaviour 
-         in place of 'smooth' */
-    });
+    handleScrollToTop()
     setOpenDropDown && setOpenDropDown((prev: boolean) => !prev);
   };
 
