@@ -17,9 +17,9 @@ const Resize = React.lazy(() => import("./pages/resizeImage"));
 const EnhancementImage = React.lazy(() => import("./pages/imageEnhancement"));
 const Background = React.lazy(() => import("./pages/backgroundRemover"));
 const Home = React.lazy(() => import("./pages/home/Home"));
-const BasicTools = React.lazy(() => import("./pages/BosicTools"));
+const BasicTools = React.lazy(() => import("./pages/BasicTools"));
 const BasicToolDetails = React.lazy(
-  () => import("./pages/BosicTools/BasicToolDetails")
+  () => import("./pages/BasicTools/BasicToolDetails")
 );
 const BackgroundRemoverDetails = React.lazy(
   () => import("./pages/backgroundRemover/BackgroundRemoverDetails")
