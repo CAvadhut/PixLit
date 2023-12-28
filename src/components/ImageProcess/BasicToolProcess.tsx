@@ -128,10 +128,10 @@ const BasicToolProcess: React.FC<IProp> = ({
     const file = (e.dataTransfer.files[0] as File) || null;
     setUpdateImage(undefined);
     if (file) {
-      if (file.size / 1024 / 1024 >= 50) {
+      if (file.size / 1024 / 1024 >= 15) {
         setOpenDialog(true);
         setErrorCode(102);
-      } else if (file.size / 1024 / 1024 >= 11) {
+      } else if (file.size / 1024 / 1024 >= 6) {
         setErrorMsg(true);
         uploadImage(file);
         setTimeout(() => {
@@ -147,10 +147,10 @@ const BasicToolProcess: React.FC<IProp> = ({
     const file = (e.target.files && e.target.files[0]) || null;
     setUpdateImage(undefined);
     if (file) {
-      if (file.size / 1024 / 1024 >= 50) {
+      if (file.size / 1024 / 1024 >= 15) {
         setOpenDialog(true);
         setErrorCode(102);
-      } else if (file.size / 1024 / 1024 >= 11) {
+      } else if (file.size / 1024 / 1024 >= 6) {
         setErrorMsg(true);
         uploadImage(file);
         setTimeout(() => {
@@ -302,7 +302,7 @@ const BasicToolProcess: React.FC<IProp> = ({
                     >
                       <WbIncandescentIcon />
                       <p>
-                        For swift processing, please upload images of up to 10
+                        For swift processing, please upload images of up to 5
                         MB in size
                       </p>
                     </div>

@@ -132,18 +132,28 @@ const ResizeImgEdit: React.FC<IProp> = ({
     e.preventDefault();
     const file = (e.dataTransfer.files[0] as File) || null;
     if (file) {
-      handleImageUpload(file);
-      setUpdateImage(file);
+      if (file.size / 1024 / 1024 > 15) {
+        setOpenDialog(true);
+        setErrorCode(102);
+      } else if (file.size / 1024 / 1024 >= 6) {
+        setErrorMsg(true);
+        uploadImage(file);
+        setTimeout(() => {
+          setErrorMsg(false);
+        }, 8000);
+      } else {
+        uploadImage(file);
+      }
     }
   };
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = (e.target.files && e.target.files[0]) || null;
     if (file) {
-      if (file.size / 1024 / 1024 > 50) {
+      if (file.size / 1024 / 1024 > 15) {
         setOpenDialog(true);
         setErrorCode(102);
-      } else if (file.size / 1024 / 1024 >= 11) {
+      } else if (file.size / 1024 / 1024 >= 6) {
         setErrorMsg(true);
         uploadImage(file);
         setTimeout(() => {
@@ -314,7 +324,7 @@ const ResizeImgEdit: React.FC<IProp> = ({
                   >
                     <WbIncandescentIcon />
                     <p>
-                      For swift processing, please upload images of up to 10 MB
+                      For swift processing, please upload images of up to 5 MB
                       in size
                     </p>
                   </div> : ""}

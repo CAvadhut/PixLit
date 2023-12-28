@@ -255,10 +255,10 @@ const ImageProcess: React.FC<IProp> = ({
     setUpdateImage(undefined); // Reset updateImage variable
     setFormatedImg(null); // Reset formatedImg variable
     if (file) {
-      if (file.size / 1024 / 1024 >= 50) {
+      if (file.size / 1024 / 1024 >= 15) {
         setOpenDialog(true);
         setErrorCode(102);
-      } else if (file.size / 1024 / 1024 >= 11) {
+      } else if (file.size / 1024 / 1024 >= 6) {
         setErrorMsg(true);
         uploadImage(file);
       } else {
@@ -274,10 +274,10 @@ const ImageProcess: React.FC<IProp> = ({
     setFormatedImg(null); // Reset formatedImg variable
 
     if (file) {
-      if (file.size / 1024 / 1024 > 50) {
+      if (file.size / 1024 / 1024 > 15) {
         setOpenDialog(true);
         setErrorCode(102);
-      } else if (file.size / 1024 / 1024 >= 11) {
+      } else if (file.size / 1024 / 1024 >= 6) {
         setErrorMsg(true);
         uploadImage(file);
         setTimeout(() => {
@@ -457,7 +457,7 @@ const ImageProcess: React.FC<IProp> = ({
                                   <WbIncandescentIcon />
                                   <p>
                                     For swift processing, please upload images
-                                    of up to 10 MB in size
+                                    of up to 5 MB in size
                                   </p>
                                 </div>
                               ) : (
