@@ -8,6 +8,8 @@ import Logo from "../../assets/images/Navbar-logo.png";
 import LoginIllustration from "../../assets/images/login-illustration.jpg";
 import { loginUser } from "../../Services/imageApi";
 import { CreateContext } from "../../components/Context/intex";
+import { handleServer } from "../../utils";
+import { baseUrlA, baseUrlB } from "../../config/config";
 
 interface CustomError {
   response?: {
@@ -54,7 +56,7 @@ const Login = () => {
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
-    if(value.length > 50){
+    if (value.length > 50) {
       return;
     }
     if (value) {
@@ -67,10 +69,9 @@ const Login = () => {
     setEmail(event.target.value);
   };
 
-  const handleSignIn = async () => {
-    setLoading(true);
+  const handleLogin = async (baseUrl: string) => {
     try {
-      const resp = await loginUser(email);
+      const resp = await loginUser(email, baseUrl);
       if (resp.status === 200) {
         navigate("/verify-otp", {
           state: { email: email, pageVerify: true, errorCode: errorCode },
@@ -88,6 +89,20 @@ const Login = () => {
       }
     }
     setLoading(false);
+  };
+
+  const handleSignIn = async () => {
+    setLoading(true);
+    try {
+      const serverResp = await handleServer();
+      if (serverResp.status === 200) {
+        handleLogin(baseUrlA);
+      } else {
+        handleLogin(baseUrlB);
+      }
+    } catch (error) {
+      handleLogin(baseUrlB);
+    }
   };
 
   const handleEmailKeyPress = (

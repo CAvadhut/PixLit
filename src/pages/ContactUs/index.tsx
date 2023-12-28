@@ -10,6 +10,8 @@ import Gmail from "../../assets/images/email.png";
 import Phone from "../../assets/images/phone-call.png";
 import { contact } from "../../Services/imageApi";
 import { CreateContext } from "../../components/Context/intex";
+import { handleServer } from "../../utils";
+import { baseUrlA, baseUrlB } from "../../config/config";
 
 interface CustomError {
   response?: {
@@ -111,8 +113,7 @@ const ContactUs = () => {
     }
   };
 
-  const handleSignUp = async () => {
-    setLoading(true);
+  const handleContactUs = async(baseUrl: string) =>{
     try {
       const payload = {
         name: fullName,
@@ -120,7 +121,7 @@ const ContactUs = () => {
         inquire_about: inquiry,
         description: message,
       };
-      const resp = await contact(payload);
+      const resp = await contact(payload, baseUrl);
       if (resp.status === 200) {
         setSuccessmsg(resp.data.message);
         setEmail("");
@@ -139,6 +140,20 @@ const ContactUs = () => {
       }
     }
     setLoading(false);
+  }
+
+  const handleSignUp = async () => {
+    setLoading(true);
+    try {
+      const serverResp = await handleServer();
+      if (serverResp.status === 200) {
+        handleContactUs(baseUrlA);
+      } else {
+        handleContactUs(baseUrlB);
+      }
+    } catch (error) {
+      handleContactUs(baseUrlB);
+    }
   };
 
   return (

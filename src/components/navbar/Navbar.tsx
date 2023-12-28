@@ -17,6 +17,8 @@ import UserLogo from "../../assets/images/user-logo.png";
 import Sidebar from "../Sidebar/Sidebar";
 import { logoutUser } from "../../Services/imageApi";
 import { CreateContext } from "../Context/intex";
+import { handleServer } from "../../utils";
+import { baseUrlA, baseUrlB } from "../../config/config";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -81,9 +83,9 @@ const Navbar = () => {
     }
   }, []);
 
-  const logout = async () => {
+  const handleAgainLogin = async (baseUrl: string) => {
     try {
-      const resp = await logoutUser(localStorage.getItem("token"));
+      const resp = await logoutUser(localStorage.getItem("token"), baseUrl);
       if (resp.status === 200) {
         localStorage.clear();
         navigate("/");
@@ -94,6 +96,19 @@ const Navbar = () => {
     localStorage.clear();
     navigate("/");
     window.location.reload();
+  };
+
+  const logout = async () => {
+    try {
+      const serverResp = await handleServer();
+      if (serverResp.status === 200) {
+        handleAgainLogin(baseUrlA);
+      } else {
+        handleAgainLogin(baseUrlB);
+      }
+    } catch (error) {
+      handleAgainLogin(baseUrlB);
+    }
   };
 
   const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {

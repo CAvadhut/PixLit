@@ -8,6 +8,8 @@ import Logo from "../../assets/images/Navbar-logo.png";
 import { muiStyle } from "../../theme/MuiStyle";
 import { createUser } from "../../Services/imageApi";
 import { CreateContext } from "../../components/Context/intex";
+import { handleServer } from "../../utils";
+import { baseUrlA, baseUrlB } from "../../config/config";
 
 interface CustomError {
   response?: {
@@ -90,8 +92,7 @@ const SignUp = () => {
     }
   };
 
-  const handleSignUp = async () => {
-    setLoading(true);
+  const handleCreateUser = async(baseUrl: string) =>{
     try {
       const payload = {
         email: email,
@@ -99,7 +100,7 @@ const SignUp = () => {
         last_name: lastName,
         status: true,
       };
-      const resp = await createUser(payload);
+      const resp = await createUser(payload, baseUrl);
       if (resp.status === 200) {
         navigate("/verify-otp", {
           state: { body: payload, pageVerify: false },
@@ -114,6 +115,20 @@ const SignUp = () => {
       }
     }
     setLoading(false);
+  }
+
+  const handleSignUp = async () => {
+    setLoading(true);
+    try {
+      const serverResp = await handleServer();
+      if (serverResp.status === 200) {
+        handleCreateUser(baseUrlA);
+      } else {
+        handleCreateUser(baseUrlB);
+      }
+    } catch (error) {
+      handleCreateUser(baseUrlB);
+    }
   };
 
   const handleEmailKeyPress = (

@@ -13,6 +13,8 @@ import {
 } from "../../Services/imageApi";
 import Timer from "../../components/Timer";
 import { CreateContext } from "../../components/Context/intex";
+import { baseUrlA, baseUrlB } from "../../config/config";
+import { handleServer } from "../../utils";
 
 interface IProps {}
 
@@ -48,15 +50,14 @@ const VerifyOTP: React.FC<IProps> = () => {
     }
   }, [location, navigate]);
 
-  const handleVerify = async () => {
-    setLoading(true);
+  const handleVerifyOTP = async(baseUrl: string) =>{
     if (location.state.pageVerify) {
       try {
         const payload = {
           email: email || location.state.email,
           otp: otpValue,
         };
-        const resp = await verifyLoginUser(payload);
+        const resp = await verifyLoginUser(payload, baseUrl);
         if (resp.status === 200) {
           localStorage.setItem("token", resp.data.access_token);
           localStorage.setItem("first_name", resp.data.first_name);
@@ -83,7 +84,7 @@ const VerifyOTP: React.FC<IProps> = () => {
           email: email || location.state.body.email,
           entered_otp: otpValue,
         };
-        const resp = await verifyCreateUser(payload);
+        const resp = await verifyCreateUser(payload, baseUrl);
         if (resp.status === 200) {
           localStorage.setItem("token", resp.data.access_token);
           localStorage.setItem("first_name", resp.data.first_name);
@@ -104,13 +105,26 @@ const VerifyOTP: React.FC<IProps> = () => {
       }
     }
     setLoading(false);
+  }
+
+  const handleVerify = async () => {
+    setLoading(true);
+    try {
+      const serverResp = await handleServer();
+      if (serverResp.status === 200) {
+        handleVerifyOTP(baseUrlA);
+      } else {
+        handleVerifyOTP(baseUrlB);
+      }
+    } catch (error) {
+      handleVerifyOTP(baseUrlB);
+    }
   };
 
-  const verifyEmail = async () => {
-    setLoading(true);
+  const handleVerifyEmail = async(baseUrl: string) =>{
     if (location.state.pageVerify) {
       try {
-        const resp = await resendOtpLoginUser(email || location.state.email);
+        const resp = await resendOtpLoginUser(email || location.state.email, baseUrl);
         if (resp.status === 200) {
           setIsTimerRunning(true);
           setResendVerify(false);
@@ -130,7 +144,8 @@ const VerifyOTP: React.FC<IProps> = () => {
     } else {
       try {
         const resp = await resendOtpCreateUser(
-          email || location.state.body.email
+          email || location.state.body.email,
+          baseUrl
         );
         if (resp.status === 200) {
           setIsTimerRunning(true);
@@ -143,6 +158,20 @@ const VerifyOTP: React.FC<IProps> = () => {
       }
     }
     setLoading(false);
+  }
+
+  const verifyEmail = async () => {
+    setLoading(true);
+    try {
+      const serverResp = await handleServer();
+      if (serverResp.status === 200) {
+        handleVerifyEmail(baseUrlA);
+      } else {
+        handleVerifyEmail(baseUrlB);
+      }
+    } catch (error) {
+      handleVerifyEmail(baseUrlB);
+    }
   };
 
   const handleOtp = async () => {

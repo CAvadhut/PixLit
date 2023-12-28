@@ -4,6 +4,8 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import ErrorImg from "../../assets/images/error-img.jpg";
 import { logoutUser } from "../../Services/imageApi";
 import { CreateContext } from "../Context/intex";
+import { handleServer } from "../../utils";
+import { baseUrlA, baseUrlB } from "../../config/config";
 
 interface IProps {
   openDialog: boolean;
@@ -25,11 +27,11 @@ const ResponsiveDialog: React.FC<IProps> = ({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   // const setValue = contextValue ? contextValue.setValue : () => {};
 
-  const handleAgainLogin = async () => {
+  const logout = async(baseUrl: string) =>{
     const token = localStorage.getItem("token");
     if (token) {
       try {
-        const resp = await logoutUser(token);
+        const resp = await logoutUser(token, baseUrl);
         if (resp.status === 200) {
           localStorage.clear();
           navigate("/login");
@@ -47,6 +49,19 @@ const ResponsiveDialog: React.FC<IProps> = ({
     } else {
       navigate("/login");
       setValue && setValue(false);
+    }
+  }
+
+  const handleAgainLogin = async () => {
+    try {
+      const serverResp = await handleServer();
+      if (serverResp.status === 200) {
+        logout(baseUrlA);
+      } else {
+        logout(baseUrlB);
+      }
+    } catch (error) {
+      logout(baseUrlB);
     }
   };
 

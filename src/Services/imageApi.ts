@@ -14,9 +14,7 @@ import { background } from "../utils/api.routes";
 import { colouring } from "../utils/api.routes";
 import { enhancer } from "../utils/api.routes";
 import apis from "./api";
-import { baseUrlA, baseUrlB } from "../config/config";
 import { IContactpayload, ICreateUserResponse } from "../interfaces/Interfaces";
-import { handleServer } from "../utils";
 
 export const process_resize = async (queryParams: string, image: FormData) => {
   try {
@@ -54,112 +52,49 @@ export const process_enhancer = async (data: FormData) => {
   }
 };
 
-export const loginUser = async (payload: string) => {
-  try {
-    const serverResp = await handleServer();
-    if (serverResp.status === 200) {
-      return await axios.post(baseUrlA + signIn, payload);
-    } else {
-      return await axios.post(baseUrlB + signIn, payload);
-    }
-  } catch (error) {
-    return await axios.post(baseUrlB + signIn, payload);
-  }
+export const loginUser = async (payload: string, baseUrl: string) => {
+  return await axios.post(baseUrl + signIn, payload);
 };
 
-export const verifyLoginUser = async (payload: {
-  email: string;
-  otp: string;
-}) => {
-  try {
-    const serverResp = await handleServer();
-    if (serverResp.status === 200) {
-      return await axios.post(baseUrlA + verifySignIn, payload);
-    } else {
-      return await axios.post(baseUrlB + verifySignIn, payload);
-    }
-  } catch (error) {
-    return await axios.post(baseUrlB + verifySignIn, payload);
-  }
+export const verifyLoginUser = async (
+  payload: {
+    email: string;
+    otp: string;
+  },
+  baseUrl: string
+) => {
+  return await axios.post(baseUrl + verifySignIn, payload);
 };
 
-export const resendOtpLoginUser = async (payload: string) => {
-  try {
-    const serverResp = await handleServer();
-    if (serverResp.status === 200) {
-      return await axios.post(baseUrlA + resendOtpSignIn, payload);
-    } else {
-      return await axios.post(baseUrlB + resendOtpSignIn, payload);
-    }
-  } catch (error) {
-    return await axios.post(baseUrlB + resendOtpSignIn, payload);
-  }
+export const resendOtpLoginUser = async (payload: string, baseUrl: string) => {
+  return await axios.post(baseUrl + resendOtpSignIn, payload);
 };
 
-export const createUser = async (payload: ICreateUserResponse) => {
-  try {
-    const serverResp = await handleServer();
-    if (serverResp.status === 200) {
-      return await axios.post(baseUrlA + signUp, payload);
-    } else {
-      return await axios.post(baseUrlB + signUp, payload);
-    }
-  } catch (error) {
-    return await axios.post(baseUrlB + signUp, payload);
-  }
+export const createUser = async (
+  payload: ICreateUserResponse,
+  baseUrl: string
+) => {
+  return await axios.post(baseUrl + signUp, payload);
 };
 
-export const verifyCreateUser = async (payload: {
-  email: string;
-  entered_otp: string;
-}) => {
-  try {
-    const serverResp = await handleServer();
-    if (serverResp.status === 200) {
-      return await axios.post(baseUrlA + verifySignUp, payload);
-    } else {
-      return await axios.post(baseUrlB + verifySignUp, payload);
-    }
-  } catch (error) {
-    return await axios.post(baseUrlB + verifySignUp, payload);
-  }
+export const verifyCreateUser = async (
+  payload: {
+    email: string;
+    entered_otp: string;
+  },
+  baseUrl: string
+) => {
+  return await axios.post(baseUrl + verifySignUp, payload);
 };
 
-export const resendOtpCreateUser = async (payload: string) => {
-  try {
-    const serverResp = await handleServer();
-    if (serverResp.status === 200) {
-      return await axios.post(baseUrlA + resendotpSignUp, payload);
-    } else {
-      return await axios.post(baseUrlB + resendotpSignUp, payload);
-    }
-  } catch (error) {
-    return await axios.post(baseUrlB + resendotpSignUp, payload);
-  }
+export const resendOtpCreateUser = async (payload: string, baseUrl: string) => {
+  return await axios.post(baseUrl + resendotpSignUp, payload);
 };
 
-export const logoutUser = async (payload: string | null) => {
-  try {
-    const serverResp = await handleServer();
-    if (serverResp.status === 200) {
-      return await axios.post(baseUrlA + logout, payload);
-    } else {
-      return await axios.post(baseUrlB + logout, payload);
-    }
-  } catch (error) {
-    return await axios.post(baseUrlB + logout, payload);
-  }
+export const logoutUser = async (payload: string | null, baseUrl: string) => {
+  return await axios.post(baseUrl + logout, payload);
 };
 
-export const contact = async (payload: IContactpayload) => {
-  try {
-    const serverResp = await handleServer();
-    if (serverResp.status === 200) {
-      return await axios.post(baseUrlA + contactUs, payload);
-    } else {
-      return await axios.post(baseUrlB + contactUs, payload);
-    }
-  } catch (error) {
-    return await axios.post(baseUrlB + contactUs, payload);
-  }
+export const contact = async (payload: IContactpayload, baseUrl: string) => {
+  return await axios.post(baseUrl + contactUs, payload);
 };
