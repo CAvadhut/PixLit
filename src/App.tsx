@@ -76,14 +76,6 @@ function App() {
                   }
                 />
                 <Route
-                  path="/"
-                  element={
-                    <Suspense fallback={<Loading />}>
-                      <Home />
-                    </Suspense>
-                  }
-                />
-                <Route
                   path="/contact-us"
                   element={
                     <Suspense fallback={<Loading />}>
