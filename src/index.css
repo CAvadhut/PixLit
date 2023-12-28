@@ -343,6 +343,14 @@ h1 {
   opacity: 1 !important;
 }
 
+.css-av538e-MuiButtonBase-root-MuiIconButton-root:hover{
+  background-color: #ffffff !important;
+}
+
+.css-148fdm8:hover{
+  background-color: #ffffff !important;
+}
+
 @media (max-width: 500px){
   .css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input.css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input.css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input{
     font-size: 1.8rem !important;
