@@ -38,12 +38,15 @@ const VerifyOTP: React.FC<IProps> = () => {
   const {setValue, setCreditsVal} = useContext(CreateContext);
 
   useEffect(() => {
+    if(location.state === null){
+      return navigate('/')
+    }
     if (location.state.errorCode === 403) {
       setResendVerify(true);
     } else {
       setResendVerify(false);
     }
-  }, [location]);
+  }, [location, navigate]);
 
   const handleVerify = async () => {
     setLoading(true);
