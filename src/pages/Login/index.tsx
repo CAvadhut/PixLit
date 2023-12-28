@@ -54,6 +54,9 @@ const Login = () => {
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
+    if(value.length > 50){
+      return;
+    }
     if (value) {
       if (!isValidEmail(event.target.value)) {
         setError("Invalid Email");
@@ -91,7 +94,7 @@ const Login = () => {
     event: React.KeyboardEvent<HTMLInputElement>
   ) => {
     const invalidChars = ["+"];
-    if (email.length > 50 || invalidChars.includes(event.key)) {
+    if (invalidChars.includes(event.key)) {
       event.preventDefault();
     }
   };

@@ -49,8 +49,15 @@ const SignUp = () => {
     return !startsWithRepeatedSpecialChars && emailRegex.test(email);
   };
 
+  const isValidName = (value: string) => {
+    return /^[a-zA-Z]*$/.test(value);
+  };
+
   const handleEmail = (event: ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
+    if (value.length > 50) {
+      return;
+    }
     if (value) {
       if (!isValidEmail(event.target.value)) {
         setError("Invalid Email");
@@ -61,27 +68,25 @@ const SignUp = () => {
     setEmail(value);
   };
 
-  const handleFirstNameKeyPress = (
-    event: React.KeyboardEvent<HTMLInputElement>
-  ) => {
-    if (!/^[a-zA-Z]*$/.test(event.key)) {
-      event.preventDefault();
-    }
-
-    if (firstName.length > 50) {
-      event.preventDefault();
+  const handleFirstName = (event: ChangeEvent<HTMLInputElement>) => {
+    const value = event.target.value;
+    if (value.length > 50) {
+      return;
+    } else if (isValidName(value)) {
+      setFirstName(value);
+    } else {
+      return;
     }
   };
 
-  const handlelastNameKeyPress = (
-    event: React.KeyboardEvent<HTMLInputElement>
-  ) => {
-    if (!/^[a-zA-Z]*$/.test(event.key)) {
-      event.preventDefault();
-    }
-
-    if (lastName.length > 50) {
-      event.preventDefault();
+  const handleLastName = (event: ChangeEvent<HTMLInputElement>) => {
+    const value = event.target.value;
+    if (value.length > 50) {
+      return;
+    } else if (isValidName(value)) {
+      setLastName(value);
+    } else {
+      return;
     }
   };
 
@@ -115,7 +120,7 @@ const SignUp = () => {
     event: React.KeyboardEvent<HTMLInputElement>
   ) => {
     const invalidChars = ["+"];
-    if (email.length > 50 || invalidChars.includes(event.key)) {
+    if (invalidChars.includes(event.key)) {
       event.preventDefault();
     }
   };
@@ -152,11 +157,10 @@ const SignUp = () => {
             <input
               id="firstName"
               name="firstName"
-              onChange={(event) => setFirstName(event.target.value)}
+              onChange={(event) => handleFirstName(event)}
               value={firstName}
               placeholder="Enter Here"
               className="login-input"
-              onKeyPress={handleFirstNameKeyPress}
             />
             <Box width={"85%"} mt={2} display={"flex"}>
               <label className="login-label">Last Name</label>
@@ -165,11 +169,10 @@ const SignUp = () => {
             <input
               id="lastName"
               name="lastName"
-              onChange={(event) => setLastName(event.target.value)}
+              onChange={(event) => handleLastName(event)}
               value={lastName}
               placeholder="Enter Here"
               className="login-input"
-              onKeyPress={handlelastNameKeyPress}
             />
             <Box width={"85%"} mt={2} display={"flex"}>
               <label className="login-label">Email</label>

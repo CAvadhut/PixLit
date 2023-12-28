@@ -56,6 +56,9 @@ const ContactUs = () => {
 
   const handleEmail = (event: ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
+    if(value.length > 50){
+      return;
+    }
     if (value) {
       if (!isValidEmail(event.target.value)) {
         setError("Invalid Email");
@@ -66,37 +69,44 @@ const ContactUs = () => {
     setEmail(value);
   };
 
-  const handleKeyPress = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (!/^[a-zA-Z\s]*$/.test(event.key)) {
-      event.preventDefault();
-    }
-
-    if (fullName.length > 50) {
-      event.preventDefault();
-    }
+  const isValidName = (value: string) => {
+    return /^[a-zA-Z\s]*$/.test(value);
   };
+
+  const handleFullName = (event: ChangeEvent<HTMLInputElement>) =>{
+    const value = event.target.value;
+    if(value.length > 50){
+      return;
+    } else if(isValidName(value)){
+      setFullName(value);
+    }else{
+      return;
+    }
+  }
+
+  const handleInquary = (event: ChangeEvent<HTMLInputElement>) =>{
+    const value = event.target.value;
+    if(value.length > 50){
+      return;
+    } else{
+      setInquiry(value);
+    }
+  }
+
+  const handleMessage = (event: ChangeEvent<HTMLTextAreaElement>) =>{
+    const value = event.target.value;
+    if(value.length > 200){
+      return;
+    } else{
+      setmessage(value);
+    }
+  }
 
   const handleEmailKeyPress = (
     event: React.KeyboardEvent<HTMLInputElement>
   ) => {
     const invalidChars = ["+"];
-    if (email.length > 50 || invalidChars.includes(event.key)) {
-      event.preventDefault();
-    }
-  };
-
-  const handleInquiryKeyPress = (
-    event: React.KeyboardEvent<HTMLInputElement>
-  ) => {
-    if (inquiry.length > 50) {
-      event.preventDefault();
-    }
-  };
-
-  const handleMessageKeyPress = (
-    event: React.KeyboardEvent<HTMLInputElement>
-  ) => {
-    if (message.length > 200) {
+    if (invalidChars.includes(event.key)) {
       event.preventDefault();
     }
   };
@@ -201,11 +211,10 @@ const ContactUs = () => {
                     <input
                       id="fullName"
                       name="fullName"
-                      onChange={(event) => setFullName(event.target.value)}
+                      onChange={(event) => handleFullName(event)}
                       value={fullName}
                       placeholder="Enter Here"
                       className="login-input"
-                      onKeyPress={handleKeyPress}
                     />
                     <Box width={"85%"} mt={2} display={"flex"}>
                       <label className="login-label">Email </label>
@@ -241,8 +250,7 @@ const ContactUs = () => {
                       </p>
                     </Box>
                     <input
-                      onChange={(event) => setInquiry(event.target.value)}
-                      onKeyPress={handleInquiryKeyPress}
+                      onChange={(event) => handleInquary(event)}
                       value={inquiry}
                       placeholder="Enter Here"
                       className="login-input"
@@ -255,8 +263,7 @@ const ContactUs = () => {
                     </Box>
                     <textarea
                       value={message}
-                      onChange={(e) => setmessage(e.target.value)}
-                      onKeyPress={handleMessageKeyPress}
+                      onChange={(event) => handleMessage(event)}
                       placeholder="Enter Here"
                       className="login-input"
                       style={{
