@@ -10,4 +10,5 @@ export const resendOtpSignIn = 'resend-otp';
 export const resendotpSignUp = 'resend-otp-creation';
 export const logout = 'logout';
 export const contactUs = 'contact-us';
+export const testServer = 'test_server_api/'
 

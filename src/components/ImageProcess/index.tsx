@@ -9,9 +9,10 @@ import ImageIcon from "../../svg/ImageIcon";
 import CustomHandle from "../CompareImage";
 import LoadingLogo from "../../assets/images/Logo_v2.gif";
 import ResponsiveDialog from "../ErrorDialog";
-import { baseUrl } from "../../config/config";
+import { baseUrlA, baseUrlB } from "../../config/config";
 import { background, colouring, enhancer } from "../../utils/api.routes";
 import { CreateContext } from "../Context/intex";
+import { handleServer } from "../../utils";
 
 interface IProp {
   setImage: (image: string | ArrayBuffer | null) => void;
@@ -77,106 +78,120 @@ const ImageProcess: React.FC<IProp> = ({
   const [errorCode, setErrorCode] = useState<number>(0);
   const [errorMsg, setErrorMsg] = useState(false);
 
-  const removeBackground = async () => {
-    if (uploadedImg) {
-      const auth: any = localStorage.getItem("token");
+  const fetchProcessImage = async(baseUrl: string) =>{
+    if(uploadedImg){
+    const auth: any = localStorage.getItem("token");
       const formData = new FormData();
       formData.append("imageFile", uploadedImg);
-      setLoading(true); // Set loading to true before the API request
-      // const headers: HeadersInit = {};
-      // if (auth) {
-      //   headers.authorization = auth;
-      // }
-      fetch(
-        blackWhiteImg
-          ? baseUrl + colouring
-          : enhancement
-          ? baseUrl + enhancer
-          : baseUrl + background,
-        {
-          method: "POST",
-          body: formData,
-          headers: {
-            authorization: auth || null,
-          },
-        }
-      )
-        .then((response) => {
-          
-          if (response.status !== 0) {
-            setErrorCode(response.status);
-          }else{
-            setOpenDialog(true);
-            setErrorCode(500)
-          }
-          const contentType = response.headers.get("content-type");
-          const authHeader = response.headers.get("x-auth");
-          const creditsValus = response.headers.get("credits");
-
-          if (creditsValus) {
-            setCredits && setCredits(parseInt(creditsValus));
-            localStorage.setItem("credits", creditsValus);
-            setCreditsVal && setCreditsVal(creditsValus);
-          }
-
-          if (authHeader) {
-            localStorage.setItem("token", authHeader);
-          }
-
-          if (contentType?.includes("application/json")) {
-            // Handle JSON response
-            return response.json();
-          } else if (contentType?.includes("image/png")) {
-            // Handle image response
-            return response.blob();
-          } else if (contentType?.includes("image/jpeg")) {
-            // Handle image response
-            return response.blob();
-          } else {
-            // Handle other content types if needed
-            setOpenDialog(true);
-            setErrorCode(500)
-            throw new Error("Unsupported content type: " + contentType);
-          }
-        })
-        .then((data) => {
-          setLoading(true);
-          if (data instanceof Blob) {
-            // Handle the image
-            // const imageUrl = URL.createObjectURL(data);
-
-            
-            setUpdateImage(data as File);
-
-            const reader = new FileReader();
-            reader.readAsDataURL(data);
-            reader.onload = () => {
-              const base64 = reader.result;
-              setConvertedImages(base64);
-              setFormatedImg(base64);
-            };
-            if (blackWhiteImg) {
-              setUpdatedFileName && setUpdatedFileName(`coloured_${fileName}`);
-            } else {
-              setUpdatedFileName && setUpdatedFileName(`processed_${fileName}`);
-            }
-          } else {
-            // Handle the JSON response
-            setOpenDialog(true);
-            if (data.code) {
-              setErrorCode(data.code);
-            } 
-            // You can update your React state or component with the JSON data
-          }
-        })
-        .catch((error) => {
+    fetch(
+      blackWhiteImg
+        ? baseUrl + colouring
+        : enhancement
+        ? baseUrl + enhancer
+        : baseUrl + background,
+      {
+        method: "POST",
+        body: formData,
+        headers: {
+          authorization: auth || null,
+        },
+      }
+    )
+      .then((response) => {
+        
+        if (response.status !== 0) {
+          setErrorCode(response.status);
+        }else{
           setOpenDialog(true);
-          setErrorCode(500);
-          console.error("Error fetching data:", error);
-        })
-        .finally(() => {
-          setLoading(false); // Set loading to false after the API request is completed
-        });
+          setErrorCode(500)
+        }
+        const contentType = response.headers.get("content-type");
+        const authHeader = response.headers.get("x-auth");
+        const creditsValus = response.headers.get("credits");
+
+        if (creditsValus) {
+          setCredits && setCredits(parseInt(creditsValus));
+          localStorage.setItem("credits", creditsValus);
+          setCreditsVal && setCreditsVal(creditsValus);
+        }
+
+        if (authHeader) {
+          localStorage.setItem("token", authHeader);
+        }
+
+        if (contentType?.includes("application/json")) {
+          // Handle JSON response
+          return response.json();
+        } else if (contentType?.includes("image/png")) {
+          // Handle image response
+          return response.blob();
+        } else if (contentType?.includes("image/jpeg")) {
+          // Handle image response
+          return response.blob();
+        } else {
+          // Handle other content types if needed
+          setOpenDialog(true);
+          setErrorCode(500)
+          throw new Error("Unsupported content type: " + contentType);
+        }
+      })
+      .then((data) => {
+        setLoading(true);
+        if (data instanceof Blob) {
+          // Handle the image
+          // const imageUrl = URL.createObjectURL(data);
+
+          
+          setUpdateImage(data as File);
+
+          const reader = new FileReader();
+          reader.readAsDataURL(data);
+          reader.onload = () => {
+            const base64 = reader.result;
+            setConvertedImages(base64);
+            setFormatedImg(base64);
+          };
+          if (blackWhiteImg) {
+            setUpdatedFileName && setUpdatedFileName(`coloured_${fileName}`);
+          } else {
+            setUpdatedFileName && setUpdatedFileName(`processed_${fileName}`);
+          }
+        } else {
+          // Handle the JSON response
+          setOpenDialog(true);
+          if (data.code) {
+            setErrorCode(data.code);
+          } 
+          // You can update your React state or component with the JSON data
+        }
+      })
+      .catch((error) => {
+        setOpenDialog(true);
+        setErrorCode(500);
+        console.error("Error fetching data:", error);
+      })
+      .finally(() => {
+        setLoading(false); // Set loading to false after the API request is completed
+      });
+    }
+  }
+
+  const removeBackground = async () => {
+    if (uploadedImg) {
+      
+      setLoading(true); // Set loading to true before the API request
+      try {
+        const serverResp = await handleServer();
+        if(serverResp.status === 200){
+          fetchProcessImage(baseUrlA);
+        }else{
+          fetchProcessImage(baseUrlB);
+        }
+      } catch (error) {
+        fetchProcessImage(baseUrlB);
+      }
+      
+      
     }
   };
 

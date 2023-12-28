@@ -24,10 +24,11 @@ import {
 import CloseLock from "../../../svg/CloseLock";
 import OpenLock from "../../../svg/OpenLock";
 import ResponsiveDialog from "../../ErrorDialog";
-import { baseUrl } from "../../../config/config";
+import { baseUrlA, baseUrlB } from "../../../config/config";
 import { resize } from "../../../utils/api.routes";
 import { muiStyle } from "../../../theme/MuiStyle";
 import { CreateContext } from "../../Context/intex";
+import { handleServer } from "../../../utils";
 
 interface IProps {
   setOnHover?: (isHover: boolean) => void;
@@ -114,8 +115,7 @@ const ResizeImageFeature: React.FC<IProps> = ({
 
   const {setCreditsVal, creditsVal, setValue} = useContext(CreateContext);
 
-  const handlePreview = async () => {
-    setLoading(true);
+  const fetchProcessImage = (baseUrl: string) =>{
     let queryParams: string = ""; // Provide a default value
 
     if (updateImage) {
@@ -244,6 +244,20 @@ const ResizeImageFeature: React.FC<IProps> = ({
           setLoading(false); // Set loading to false after the API request is completed
           setSaveConfirm((prev) => !prev);
         });
+    }
+  }
+
+  const handlePreview = async () => {
+    setLoading(true);
+    try {
+      const serverResp = await handleServer();
+      if(serverResp.status === 200){
+        fetchProcessImage(baseUrlA);
+      }else{
+        fetchProcessImage(baseUrlB);
+      }
+    } catch (error) {
+      fetchProcessImage(baseUrlB);
     }
   };
 

@@ -1,8 +1,8 @@
 import axios from "axios";
-import { baseUrl } from "../config/config";
+import { baseUrlA } from "../config/config";
 
 const instance = axios.create({
-    baseURL:`${baseUrl}`,
+    baseURL:`${baseUrlA}`,
 })
 
 const apis={
