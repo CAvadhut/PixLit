@@ -25,13 +25,13 @@ const ContactUs = () => {
   const [message, setmessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [successMsg, setSuccessmsg] = useState("");
-  
+
   const navigate = useNavigate();
-  const {setValue} = useContext(CreateContext);
+  const { setValue } = useContext(CreateContext);
 
   const isValidEmail = (email: string) => {
     const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  
+
     // Checking for specific invalid cases
     const invalidEmailCases = [
       "abc-@mail.com",
@@ -42,15 +42,15 @@ const ContactUs = () => {
       "@@abc@mail.com",
       "#$@abc@mail.com",
     ];
-  
+
     // Return false for specific invalid cases
     if (invalidEmailCases.includes(email)) {
       return false;
     }
-  
+
     // Check if email starts with a special character repeated two or more times
     const startsWithRepeatedSpecialChars = /^[!@#$%^&*()_+-=]{2,}/.test(email);
-  
+
     return !startsWithRepeatedSpecialChars && emailRegex.test(email);
   };
 
@@ -71,26 +71,32 @@ const ContactUs = () => {
       event.preventDefault();
     }
 
-    if(fullName.length > 50){
+    if (fullName.length > 50) {
       event.preventDefault();
     }
   };
 
-  const handleEmailKeyPress = (event: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleEmailKeyPress = (
+    event: React.KeyboardEvent<HTMLInputElement>
+  ) => {
     const invalidChars = ["+"];
     if (email.length > 50 || invalidChars.includes(event.key)) {
       event.preventDefault();
     }
   };
 
-  const handleInquiryKeyPress = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if(inquiry.length > 50){
+  const handleInquiryKeyPress = (
+    event: React.KeyboardEvent<HTMLInputElement>
+  ) => {
+    if (inquiry.length > 50) {
       event.preventDefault();
     }
   };
 
-  const handleMessageKeyPress = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if(message.length > 200){
+  const handleMessageKeyPress = (
+    event: React.KeyboardEvent<HTMLInputElement>
+  ) => {
+    if (message.length > 200) {
       event.preventDefault();
     }
   };
@@ -126,17 +132,8 @@ const ContactUs = () => {
   };
 
   return (
-    <Box
-      className="login-container"
-      display={"flex"}
-      justifyContent={"center"}
-    >
-      <Grid
-        container
-        display={"flex"}
-        justifyContent={"center"}
-        mt={10}
-      >
+    <Box className="login-container" display={"flex"} justifyContent={"center"}>
+      <Grid container display={"flex"} justifyContent={"center"} mt={10}>
         <Grid item xs={6}>
           <Grid
             container
@@ -150,17 +147,17 @@ const ContactUs = () => {
             }}
           >
             <div className="form-arrow">
-            <span
-              className="form-arrow-icon"
-              onClick={() => {
-                navigate("/");
-                setValue && setValue(false);
-              }}
-            >
-              <ArrowBackIcon fontSize="medium" />
-            </span>
-            <p className="back-txt">Back</p>
-          </div>
+              <span
+                className="form-arrow-icon"
+                onClick={() => {
+                  navigate("/");
+                  setValue && setValue(false);
+                }}
+              >
+                <ArrowBackIcon fontSize="medium" />
+              </span>
+              <p className="back-txt">Back</p>
+            </div>
             <Grid
               item
               xs={12}
@@ -183,109 +180,146 @@ const ContactUs = () => {
 
             <Grid item xs={12}>
               <Grid container spacing={2}>
-                <Grid item xs={12} sm={12} md={6} sx={{display:"flex", flexDirection:"column", alignItems:"center"}}>
-                  <Box width={"85%"} mt={5} display={"flex"}>
-                    <label className="login-label">Full Name </label><p style={{color:"red", margin:"0", padding:"0"}}>*</p>
-                  </Box>
-                  <input
-                    id="fullName"
-                    name="fullName"
-                    onChange={(event) => setFullName(event.target.value)}
-                    value={fullName}
-                    placeholder="Enter Here"
-                    className="login-input"
-                    onKeyPress={handleKeyPress}
-                  />
-                  <Box width={"85%"} mt={2} display={"flex"}>
-                    <label className="login-label">Email </label><p style={{color:"red", margin:"0", padding:"0"}}>*</p>
-                  </Box>
-                  <input
-                    id="email"
-                    name="email"
-                    value={email}
-                    onChange={handleEmail}
-                    onKeyPress={handleEmailKeyPress}
-                    placeholder="Enter Here"
-                    className="login-input"
-                    style={{
-                      border: error && email !== "" ? "1px solid red" : "1px solid #babcbe",
-                    }}
-                  />
-                  <Box width={"85%"}>
-                    {error && email !== "" && <p className="error-msg">{error}</p>}
-                  </Box>
-                  
-                  <Box width={"85%"} mt={2} display={"flex"}>
-                    <label className="login-label">Inquire About </label><p style={{color:"red", margin:"0", padding:"0"}}>*</p>
-                  </Box>
-                  <input
-                    onChange={(event) => setInquiry(event.target.value)}
-                    onKeyPress={handleInquiryKeyPress}
-                    value={inquiry}
-                    placeholder="Enter Here"
-                    className="login-input"
-                  />
-                  <Box width={"85%"} mt={2} display={"flex"}>
-                    <label className="login-label">Message </label><p style={{color:"red", margin:"0", padding:"0"}}>*</p>
-                  </Box>
-                  <textarea
-                    value={message}
-                    onChange={(e) => setmessage(e.target.value)}
-                    onKeyPress={handleMessageKeyPress}
-                    placeholder="Enter Here"
-                    className="login-input"
-                    style={{ maxWidth: "80%", height:"100px", resize:"none" }}
-                  />
+                <Grid
+                  item
+                  xs={12}
+                  sm={12}
+                  md={6}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                  }}
+                >
+                  <form onSubmit={handleSignUp} className="form-wrapper">
+                    <Box width={"85%"} mt={5} display={"flex"}>
+                      <label className="login-label">Full Name </label>
+                      <p style={{ color: "red", margin: "0", padding: "0" }}>
+                        *
+                      </p>
+                    </Box>
+                    <input
+                      id="fullName"
+                      name="fullName"
+                      onChange={(event) => setFullName(event.target.value)}
+                      value={fullName}
+                      placeholder="Enter Here"
+                      className="login-input"
+                      onKeyPress={handleKeyPress}
+                    />
+                    <Box width={"85%"} mt={2} display={"flex"}>
+                      <label className="login-label">Email </label>
+                      <p style={{ color: "red", margin: "0", padding: "0" }}>
+                        *
+                      </p>
+                    </Box>
+                    <input
+                      id="email"
+                      name="email"
+                      value={email}
+                      onChange={handleEmail}
+                      onKeyPress={handleEmailKeyPress}
+                      placeholder="Enter Here"
+                      className="login-input"
+                      style={{
+                        border:
+                          error && email !== ""
+                            ? "1px solid red"
+                            : "1px solid #babcbe",
+                      }}
+                    />
+                    <Box width={"85%"}>
+                      {error && email !== "" && (
+                        <p className="error-msg">{error}</p>
+                      )}
+                    </Box>
 
-                  
-                  <div
-                    style={{
-                      width: "100%",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems:"center"
-                    }}
-                  >
-                    <button
-                      className="login-button"
-                      onClick={handleSignUp}
-                      disabled={
-                        error ||
-                        email === "" ||
-                        fullName === "" ||
-                        inquiry === "" ||
-                        message === "" ||
-                        loading
-                          ? true
-                          : false
-                      }
+                    <Box width={"85%"} mt={2} display={"flex"}>
+                      <label className="login-label">Inquire About </label>
+                      <p style={{ color: "red", margin: "0", padding: "0" }}>
+                        *
+                      </p>
+                    </Box>
+                    <input
+                      onChange={(event) => setInquiry(event.target.value)}
+                      onKeyPress={handleInquiryKeyPress}
+                      value={inquiry}
+                      placeholder="Enter Here"
+                      className="login-input"
+                    />
+                    <Box width={"85%"} mt={2} display={"flex"}>
+                      <label className="login-label">Message </label>
+                      <p style={{ color: "red", margin: "0", padding: "0" }}>
+                        *
+                      </p>
+                    </Box>
+                    <textarea
+                      value={message}
+                      onChange={(e) => setmessage(e.target.value)}
+                      onKeyPress={handleMessageKeyPress}
+                      placeholder="Enter Here"
+                      className="login-input"
+                      style={{
+                        maxWidth: "80%",
+                        height: "100px",
+                        resize: "none",
+                      }}
+                    />
+
+                    <div
+                      style={{
+                        width: "100%",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                      }}
                     >
-                      Submit
-                    </button>
-                  </div>
-                  <div
-                    style={{
-                      width: "85%",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                  >
-                    {loading && <div className="loader"></div>}
-                    {successMsg ? (
-                      <div style={{ display: "flex" }}>
-                        <p
-                          style={{ color: "green", margin: "0", padding: "0" }}
-                        >
-                          {successMsg}
-                        </p>
-                        <CheckIcon />
-                      </div>
-                    ) : (
-                      ""
-                    )}
-                  </div>
+                      <button
+                        className="login-button"
+                        onClick={handleSignUp}
+                        type="submit"
+                        disabled={
+                          error ||
+                          email === "" ||
+                          fullName === "" ||
+                          inquiry === "" ||
+                          message === "" ||
+                          loading
+                            ? true
+                            : false
+                        }
+                      >
+                        Submit
+                      </button>
+                    </div>
+                    <div
+                      style={{
+                        width: "85%",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    >
+                      {loading && <div className="loader"></div>}
+                      {successMsg ? (
+                        <div style={{ display: "flex" }}>
+                          <p
+                            style={{
+                              color: "green",
+                              margin: "0",
+                              padding: "0",
+                            }}
+                          >
+                            {successMsg}
+                          </p>
+                          <CheckIcon />
+                        </div>
+                      ) : (
+                        ""
+                      )}
+                    </div>
+                  </form>
                 </Grid>
                 <Grid
                   item
@@ -301,7 +335,7 @@ const ContactUs = () => {
               </Grid>
             </Grid>
             <Grid xs={12} mt={5}>
-              <Grid container gap={{sm:2, md:0}}>
+              <Grid container gap={{ sm: 2, md: 0 }}>
                 <Grid
                   xs={12}
                   sm={12}
@@ -311,10 +345,16 @@ const ContactUs = () => {
                   justifyContent={"center"}
                   alignItems={"center"}
                 >
-                  <img src={Map} style={{maxHeight:"50%", maxWidth:"50%"}} />
-                  <Box maxWidth={{sm:"20%", md:"100%"}}>
+                  <img
+                    src={Map}
+                    style={{ maxHeight: "50%", maxWidth: "50%" }}
+                  />
+                  <Box maxWidth={{ sm: "20%", md: "100%" }}>
                     <p className="contact-heading">Location:</p>
-                    <p className="contact-sub-heading">Galore Tech IT Park, 201,LMD Chowk, Bavdhan, Pune, Maharashtra 411021</p>
+                    <p className="contact-sub-heading">
+                      Galore Tech IT Park, 201,LMD Chowk, Bavdhan, Pune,
+                      Maharashtra 411021
+                    </p>
                   </Box>
                 </Grid>
                 <Grid
@@ -326,7 +366,10 @@ const ContactUs = () => {
                   justifyContent={"center"}
                   alignItems={"center"}
                 >
-                  <img src={Gmail} style={{maxHeight:"50%", maxWidth:"50%"}} />
+                  <img
+                    src={Gmail}
+                    style={{ maxHeight: "50%", maxWidth: "50%" }}
+                  />
                   <Box>
                     <p className="contact-heading">Gmail:</p>
                     <p className="contact-sub-heading">pixlit@gmail.com</p>
@@ -341,7 +384,10 @@ const ContactUs = () => {
                   alignItems={"center"}
                   gap={2}
                 >
-                  <img src={Phone} style={{maxHeight:"50%", maxWidth:"50%"}}/>
+                  <img
+                    src={Phone}
+                    style={{ maxHeight: "50%", maxWidth: "50%" }}
+                  />
                   <Box>
                     <p className="contact-heading">Phone:</p>
                     <p className="contact-sub-heading">9999999999</p>

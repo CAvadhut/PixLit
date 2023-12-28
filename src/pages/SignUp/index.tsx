@@ -22,11 +22,11 @@ const SignUp = () => {
   const [firstName, setFirstName] = useState<string>("");
   const [lastName, setLastName] = useState<string>("");
   const [loading, setLoading] = useState(false);
-  const {setValue} = useContext(CreateContext);
+  const { setValue } = useContext(CreateContext);
 
   const isValidEmail = (email: string) => {
     const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  
+
     // Checking for specific invalid cases
     const invalidEmailCases = [
       "abc-@mail.com",
@@ -37,15 +37,15 @@ const SignUp = () => {
       "@@abc@mail.com",
       "#$@abc@mail.com",
     ];
-  
+
     // Return false for specific invalid cases
     if (invalidEmailCases.includes(email)) {
       return false;
     }
-  
+
     // Check if email starts with a special character repeated two or more times
     const startsWithRepeatedSpecialChars = /^[!@#$%^&*()_+-=]{2,}/.test(email);
-  
+
     return !startsWithRepeatedSpecialChars && emailRegex.test(email);
   };
 
@@ -104,8 +104,8 @@ const SignUp = () => {
       const axiosError = error as AxiosError<CustomError>;
       if (axiosError.response?.status === 400) {
         setError("User Already Exist");
-      }else{
-        setError("Something went wrong!")
+      } else {
+        setError("Something went wrong!");
       }
     }
     setLoading(false);
@@ -144,76 +144,78 @@ const SignUp = () => {
           <img src={SignUpIllustration} />
           <p className="login-header">Sign up</p>
           <p className="login-sub-para">Please enter your details below</p>
-
-          <Box width={"85%"} mt={5} display={"flex"}>
-            <label className="login-label">First Name</label>
-            <p style={{ color: "red", margin: "0", padding: "0" }}>*</p>
-          </Box>
-          <input
-            id="firstName"
-            name="firstName"
-            onChange={(event) => setFirstName(event.target.value)}
-            value={firstName}
-            placeholder="Enter Here"
-            className="login-input"
-            onKeyPress={handleFirstNameKeyPress}
-          />
-          <Box width={"85%"} mt={2} display={"flex"}>
-            <label className="login-label">Last Name</label>
-            <p style={{ color: "red", margin: "0", padding: "0" }}>*</p>
-          </Box>
-          <input
-            id="lastName"
-            name="lastName"
-            onChange={(event) => setLastName(event.target.value)}
-            value={lastName}
-            placeholder="Enter Here"
-            className="login-input"
-            onKeyPress={handlelastNameKeyPress}
-          />
-          <Box width={"85%"} mt={2} display={"flex"}>
-            <label className="login-label">Email</label>
-            <p style={{ color: "red", margin: "0", padding: "0" }}>*</p>
-          </Box>
-          <input
-            id="email"
-            name="email"
-            value={email}
-            onChange={handleEmail}
-            onKeyPress={handleEmailKeyPress}
-            placeholder="Enter Here"
-            className="login-input"
-            style={{ border: error ? "1px solid red" : "1px solid #babcbe" }}
-          />
-          <Box width={"85%"}>
-            {error && email !== "" && <p className="error-msg">{error}</p>}
-          </Box>
-          <div
-            style={{
-              width: "100%",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <button
-              className="login-button"
-              onClick={handleSignUp}
-              disabled={
-                error ||
-                email === "" ||
-                firstName === "" ||
-                lastName === "" ||
-                loading
-                  ? true
-                  : false
-              }
+          <form onSubmit={handleSignUp} className="form-wrapper">
+            <Box width={"85%"} mt={5} display={"flex"}>
+              <label className="login-label">First Name</label>
+              <p style={{ color: "red", margin: "0", padding: "0" }}>*</p>
+            </Box>
+            <input
+              id="firstName"
+              name="firstName"
+              onChange={(event) => setFirstName(event.target.value)}
+              value={firstName}
+              placeholder="Enter Here"
+              className="login-input"
+              onKeyPress={handleFirstNameKeyPress}
+            />
+            <Box width={"85%"} mt={2} display={"flex"}>
+              <label className="login-label">Last Name</label>
+              <p style={{ color: "red", margin: "0", padding: "0" }}>*</p>
+            </Box>
+            <input
+              id="lastName"
+              name="lastName"
+              onChange={(event) => setLastName(event.target.value)}
+              value={lastName}
+              placeholder="Enter Here"
+              className="login-input"
+              onKeyPress={handlelastNameKeyPress}
+            />
+            <Box width={"85%"} mt={2} display={"flex"}>
+              <label className="login-label">Email</label>
+              <p style={{ color: "red", margin: "0", padding: "0" }}>*</p>
+            </Box>
+            <input
+              id="email"
+              name="email"
+              value={email}
+              onChange={handleEmail}
+              onKeyPress={handleEmailKeyPress}
+              placeholder="Enter Here"
+              className="login-input"
+              style={{ border: error ? "1px solid red" : "1px solid #babcbe" }}
+            />
+            <Box width={"85%"}>
+              {error && email !== "" && <p className="error-msg">{error}</p>}
+            </Box>
+            <div
+              style={{
+                width: "100%",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
             >
-              Sign Up
-            </button>
-            {loading && <div className="loader"></div>}
-          </div>
+              <button
+                className="login-button"
+                onClick={handleSignUp}
+                type="submit"
+                disabled={
+                  error ||
+                  email === "" ||
+                  firstName === "" ||
+                  lastName === "" ||
+                  loading
+                    ? true
+                    : false
+                }
+              >
+                Sign Up
+              </button>
+              {loading && <div className="loader"></div>}
+            </div>
+          </form>
           <Box display={"flex"} width={"88%"}>
             <Typography mt={2} fontSize={"0.9rem"} color={"#5F5F5F"}>
               By Clicking the "sign up" button ,you are creating an account and
