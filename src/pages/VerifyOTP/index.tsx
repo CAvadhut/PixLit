@@ -301,8 +301,8 @@ const VerifyOTP: React.FC = () => {
                   disabled={error || email === "" || loading ? true : false}
                 >
                   Verify Email
+                  {loading && <div className="loader-two"></div>}
                 </button>
-                {loading && <div className="loader"></div>}
               </div>
             </>
           ) : (
@@ -347,8 +347,8 @@ const VerifyOTP: React.FC = () => {
                   disabled={otpValue === "" || loading ? true : false}
                 >
                   Verify
+                  {loading && <div className="loader-two"></div>}
                 </button>
-                {loading && <div className="loader"></div>}
               </div>
             </>
           )}

@@ -186,8 +186,8 @@ const Login = () => {
                 disabled={error || email === "" || loading ? true : false}
               >
                 Login
+                {loading && <div className="loader-two"></div>}
               </button>
-              {loading && <div className="loader"></div>}
             </div>
           </form>
 

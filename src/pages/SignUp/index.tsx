@@ -230,8 +230,8 @@ const SignUp = () => {
                 }
               >
                 Sign Up
+                {loading && <div className="loader-two"></div>}
               </button>
-              {loading && <div className="loader"></div>}
             </div>
           </form>
           <Box display={"flex"} width={"88%"}>

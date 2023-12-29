@@ -137,7 +137,7 @@ const ContactUs = () => {
       const axiosError = error as AxiosError<CustomError>;
       if (axiosError.response?.status === 400) {
         setError("User Already Exist");
-      }
+        }
     }
     setLoading(false);
   }
@@ -312,6 +312,7 @@ const ContactUs = () => {
                         }
                       >
                         Submit
+                        {loading && <div className="loader-two"></div>}
                       </button>
                     </div>
                     <div
@@ -323,7 +324,6 @@ const ContactUs = () => {
                         alignItems: "center",
                       }}
                     >
-                      {loading && <div className="loader"></div>}
                       {successMsg ? (
                         <div style={{ display: "flex" }}>
                           <p

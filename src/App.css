@@ -613,6 +613,9 @@ a.nav.active:hover {
   outline: none;
   cursor: pointer;
   user-select: none;
+  display: flex;
+  justify-content:center;
+  align-items:center;
 }
 
 .login-button:hover {
@@ -1520,6 +1523,17 @@ output {
   animation: spin 2s linear infinite;
 }
 
+.loader-two {
+  border: 4px solid #f0932b;
+  border-radius: 50%;
+  border-top: 5px solid #f3f3f3;
+  width: 20px;
+  height: 20px;
+  margin-left: 10px;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+}
+
 .img-upload-heading {
   color: #101131;
   font-size: 1.8rem;
@@ -2257,6 +2271,11 @@ output {
     animation: spin 2s linear infinite;
   }
 
+  .loader-two{
+    width: 10px;
+    height: 10px;
+  }
+
   .login-btn {
     width: 70px;
     height: 25px;
@@ -2394,6 +2413,11 @@ output {
     animation: spin 2s linear infinite;
   }
 
+  .loader-two{
+    width: 10px;
+    height: 10px;
+  }
+
   .before-container {
     height: 20px;
     width: 60px;
@@ -2488,6 +2512,11 @@ output {
     height: 40px;
     -webkit-animation: spin 2s linear infinite; /* Safari */
     animation: spin 2s linear infinite;
+  }
+
+  .loader-two{
+    width: 10px;
+    height: 10px;
   }
 
   .before-container {
@@ -2635,6 +2664,11 @@ output {
     height: 112vh;
   }
 
+  .loader-two{
+    width: 15px;
+    height: 15px;
+  }
+
   .ratio-container {
     width: 60px;
     height: 40px;
@@ -2666,6 +2700,11 @@ output {
 @media (min-width: 1745px) and (max-width: 1919px) {
   .resize-transparent-screen {
     height: 110vh;
+  }
+
+  .loader-two{
+    width: 15px;
+    height: 15px;
   }
 }
 
