@@ -2763,24 +2763,6 @@ output {
     top: 300px;
   }
 
-  .item-1:checked ~ .cards .card-3,
-  .item-2:checked ~ .cards .card-1,
-  .item-3:checked ~ .cards .card-2 {
-    transform: translatex(-30%) scale(0.8);
-    opacity: 1;
-    z-index: 0;
-    bottom: 38px;
-  }
-
-  .item-1:checked ~ .cards .card-2,
-  .item-2:checked ~ .cards .card-3,
-  .item-3:checked ~ .cards .card-1 {
-    transform: translatex(30%) scale(0.8);
-    opacity: 1;
-    z-index: 0;
-    bottom: 38px;
-  }
-
   .drop-area {
     height: 700px;
   }
@@ -2876,24 +2858,6 @@ output {
     top: 345px;
   }
 
-  .item-1:checked ~ .cards .card-3,
-  .item-2:checked ~ .cards .card-1,
-  .item-3:checked ~ .cards .card-2 {
-    transform: translatex(-30%) scale(0.8);
-    opacity: 1;
-    z-index: 0;
-    bottom: 38px;
-  }
-
-  .item-1:checked ~ .cards .card-2,
-  .item-2:checked ~ .cards .card-3,
-  .item-3:checked ~ .cards .card-1 {
-    transform: translatex(30%) scale(0.8);
-    opacity: 1;
-    z-index: 0;
-    bottom: 38px;
-  }
-
   .before-container {
     height: 45px;
     width: 120px;
@@ -2914,24 +2878,6 @@ output {
 
   .carosel-icon-wrapper {
     top: 380px;
-  }
-
-  .item-1:checked ~ .cards .card-3,
-  .item-2:checked ~ .cards .card-1,
-  .item-3:checked ~ .cards .card-2 {
-    transform: translatex(-30%) scale(0.8);
-    opacity: 1;
-    z-index: 0;
-    bottom: 38px;
-  }
-
-  .item-1:checked ~ .cards .card-2,
-  .item-2:checked ~ .cards .card-3,
-  .item-3:checked ~ .cards .card-1 {
-    transform: translatex(30%) scale(0.8);
-    opacity: 1;
-    z-index: 0;
-    bottom: 38px;
   }
 
   .drop-area {
