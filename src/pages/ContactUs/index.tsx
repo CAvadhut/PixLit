@@ -356,9 +356,10 @@ const ContactUs = () => {
                 </Grid>
               </Grid>
             </Grid>
-            <Grid xs={12} mt={5}>
+            <Grid item xs={12} mt={5}>
               <Grid container gap={{ sm: 2, md: 0 }}>
                 <Grid
+                  item
                   xs={12}
                   sm={12}
                   md={4}
@@ -380,6 +381,7 @@ const ContactUs = () => {
                   </Box>
                 </Grid>
                 <Grid
+                  item
                   xs={12}
                   sm={12}
                   md={4}
@@ -398,6 +400,7 @@ const ContactUs = () => {
                   </Box>
                 </Grid>
                 <Grid
+                  item
                   xs={12}
                   sm={12}
                   md={4}
