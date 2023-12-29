@@ -6,9 +6,7 @@ import ResizeImageFeature from "../../components/ImageEditFeature/ResizeImageFea
 import ResizeImgEdit from "../../components/ImageProcess/ResizeImgEdit";
 import { CreateContext } from "../../components/Context/intex";
 
-interface IProps {}
-
-const ResizeImage: React.FC<IProps> = () => {
+const ResizeImage: React.FC = () => {
   const [image, setImage] = useState<string | ArrayBuffer | null>(null);
   const [onHover, setOnHover] = useState<boolean>(false);
   const [imgFormat, setImageFormat] = useState<string>("png");

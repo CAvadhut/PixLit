@@ -10,9 +10,7 @@ import Youtube from "../../svg/Youtube";
 import { CreateContext } from "../Context/intex";
 import { handleScrollToTop } from "../../utils";
 
-interface IProps {}
-
-const Footer: React.FC<IProps> = () => {
+const Footer: React.FC = () => {
   const navigate = useNavigate();
   const { setOpenDropDown } = useContext(CreateContext);
 

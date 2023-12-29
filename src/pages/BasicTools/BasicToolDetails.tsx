@@ -7,9 +7,7 @@ import BasicToolProcess from "../../components/ImageProcess/BasicToolProcess.tsx
 import BasicToolFeature from "../../components/ImageEditFeature/BasicToolFeature/index.tsx";
 import { CreateContext } from "../../components/Context/intex.tsx";
 
-interface IProps {}
-
-const BasicToolDetails: React.FC<IProps> = () => {
+const BasicToolDetails: React.FC = () => {
   const [image, setImage] = useState<string | ArrayBuffer | null>(null);
   const [convertedImages, setConvertedImages] = useState<string | ArrayBuffer | null>(
     null

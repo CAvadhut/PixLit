@@ -10,7 +10,6 @@ import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import { plansArr, unlimitedplansArr } from "../../data/data";
 import PlanCheckIcon from "../../svg/PlanCheckIcon";
 
-interface IProps {}
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
@@ -27,7 +26,7 @@ const Item = styled(Paper)(({ theme }) => ({
   height: "90%",
 }));
 
-const Plans: React.FC<IProps> = () => {
+const Plans: React.FC = () => {
   return (
     <>
       <Box pt={6}>

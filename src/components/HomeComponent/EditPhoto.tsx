@@ -5,9 +5,7 @@ import UploadIcon from "../../svg/UploadIcon";
 import Upload from "../../svg/Upload";
 import Download from "../../svg/Dowload";
 
-interface IProps {}
-
-const EditPhoto: React.FC<IProps> = () => {
+const EditPhoto: React.FC = () => {
   return (
     <Box mb={15}>
       <Box pt={0}>

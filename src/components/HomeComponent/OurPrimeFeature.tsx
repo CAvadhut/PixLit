@@ -3,9 +3,7 @@ import { LazyLoadImage } from "react-lazy-load-image-component";
 import { Box, Grid } from "@mui/material";
 import { FeatureOneA, FeatureOneB, FeatureTwoB, FeaturetwoA } from "../../constants/constants";
 
-interface IProps {}
-
-const OurPrimeFeature: React.FC<IProps> = () => {
+const OurPrimeFeature: React.FC = () => {
   return (
     <Box className="prime-feature-container" pb={8} pt={6}>
       <h1 className="heading">Our Prime Features</h1>

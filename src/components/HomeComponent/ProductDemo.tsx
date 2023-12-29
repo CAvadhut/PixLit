@@ -130,9 +130,7 @@ const IOSSwitch = styled((props: SwitchProps) => (
   },
 }));
 
-interface IProps {}
-
-const ProductDemo: React.FC<IProps> = () => {
+const ProductDemo: React.FC = () => {
   const [blackWhiteToggle, setBlackWhiteToggle] = useState(true);
   const [EnhancementToggle, setEnhancementToggle] = useState(false);
   const [backgroundToggle, setBackgroundToggle] = useState(false);

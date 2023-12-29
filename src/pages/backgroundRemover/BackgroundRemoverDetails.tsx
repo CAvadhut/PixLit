@@ -8,9 +8,7 @@ import {
 } from "../../constants/constants.ts";
 import { CreateContext } from "../../components/Context/intex.tsx";
 
-interface IProps {}
-
-const ImageEnhancementDetails: React.FC<IProps> = () => {
+const ImageEnhancementDetails: React.FC = () => {
   const [image, setImage] = useState<string | ArrayBuffer | null>(null);
   const [onHover, setOnHover] = useState<boolean>(false);
   const [imgFormat, setImageFormat] = useState<string>("png");

@@ -6,9 +6,7 @@ import BlackWhiteFeature from "../../components/ImageEditFeature/BlackAndWhiteFe
 import { CreateContext } from "../../components/Context/intex";
 // import BWMobileFeature from "../../components/ImageEditFeature/BlackAndWhiteFeature/BWMobileFeature";
 
-interface IProps {}
-
-const BlackWhiteImageDetails: React.FC<IProps> = () => {
+const BlackWhiteImageDetails: React.FC = () => {
   const [image, setImage] = useState<string | ArrayBuffer | null>(null);
   const [onHover, setOnHover] = useState<boolean>(false);
   const [imgFormat, setImageFormat] = useState<string>("png");

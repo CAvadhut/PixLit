@@ -10,9 +10,7 @@ import { editingArr } from "../../data/data";
 import { CreateContext } from "../Context/intex";
 import { handleScrollToTop } from "../../utils";
 
-interface IProps {}
-
-const PhotoEditingFAQ: React.FC<IProps> = () => {
+const PhotoEditingFAQ: React.FC = () => {
   const [expanded, setExpanded] = React.useState<number | false>(false);
   const { setOpenDropDown } = useContext(CreateContext);
 

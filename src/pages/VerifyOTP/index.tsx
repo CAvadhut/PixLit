@@ -16,15 +16,13 @@ import { CreateContext } from "../../components/Context/intex";
 import { baseUrlA, baseUrlB } from "../../config/config";
 import { handleServer } from "../../utils";
 
-interface IProps {}
-
 interface CustomError {
   response?: {
     status: number;
   };
 }
 
-const VerifyOTP: React.FC<IProps> = () => {
+const VerifyOTP: React.FC = () => {
   const [resendverify, setResendVerify] = useState(false);
   const location = useLocation();
   const [otpValue, setOtpValue] = useState<string>("");
